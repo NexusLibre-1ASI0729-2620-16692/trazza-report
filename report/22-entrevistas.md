@@ -65,11 +65,11 @@ A continuación, se presentan las preguntas dirigidas a dueños de negocios pyme
 
 | # | Nombres y Apellidos | Edad | Distrito | Screenshot | URL del video (Microsoft Stream) | Inicio | Duración |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | Joaquin Rios | 26 años | La Molina | ![Foto](../assets/images/chapter2/entrevistas/segmento1-joaquin.jpeg) | [URL privado de Joaquin](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBNIOPfQFteTauaqSpFRudwAVkZDD4gdqybcDFCt89VQ6c?e=FXuy28&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MC4zNX19) | 00:00:00 | 08:03 |
-| 2 | Juan David Haro Ramos | 21 años | Ate Vitarte| ![Foto](../assets/images/chapter2/entrevistas/segmento1-juan.jpeg) | [URL privado de Juan David](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBNIOPfQFteTauaqSpFRudwAVkZDD4gdqybcDFCt89VQ6c?e=JVG3hx&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6NDgzLjMyfX0%3D) | 00:08:03 | 05:04 |
+| 1 | Joaquín Ríos | 26 años | La Molina | ![Foto](../assets/images/chapter2/entrevistas/segmento1-joaquin.jpeg) | [URL privado de Joaquín](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBNIOPfQFteTauaqSpFRudwAVkZDD4gdqybcDFCt89VQ6c?e=FXuy28&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MC4zNX19) | 00:00:00 | 08:03 |
+| 2 | Juan David Haro Ramos | 21 años | Ate Vitarte | ![Foto](../assets/images/chapter2/entrevistas/segmento1-juan.jpeg) | [URL privado de Juan David](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBNIOPfQFteTauaqSpFRudwAVkZDD4gdqybcDFCt89VQ6c?e=JVG3hx&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6NDgzLjMyfX0%3D) | 00:08:03 | 05:04 |
 | 3 | Ariana Escalante | 24 años | San Juan de Lurigancho | ![Foto](../assets/images/chapter2/entrevistas/segmento1-ariana.jpeg) | [URL privado de Ariana](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBNIOPfQFteTauaqSpFRudwAVkZDD4gdqybcDFCt89VQ6c?e=2cqaHb&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6Nzg4LjAxfX0%3D) | 00:13:07 | 05:48 |
 
-**Resumenes de Entrevistas**<br>
+**Resúmenes de Entrevistas**<br>
 
 *Resumen de entrevista 1:* <br>
 Joaquín tiene 26 años, reside en La Molina y es **cogerente de Ríos Transporte**, un negocio familiar cuyos integrantes son todos dueños y que cuenta con aproximadamente tres camiones pequeños. Además de administrar la operación, conduce uno de los vehículos a diario en rutas que parten de La Molina hacia el Centro de Lima. Su formación en marketing se refleja en un perfil **proactivo** para captar clientes: entrega su tarjeta de contacto a mayoristas de los mercados, realiza campañas en Facebook e Instagram y cuida a sus clientes actuales para generar recomendaciones boca a boca. El celular es su principal herramienta durante la jornada, en la que usa **WhatsApp para comunicarse con clientes y Google Maps y Waze para consultar rutas y tráfico**; la computadora la reserva para las noches, cuando revisa hojas de Excel y temas contables.
@@ -92,7 +92,7 @@ Ariana Isabel Escalante Sánchez tiene 24 años, reside en San Juan de Luriganch
 
 Su principal problema es que **entre el 45 % y el 50 % de las veces regresa sin carga**, debido a la falta de clientes y oportunidades compatibles con su ruta. Para ella es muy frustrante y preocupante porque aún paga **las cuotas del vehículo, el mantenimiento y los seguros**, y si regresa vacía **el combustible y el peaje se llevan la ganancia del viaje de ida**. También le frustran **la desconfianza que enfrenta por ser joven, los intermediarios que cobran una comisión injusta solo por pasar un contacto y la incertidumbre sobre si el cliente cumplirá con el pago**. Su principal meta es **consolidar su negocio, conseguir clientes confiables y aumentar la rentabilidad de cada recorrido**.
 
-Aariana confiaría en un sistema que sugiera cargas automáticamente, siempre que la información sea transparente, porque le ahorraría el tiempo de llamar o buscar a ciegas. Estaría dispuesta a esperar **entre 30 y 45 minutos** revisando el celular en el punto de entrega si eso significa regresar con carga pagada. Considera importante negociar con el cliente detalles como los tiempos de espera, pero está abierta a que la plataforma gestione los pagos si garantiza que el cliente cumpla. Valora las **calificaciones de los clientes**, que le permiten filtrar clientes problemáticos o morosos antes de aceptar, y el **monitoreo en tiempo real**, que aporta seriedad al viaje, le da respaldo ante cualquier reclamo y evita que el cliente deba llamarla mientras conduce. Ve la digitalización como una oportunidad para **reducir la dependencia de intermediarios y modernizar el sector del transporte**, tema que comenta con compañeros de su edad, y recomendaría la aplicación a otros transportistas.
+Ariana confiaría en un sistema que sugiera cargas automáticamente, siempre que la información sea transparente, porque le ahorraría el tiempo de llamar o buscar a ciegas. Estaría dispuesta a esperar **entre 30 y 45 minutos** revisando el celular en el punto de entrega si eso significa regresar con carga pagada. Considera importante negociar con el cliente detalles como los tiempos de espera, pero está abierta a que la plataforma gestione los pagos si garantiza que el cliente cumpla. Valora las **calificaciones de los clientes**, que le permiten filtrar clientes problemáticos o morosos antes de aceptar, y el **monitoreo en tiempo real**, que aporta seriedad al viaje, le da respaldo ante cualquier reclamo y evita que el cliente deba llamarla mientras conduce. Ve la digitalización como una oportunidad para **reducir la dependencia de intermediarios y modernizar el sector del transporte**, tema que comenta con compañeros de su edad, y recomendaría la aplicación a otros transportistas.
 
 
 **Segmento 2: Pequeños y Medianos Emprendedores**
@@ -101,11 +101,11 @@ Aariana confiaría en un sistema que sugiera cargas automáticamente, siempre qu
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | Jannet Párraga | 48 años | Ate | ![Foto](../assets/images/chapter2/entrevistas/segmento2-jannet.jpeg) | [URL privado de Jannet](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBNIOPfQFteTauaqSpFRudwAVkZDD4gdqybcDFCt89VQ6c?e=a6K1kp&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MTEzNy4wNX19) | 00:18:55 | 10:31 |
 | 2 | Almendra Lavi | 21 años | La Victoria | ![Foto](../assets/images/chapter2/entrevistas/segmento2-almendra.jpeg) | [URL privado de Almendra](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBNIOPfQFteTauaqSpFRudwAVkZDD4gdqybcDFCt89VQ6c?e=N1IZTh&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MTc2Ni44fX0%3D) | 00:29:26 | 12:46 |
-| 3 | Camila Flores | 23 años | Surco | ![Foto](../assets/images/chapter2/entrevistas/segmento2-camila.jpeg) | [URL privado de Camila](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBNIOPfQFteTauaqSpFRudwAVkZDD4gdqybcDFCt89VQ6c?e=jdKGfQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MjUzMy4xOX19) | 00:42:12 | 05:41 |
+| 3 | Camila Flores | 23 años | Santiago de Surco | ![Foto](../assets/images/chapter2/entrevistas/segmento2-camila.jpeg) | [URL privado de Camila](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBNIOPfQFteTauaqSpFRudwAVkZDD4gdqybcDFCt89VQ6c?e=jdKGfQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MjUzMy4xOX19) | 00:42:12 | 05:41 |
 
 
 
-**Resumenes de Entrevistas**<br>
+**Resúmenes de Entrevistas**<br>
 
 *Resumen de entrevista 1:* <br>
 Jannet Párraga tiene 48 años, reside en Ate y se dedica al rubro de los cosméticos. Su emprendimiento surgió por **necesidad económica**, cuando dejó de trabajar en una oficina y necesitaba generar ingresos mientras tenía un hijo pequeño. Actualmente realiza aproximadamente **20 pedidos de mercadería al mes**, que pueden incluir cremas, champús y otros productos. Gestiona su negocio principalmente desde el celular y utiliza **Instagram, Facebook y WhatsApp** para promocionar sus productos, compartir catálogos y mantener contacto con sus clientes. Prefiere los dispositivos Samsung y busca información para mejorar su negocio mediante Google, blogs de emprendedores y herramientas de inteligencia artificial.
@@ -241,7 +241,6 @@ Entrevistados:
 | Demográfica | Edad entre 21 y 48 años (promedio 30,7) | 3 de 3 | 100 % | E1, E2, E3 | 48, 21 y 23 años |
 | Demográfica | Edad de 23 años o menos | 2 de 3 | 66,7 % | E2, E3 | 21 y 23 años |
 | Demográfica | Negocio ubicado en Lima | 3 de 3 | 100 % | E1, E2, E3 | Ate, La Victoria y Santiago de Surco |
-| Demográfica | Divorciada con un hijo pequeño al iniciar su emprendimiento | 1 de 3 | 33,3 % | E1 | Rasgo individual de Jannet |
 | Ocupación | Dueña o gerente de su propio negocio | 3 de 3 | 100 % | E1, E2, E3 | Emprendedora, cogerente y propietaria |
 | Ocupación | Rubros distintos: cosméticos, tecnología y pastelería | 3 de 3 | 100 % | E1, E2, E3 | Sin coincidencia de rubro, por lo que el segmento es transversal |
 | Ocupación | Envíos recurrentes | 3 de 3 | 100 % | E1, E2, E3 | 20 pedidos al mes, de 100 a 500 por semana y de 80 a 100 al mes |
@@ -249,7 +248,7 @@ Entrevistados:
 | Dispositivos | Laptop como herramienta principal de gestión | 1 de 3 | 33,3 % | E2 | Reconoce que sus clientes usan el celular |
 | Canales digitales | Usan redes sociales para vender o comunicarse | 3 de 3 | 100 % | E1, E2, E3 | E1 Instagram, Facebook y WhatsApp; E2 redes y tienda web; E3 WhatsApp e Instagram |
 | Canales digitales | Usan WhatsApp e Instagram | 2 de 3 | 66,7 % | E1, E3 | Catálogos, promoción y contacto con clientes |
-| Canales digitales | Tienda web y pasarelas de pago | 1 de 3 | 33,3 % | E2 | Venta de productos de ticket alto |
+| Canales digitales | Tienda web y pasarelas de pago | 1 de 3 | 33,3 % | E2 | Comercializa sus productos en línea |
 | Transporte actual | Dependen de un tercero para transportar sus productos | 3 de 3 | 100 % | E1, E2, E3 | E1 empresa tercerizada; E2 aliado comercial con almacén; E3 Uber e InDrive |
 | Transporte actual | Trabajan con un transportista o aliado fijo | 2 de 3 | 66,7 % | E1, E2 | Relación de confianza de largo plazo |
 | Marcas de referencia | Samsung como marca de confianza en tecnología | 1 de 3 | 33,3 % | E1 | Rasgo individual de Jannet |
@@ -269,10 +268,10 @@ Entrevistados:
 | Adopción | Recomendarían la plataforma si funciona correctamente | 3 de 3 | 100 % | E1, E2, E3 | E2 con reserva sobre compartir su diferencial competitivo |
 | Adopción | Prefieren transportistas fidelizados o recomendados | 2 de 3 | 66,7 % | E1, E2 | Confianza previa con su proveedor actual |
 | Adopción | Prefieren pagar por la aplicación si ofrece garantías | 1 de 3 | 33,3 % | E1 | Opuesto a E3, que prefiere pagar directo por considerarlo más humano |
-| Personalidad | Proactiva, esforzada, empática, cooperativa y respetuosa | 1 de 3 | 33,3 % | E1 | Rasgo individual de Jannet |
+| Personalidad | Proactiva, esforzada, empática y respetuosa | 1 de 3 | 33,3 % | E1 | Rasgo individual de Jannet |
 | Influencias | Busca información en Google, blogs de emprendedores e inteligencia artificial | 1 de 3 | 33,3 % | E1 | Rasgo individual de Jannet |
 
-**Variables no recolectadas en este segmento:** estado civil y composición familiar de E2 y E3, personalidad de E2 y E3, y navegador de preferencia.
+**Variables no recolectadas en este segmento:** estado civil de las tres entrevistadas, composición familiar de E2 y E3, personalidad de E2 y E3, y navegador de preferencia.
 
 **Rasgos individuales (33,3 %)**
 - **Preferir pagar mediante la app con garantías (E1)** frente a **pagar directamente al transportista por considerarlo más humano (E3)**, posturas opuestas.
