@@ -30,7 +30,7 @@ Una coincidencia importante es que ambos segmentos dedican mucho esfuerzo a la "
 <br>
 
 ### 2.3.3 User Journey Mapping
-A continuación se presentan las versiones As-Is de los User Journey Maps, es decir, el recorrido actual que experimenta cada usuario para lograr su objetivo sin la existencia de nuestra plataforma. Para el Transportista, se ilustra el viaje desde que finaliza un servicio hasta que intenta conseguir una carga de retorno para no viajar vacío. Para el Emprendedor MYPE, se ilustra el proceso desde que recibe un pedido hasta que logra coordinar y verificar la entrega del mismo.
+A continuación se presentan las versiones As-Is de los User Journey Maps, es decir, el recorrido actual que experimenta cada usuario para lograr su objetivo sin la existencia de nuestra plataforma. Para el Transportista, se ilustra el viaje desde que finaliza un servicio hasta que intenta conseguir una carga de retorno para no viajar vacío. Para el Emprendedor MYPE, se ilustra el proceso desde que recibe un pedido hassta que logra coordinar y verificar la entrega del mismo.
 
 #### User Persona 1: Juan David Ramos
 ![User Journey Map de Juan David, buscando carga para retorno](../assets/images/chapter2/needfinding/user-journey-map-juan.png)
