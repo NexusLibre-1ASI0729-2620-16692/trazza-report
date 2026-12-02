@@ -1,4 +1,6 @@
-## 3.1. User Stories y Epics
+# Capítulo III: Requirements Specification
+
+## 3.1. User Stories
 
 A partir del análisis de las entrevistas y el modelo de negocio, se identifica que la plataforma actúa como un nexo logístico entre **Transportistas de Carga Terrestre**, quienes enfrentan pérdidas de rentabilidad por fletes de retorno vacíos, y **Pequeños y Medianos Emprendedores**, que buscan envíos más económicos, seguros y directos. 
 
