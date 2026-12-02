@@ -1,4 +1,4 @@
-workspace "Trazza" "C4 model of the Trazza logistics platform (StackRoot): connects carriers with empty return trips and small/medium entrepreneurs who need to ship goods in Lima." {
+workspace "Trazza" "C4 model of the Trazza logistics platform (NexusLibre): connects carriers with empty return trips and small/medium entrepreneurs who need to ship goods in Lima." {
 
     model {
 
@@ -25,26 +25,28 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (StackRoot): conne
 
             landing = container "Landing Page" "Static website presenting the value proposition for each segment (carrier and entrepreneur), testimonials, and links to sign up and log in." "HTML, CSS, JavaScript (deployed on AWS Amplify)" "Static Site"
 
-            webapp = container "Web Application" "Single-Page Application that runs in the user's browser and delivers all of Trazza's functionality." "Vue.js, JavaScript (deployed on AWS Amplify)" "Web Browser" {
+            webHosting = container "Web Hosting Server" "Hosts and serves the static files (HTML, CSS, JS) of the Single-Page Application." "AWS Amplify Hosting"
 
-                webIam = component "IAM & Profiles (Frontend)" "Sign up, login, carrier and entrepreneur profiles, fleet management and identity validation." "Vue.js Bounded Context Module"
-                webMatch = component "Matchmaking & Routing (Frontend)" "Return route publishing, shipment requests, load suggestions, search, negotiation and chat." "Vue.js Bounded Context Module"
-                webMonitor = component "Service Execution & Monitoring (Frontend)" "Pickup and delivery confirmation, live map, browser geolocation sharing, route deviation alerts, trip history and incident reporting." "Vue.js Bounded Context Module"
-                webPayment = component "Payment & Billing (Frontend)" "Payment of the agreed rate, payment status, payment history and receipts." "Vue.js Bounded Context Module"
-                webReputation = component "Loyalty & Reputation (Frontend)" "Carrier and entrepreneur ratings and reputation display." "Vue.js Bounded Context Module"
+            webapp = container "Single-Page Application" "Application that runs in the user's browser and delivers all of Trazza's functionality." "Angular, TypeScript" "Web Browser" {
+
+                webIam = component "IAM & Profiles (Frontend)" "Sign up, login, carrier and entrepreneur profiles, fleet management and identity validation." "Angular Bounded Context Module"
+                webMatch = component "Matchmaking & Routing (Frontend)" "Return route publishing, shipment requests, load suggestions, search, negotiation and chat." "Angular Bounded Context Module"
+                webMonitor = component "Service Execution & Monitoring (Frontend)" "Pickup and delivery confirmation, live map, browser geolocation sharing, route deviation alerts, trip history and incident reporting." "Angular Bounded Context Module"
+                webPayment = component "Payment & Billing (Frontend)" "Payment of the agreed rate, payment status, payment history and receipts." "Angular Bounded Context Module"
+                webReputation = component "Loyalty & Reputation (Frontend)" "Carrier and entrepreneur ratings and reputation display." "Angular Bounded Context Module"
             }
 
-            api = container "API Application" "RESTful backend service that exposes Trazza's business logic, secures routes with JWT, and runs the matching engine and routing algorithms." "C#, ASP.NET Core (deployed on AWS EC2)" "API" {
+            api = container "API Application" "RESTful backend service that exposes Trazza's business logic, secures routes with JWT, and runs the matching engine and routing algorithms." "Java, Spring Boot" "API" {
 
-                apiIam = component "IAM & Profiles" "Registration, JWT authentication, password hashing, profiles, vehicles and identity validation (KYC)." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiMatch = component "Matchmaking & Routing" "Core Domain: manages return routes and shipment requests, runs the AI matching engine, computes routes (Dijkstra, TSP, Backtracking, BFS) and handles negotiation and chat." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiMonitor = component "Service Execution & Monitoring" "Manages the trip lifecycle, receives location coordinates (browser geolocation now, GPS/IoT devices in the future), detects route deviations and records cargo incidents." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiPayment = component "Payment & Billing" "Registers payment transactions for completed trips, integrates with the payment gateway and issues receipts." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiReputation = component "Loyalty & Reputation" "Records ratings between users and maintains each user's reputation summary." "ASP.NET Core Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiNotif = component "Notifications" "Generates and sends notifications for business events (matches, proposals, status changes, payments, alerts)." "ASP.NET Core Cross-cutting Service"
+                apiIam = component "IAM & Profiles" "Registration, JWT authentication, password hashing, profiles, vehicles and identity validation (KYC)." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
+                apiMatch = component "Matchmaking & Routing" "Core Domain: manages return routes and shipment requests, runs the AI matching engine, computes routes (Dijkstra, TSP, Backtracking, BFS) and handles negotiation and chat." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
+                apiMonitor = component "Service Execution & Monitoring" "Manages the trip lifecycle, receives location coordinates (browser geolocation now, GPS/IoT devices in the future), detects route deviations and records cargo incidents." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
+                apiPayment = component "Payment & Billing" "Registers payment transactions for completed trips, integrates with the payment gateway and issues receipts." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
+                apiReputation = component "Loyalty & Reputation" "Records ratings between users and maintains each user's reputation summary." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
+                apiNotif = component "Notifications" "Generates and sends notifications for business events (matches, proposals, status changes, payments, alerts)." "Spring Boot Cross-cutting Service"
             }
 
-            db = container "Database" "Stores users, profiles, vehicles, return routes, requests, negotiations, trips, incidents, payments, receipts and ratings." "MySQL (AWS RDS)" "Database"
+            db = container "Database" "Stores users, profiles, vehicles, return routes, requests, negotiations, trips, incidents, payments, receipts and ratings." "MySQL" "Database"
         }
 
         # ---------------------------------------------------------------
@@ -70,9 +72,10 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (StackRoot): conne
         carrier -> webapp "Manages routes, loads, trips and payments" "HTTPS"
         entrepreneur -> webapp "Manages shipments, tracks goods and pays" "HTTPS"
 
-        landing -> webapp "Redirects to sign up and login" "HTTPS"
+        landing -> webHosting "Redirects to sign up and login" "HTTPS"
+        webHosting -> webapp "Delivers the Single-Page Application to the user's browser" "HTTPS"
         webapp -> api "Consumes business services" "JSON/HTTPS (REST + JWT)"
-        api -> db "Reads and writes data" "SQL/TCP (EF Core)"
+        api -> db "Reads and writes data" "SQL/TCP (Spring Data JPA)"
         webapp -> maps "Renders maps and routes in the browser" "HTTPS/JavaScript"
         webapp -> paymentGw "Tokenizes payment data in the browser" "HTTPS/JavaScript"
         api -> maps "Retrieves distances, times and geocoding" "HTTPS/JSON"
@@ -117,11 +120,11 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (StackRoot): conne
         gps -> apiMonitor "Reports GPS coordinates and cargo status" "HTTPS/JSON"
         paymentGw -> apiPayment "Confirms payment status (webhook)" "HTTPS/JSON"
 
-        apiIam -> db "Reads and writes users, profiles and vehicles" "SQL/TCP (EF Core)"
-        apiMatch -> db "Reads and writes routes, requests and negotiations" "SQL/TCP (EF Core)"
-        apiMonitor -> db "Reads and writes trips, locations and incidents" "SQL/TCP (EF Core)"
-        apiPayment -> db "Reads and writes payment transactions and receipts" "SQL/TCP (EF Core)"
-        apiReputation -> db "Reads and writes ratings and reputation summaries" "SQL/TCP (EF Core)"
+        apiIam -> db "Reads and writes users, profiles and vehicles" "SQL/TCP (Spring Data JPA)"
+        apiMatch -> db "Reads and writes routes, requests and negotiations" "SQL/TCP (Spring Data JPA)"
+        apiMonitor -> db "Reads and writes trips, locations and incidents" "SQL/TCP (Spring Data JPA)"
+        apiPayment -> db "Reads and writes payment transactions and receipts" "SQL/TCP (Spring Data JPA)"
+        apiReputation -> db "Reads and writes ratings and reputation summaries" "SQL/TCP (Spring Data JPA)"
 
         apiIam -> kyc "Validates the carrier's national ID" "HTTPS/JSON"
         apiMatch -> maps "Retrieves distances and times for the cost matrix" "HTTPS/JSON"
@@ -147,7 +150,7 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (StackRoot): conne
 
             deploymentNode "AWS Amplify" "Static hosting and CI/CD" "AWS Amplify Hosting" {
                 containerInstance landing
-                containerInstance webapp
+                containerInstance webHosting
             }
 
             deploymentNode "AWS EC2" "Application server" "Amazon EC2 (Linux)" {
@@ -172,7 +175,7 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (StackRoot): conne
             autoLayout lr
         }
 
-        component webapp "Components-WebApp" "Component diagram (Level 3): Web Application, divided by Bounded Contexts." {
+        component webapp "Components-SPA" "Component diagram (Level 3): Single-Page Application, divided by Bounded Contexts." {
             include *
             autoLayout lr
         }
