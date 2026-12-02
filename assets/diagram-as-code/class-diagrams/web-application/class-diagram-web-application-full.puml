@@ -1,0 +1,1197 @@
+@startuml
+title Trazza - Class Diagram (Web Application, by Bounded Context)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "IAM & Profiles Bounded Context" as iam {
+  class Dni <<value object>> {
+      + {static} PATTERN: string
+      + value: string
+  }
+
+  class Driver <<entity>> {
+      + id: number
+      + fullName: string
+      + sex: DriverSex | null
+      + experienceStars: number
+      + isActive: boolean
+  }
+
+  class Email <<value object>> {
+      + {static} PATTERN: string
+      + value: string
+      + equals(other: Email): boolean
+  }
+
+  interface IdentityVerification {
+      + id: number
+      + provider: string
+      + status: string
+      + externalReference: string | null
+      + rejectionReason: string | null
+      + submittedAt: string
+      + reviewedAt: string | null
+  }
+
+  class LicensePlate <<value object>> {
+      + {static} PATTERN: string
+      + value: string
+      + equals(other: LicensePlate): boolean
+  }
+
+  interface MerchantProfile {
+      + id: string
+      + businessName: string
+      + ruc: string
+      + businessType: string
+  }
+
+  class Phone <<value object>> {
+      + {static} PATTERN: string
+      + value: string
+      + formatted: string
+  }
+
+  class Ruc <<value object>> {
+      + {static} PATTERN: string
+      + value: string
+      + isCompany: boolean
+  }
+
+  class SavedAddress <<entity>> {
+      + id: number
+      + label: string
+      + address: string
+      + district: string | null
+      + latitude: number
+      + longitude: number
+  }
+
+  class User <<entity>> {
+      + id: string
+      + email: string
+      + roles: UserRole[]
+      + fullName: string
+      + dniMasked: string
+      + phone: string | null
+      + kycStatus: string | null
+      + carrierProfileId: string | null
+      + merchantProfile: MerchantProfile | null
+      + createdAt: string | null
+      + isCarrier: boolean
+      + isMerchant: boolean
+      + hasBothRoles: boolean
+      + isIdentityValidated: boolean
+      + hasRole(role: string | null | undefined): boolean
+  }
+
+  enum UserRole {
+      CARRIER
+      MERCHANT
+  }
+
+  class Vehicle <<entity>> {
+      + id: string
+      + plate: string
+      + model: string
+      + maxLoadKg: number
+      + cargoLengthM: number
+      + cargoWidthM: number
+      + cargoHeightM: number
+      + cargoVolumeM3: number | null
+      + photoS3Key: string | null
+      + isActive: boolean
+      + label: string
+  }
+
+  interface MerchantData <<command>> {
+      + businessName: string
+      + ruc: string
+      + businessType: string
+  }
+
+  class SignInCommand <<command>> {
+      + email: string
+      + password: string
+  }
+
+  class SignUpCommand <<command>> {
+      + {static} MIN_PASSWORD_LENGTH: number
+      + email: string
+      + password: string
+      + fullName: string
+      + dni: string
+      + phone: string
+      + roles: UserRole[]
+      + merchant: MerchantData | null
+      + {static} merchantData(props: object): MerchantData
+  }
+
+  class FleetStore <<store>> {
+      - iamApi: IamApi
+      + vehicles: Signal<Vehicle[]>
+      + drivers: Signal<Driver[]>
+      + savedAddresses: Signal<SavedAddress[]>
+      + loaded: Signal
+      + activeVehicles: Signal
+      + activeDrivers: Signal
+      + loadFleet(): Promise<void>
+      + loadSavedAddresses(): Promise<void>
+      + saveVehicle(vehicle: Vehicle): Promise<void>
+      + deactivateVehicle(vehicle: Vehicle): Promise<void>
+      + saveDriver(driver: Driver): Promise<void>
+      + deactivateDriver(driver: Driver): Promise<void>
+      + createSavedAddress(address: SavedAddress): Promise<void>
+      + deleteSavedAddress(address: SavedAddress): Promise<void>
+  }
+
+  class IamStore <<store>> {
+      - iamApi: IamApi
+      - storage: SessionTokenStorage
+      - selectedRole: WritableSignal<string | null>
+      + currentUser
+      + isSignedIn: Signal
+      + roles
+      + activeRole
+      + isCarrier: Signal
+      + isMerchant: Signal
+      + verifications: Signal<IdentityVerification[]>
+      + processing: Signal
+      + signIn(command: SignInCommand): Promise<User | null>
+      + signUp(command: SignUpCommand): Promise<User | null>
+      + signOut(): Promise<void>
+      + refreshAccount(): Promise<void>
+      + switchRole(role: UserRole): void
+      + updateIdentity(fullName: string, phone: string): Promise<void>
+      + addRole(role: UserRole, merchant: MerchantData | null): Promise<void>
+      + updateMerchantProfile(businessName: string, businessType: string): Promise<void>
+      + loadVerifications(): Promise<void>
+      + submitVerification(documentFrontS3Key: string | null, documentBackS3Key: string | null): Promise<void>
+  }
+
+  class IamApi <<api>> {
+      + {static} AUTHENTICATION_PATH
+      + {static} USERS_PATH: string
+      + vehicles: BaseApiEndpoint
+      + drivers: BaseApiEndpoint
+      + savedAddresses: BaseApiEndpoint
+      + signUp(command: SignUpCommand): Observable<AuthenticatedSessionResource>
+      + signIn(command: SignInCommand): Observable<AuthenticatedSessionResource>
+      + signOut(refreshToken: string): Observable<void>
+      + getMe(): Observable<AccountResource>
+      + updateIdentity(fullName: string, phone: string): Observable<AccountResource>
+      + addRole(role: string, merchant: MerchantData | null): Observable<AccountResource>
+      + updateMerchantProfile(businessName: string, businessType: string): Observable<AccountResource>
+      + listIdentityVerifications(): Observable<IdentityVerification[]>
+      + submitIdentityVerification(documentFrontS3Key: string | null, documentBackS3Key: string | null): Observable<IdentityVerification>
+  }
+
+  class DriverAssembler <<assembler>> {
+      + toEntityFromResource(resource: DriverResource): Driver
+      + toResourceFromEntity(driver: Driver): Record<string, unknown>
+  }
+
+  class SavedAddressAssembler <<assembler>> {
+      + toEntityFromResource(resource: SavedAddressResource): SavedAddress
+      + toResourceFromEntity(address: SavedAddress): Record<string, unknown>
+  }
+
+  class UserAssembler <<assembler>> {
+      + {static} toEntityFromResource(resource: AccountResource): User
+  }
+
+  class VehicleAssembler <<assembler>> {
+      + toEntityFromResource(resource: VehicleResource): Vehicle
+      + toResourceFromEntity(vehicle: Vehicle): Record<string, unknown>
+  }
+
+  class SessionRefresher <<service>> {
+      - http: HttpClient
+      - storage: SessionTokenStorage
+      - inFlight: Observable<string> | null
+      + refresh(): Observable<string>
+  }
+
+  class SessionTokenStorage <<service>> {
+      + {static} KEYS
+      + account: Signal<AccountResource | null>
+      + accessToken: string | null
+      + refreshToken: string | null
+      + activeRole: string | null
+      + save(session: AuthenticatedSessionResource): void
+      + saveAccount(account: AccountResource): void
+      + clear(): void
+  }
+
+  class DriverList <<view>> {
+      # store: FleetStore
+      # columns: unknown[]
+      + ngOnInit(): void
+      # open(driver: Driver | null): void
+      # deactivate(driver: Driver): void
+  }
+
+  class Profile <<view>> {
+      # store: IamStore
+      # locale: LocaleService
+      # user
+      # identityForm
+      # businessForm
+      # newMerchantForm
+      + ngOnInit(): void
+      # saveIdentity(): void
+      # saveBusiness(): void
+      # addCarrierRole(): void
+      # addMerchantRole(): void
+      # verify(): void
+  }
+
+  class SavedAddressList <<view>> {
+      # store: FleetStore
+      # columns: unknown[]
+      + ngOnInit(): void
+      # open(): void
+      # remove(address: SavedAddress): void
+  }
+
+  class SignIn <<view>> {
+      + redirect: InputSignal<string>
+      # store: IamStore
+      # showPassword: WritableSignal
+      # form: FormBuilder
+      # submit(): Promise<void>
+  }
+
+  class SignUp <<view>> {
+      # store: IamStore
+      # allRoles
+      # roles: WritableSignal<UserRole[]>
+      # needsBusiness: Signal
+      # form: FormBuilder
+      # toggleRole(role: UserRole, checked: boolean): void
+      # submit(): Promise<void>
+  }
+
+  class VehicleList <<view>> {
+      # store: FleetStore
+      # columns: unknown[]
+      + ngOnInit(): void
+      # open(vehicle: Vehicle | null): void
+      # deactivate(vehicle: Vehicle): void
+  }
+
+  class DriverDialog <<component>> {
+      # driver
+      # sexOptions: object[]
+      # stars: WritableSignal
+      # form: FormBuilder
+      # save(): Promise<void>
+  }
+
+  class SavedAddressDialog <<component>> {
+      # place: WritableSignal<Place>
+      # form: FormBuilder
+      # save(): Promise<void>
+  }
+
+  class VehicleDialog <<component>> {
+      # vehicle
+      # form: FormBuilder
+      # save(): Promise<void>
+  }
+
+}
+
+package "Matchmaking & Routing Bounded Context" as matchmaking {
+  class MatchProposal <<entity>> {
+      + id: string
+      + offeredRate: number
+      + currency: string
+      + status: string
+      + respondedAt: string | null
+      + createdAt: string | null
+      + route: ReturnRoute
+      + shipment: ShipmentRequest
+      + carrier: Party
+      + merchant: Party
+      + tripId: string | null
+      + isPending: boolean
+      + isAccepted: boolean
+      + chatOpen: boolean
+  }
+
+  interface Message {
+      + id: number
+      + senderId: string
+      + senderName: string
+      + isMine: boolean
+      + content: string
+      + sentAt: string
+      + readAt: string | null
+  }
+
+  interface Party {
+      + name: string
+      + phone: string | null
+  }
+
+  class ReturnRoute <<entity>> {
+      + {static} MAX_SHIPMENTS: number
+      + id: string
+      + origin: Place
+      + destination: Place
+      + departureAt: string
+      + maxShipments: number
+      + status: string
+      + vehicle: RouteVehicle
+      + driverId: number | null
+      + driverName: string | null
+      + acceptedShipments: number
+      + availableWeightKg: number
+      + availableVolumeM3: number
+      + pendingProposals: number
+      + createdAt: string | null
+      + label: string
+      + isOpen: boolean
+      + isClosed: boolean
+      + canBeCancelled: boolean
+      + freeSlots: number
+  }
+
+  interface RouteVehicle {
+      + id: string
+      + plate: string
+      + model: string
+  }
+
+  class ShipmentRequest <<entity>> {
+      + id: string
+      + description: string
+      + weightKg: number
+      + volumeM3: number
+      + pickup: Place
+      + delivery: Place
+      + pickupFrom: string
+      + pickupUntil: string
+      + status: string
+      + merchantName: string
+      + pendingProposals: number
+      + cancellationReason: string | null
+      + cancelledAt: string | null
+      + createdAt: string | null
+      + label: string
+      + isOpen: boolean
+  }
+
+  class CreateMatchProposalCommand <<command>> {
+      + shipmentRequestId: string
+      + returnRouteId: string
+      + offeredRate: number
+      + currency: string
+  }
+
+  class CreateReturnRouteCommand <<command>> {
+      + vehicleId: string
+      + driverId: number | null
+      + origin: Place
+      + destination: Place
+      + departureAt: string
+      + maxShipments: number
+      + {static} place(place: Place): Place
+  }
+
+  class CreateShipmentRequestCommand <<command>> {
+      + description: string
+      + weightKg: number
+      + volumeM3: number
+      + pickup: Place
+      + delivery: Place
+      + pickupFrom: string
+      + pickupUntil: string
+  }
+
+  class MatchmakingStore <<store>> {
+      - api: MatchmakingApi
+      + myRoutes: Signal<ReturnRoute[]>
+      + myShipments: Signal<ShipmentRequest[]>
+      + openShipments: Signal<ShipmentRequest[]>
+      + proposals: Signal<MatchProposal[]>
+      + loaded: Signal
+      + openRoutes: Signal
+      + myOpenShipments: Signal
+      + pendingProposals: Signal
+      + loadAll(role: string): Promise<void>
+      + loadCarrierData(): Promise<void>
+      + loadMerchantData(): Promise<void>
+      + loadProposals(): Promise<void>
+      + getRoute(id: string): Promise<ReturnRoute>
+      + createRoute(command: CreateReturnRouteCommand): Promise<ReturnRoute>
+      + cancelRoute(route: ReturnRoute): Promise<void>
+      + suggestShipments(routeId: string): Promise<ShipmentRequest[]>
+      + createShipment(command: CreateShipmentRequestCommand): Promise<ShipmentRequest>
+      + cancelShipment(shipment: ShipmentRequest, reason: string): Promise<void>
+      + suggestRoutes(shipmentId: string): Promise<ReturnRoute[]>
+      + getProposal(id: string): Promise<MatchProposal>
+      + createProposal(command: CreateMatchProposalCommand): Promise<MatchProposal>
+      + respondProposal(proposal: MatchProposal, action: ProposalAction): Promise<MatchProposal>
+      + listMessages(proposalId: string): Promise<Message[]>
+      + sendMessage(proposalId: string, content: string): Promise<Message>
+  }
+
+  class MatchmakingApi <<api>> {
+      + {static} RETURN_ROUTES_PATH: string
+      + {static} SHIPMENT_REQUESTS_PATH: string
+      + {static} MATCH_PROPOSALS_PATH: string
+      + listMyRoutes(): Observable<ReturnRoute[]>
+      + getRoute(id: string): Observable<ReturnRoute>
+      + createRoute(command: CreateReturnRouteCommand): Observable<ReturnRoute>
+      + cancelRoute(id: string): Observable<ReturnRoute>
+      + suggestShipments(routeId: string): Observable<ShipmentRequest[]>
+      + listMyShipments(): Observable<ShipmentRequest[]>
+      + listOpenShipments(): Observable<ShipmentRequest[]>
+      + createShipment(command: CreateShipmentRequestCommand): Observable<ShipmentRequest>
+      + cancelShipment(id: string, reason: string): Observable<ShipmentRequest>
+      + suggestRoutes(shipmentId: string): Observable<ReturnRoute[]>
+      + listProposals(): Observable<MatchProposal[]>
+      + getProposal(id: string): Observable<MatchProposal>
+      + createProposal(command: CreateMatchProposalCommand): Observable<MatchProposal>
+      + respondProposal(id: string, action: ProposalAction): Observable<MatchProposal>
+      + listMessages(proposalId: string): Observable<Message[]>
+      + sendMessage(proposalId: string, content: string): Observable<Message>
+  }
+
+  class MatchmakingAssembler <<assembler>> {
+      + {static} toReturnRoute(resource: ReturnRouteResource): ReturnRoute
+      + {static} toShipmentRequest(resource: ShipmentRequestResource): ShipmentRequest
+      + {static} toMatchProposal(resource: MatchProposalResource): MatchProposal
+      + {static} toMessage(resource: MessageResource): Message
+  }
+
+  class OpenShipments <<view>> {
+      # store: MatchmakingStore
+      # locale: LocaleService
+      # loading: WritableSignal
+      # columns: unknown[]
+      + ngOnInit(): void
+      # offer(shipment: ShipmentRequest): void
+  }
+
+  class ProposalDetail <<view>> {
+      + id: InputSignal<string>
+      # iamStore: IamStore
+      # locale: LocaleService
+      # proposal: WritableSignal<MatchProposal | null>
+      # busy: WritableSignal
+      # counterpart
+      # stops
+      + ngOnInit(): void
+      # ask(action: ProposalAction): void
+  }
+
+  class ProposalList <<view>> {
+      # store: MatchmakingStore
+      # iamStore: IamStore
+      # locale: LocaleService
+      # loading: WritableSignal
+      # columns: unknown[]
+      + ngOnInit(): void
+      # open(proposal: MatchProposal): void
+  }
+
+  class ReturnRouteForm <<view>> {
+      # fleet: FleetStore
+      # minDateTime
+      # origin: WritableSignal<Place>
+      # destination: WritableSignal<Place>
+      # sending: WritableSignal
+      # form: FormBuilder
+      + ngOnInit(): void
+      # submit(): Promise<void>
+  }
+
+  class ReturnRouteList <<view>> {
+      # store: MatchmakingStore
+      # locale: LocaleService
+      # columns: unknown[]
+      + ngOnInit(): void
+      # cancel(route: ReturnRoute): void
+  }
+
+  class RouteSuggestions <<view>> {
+      + id: InputSignal<string>
+      # locale: LocaleService
+      # route: WritableSignal<ReturnRoute | null>
+      # suggestions: WritableSignal<ShipmentRequest[]>
+      # loading: WritableSignal
+      # columns: unknown[]
+      # stops
+      + ngOnInit(): void
+      # offer(shipment: ShipmentRequest): void
+  }
+
+  class ShipmentRequestForm <<view>> {
+      # fleet: FleetStore
+      # minDateTime
+      # pickup: WritableSignal<Place>
+      # delivery: WritableSignal<Place>
+      # sending: WritableSignal
+      # form: FormBuilder
+      + ngOnInit(): void
+      # submit(): Promise<void>
+  }
+
+  class ShipmentRequestList <<view>> {
+      # store: MatchmakingStore
+      # locale: LocaleService
+      # loading: WritableSignal
+      # columns: unknown[]
+      + ngOnInit(): void
+      # cancel(shipment: ShipmentRequest): void
+      # showSuggestions(shipment: ShipmentRequest): Promise<void>
+  }
+
+  class ChatPanel <<component>> {
+      + {static} POLL_INTERVAL_MS: number
+      + proposalId: InputSignal<string>
+      + open: InputSignal<boolean>
+      # locale: LocaleService
+      # messages: WritableSignal<Message[]>
+      # draft: string
+      + ngOnInit(): void
+      # send(): Promise<void>
+  }
+
+  class CompatibleRoutesDialog <<component>> {
+      # routes
+      # locale: LocaleService
+  }
+
+  class OfferDialog <<component>> {
+      # data
+      # locale: LocaleService
+      # sending: WritableSignal
+      # form: FormBuilder
+      # submit(): Promise<void>
+  }
+
+}
+
+package "Service Execution & Monitoring Bounded Context" as execution {
+  class DeviationAlert <<entity>> {
+      + id: number
+      + latitude: number
+      + longitude: number
+      + deviationKm: number
+      + detectedAt: string
+      + acknowledgedAt: string | null
+      + isOpen: boolean
+  }
+
+  interface Evidence {
+      + id: number
+      + s3Key: string
+      + uploadedAt: string
+  }
+
+  class Incident <<entity>> {
+      + {static} TYPES: readonly IncidentType[]
+      + id: number
+      + type: IncidentType
+      + description: string
+      + status: string
+      + resolution: string | null
+      + reportedAt: string
+      + resolvedAt: string | null
+      + evidences: Evidence[]
+      + isResolved: boolean
+  }
+
+  interface IotDevice {
+      + id: number
+      + serialNumber: string
+      + status: string
+      + vehicleId: string | null
+      + vehiclePlate: string | null
+      + loanedAt: string | null
+  }
+
+  interface TrackingPoint {
+      + id: number
+      + latitude: number
+      + longitude: number
+      + speedKmh: number | null
+      + source: string
+      + recordedAt: string
+  }
+
+  class Trip <<entity>> {
+      + id: string
+      + status: string
+      + myRole: string
+      + agreedRate: number
+      + currency: string
+      + matchProposalId: string | null
+      + returnRouteId: string | null
+      + shipmentRequestId: string | null
+      + description: string
+      + weightKg: number
+      + volumeM3: number
+      + origin: Place
+      + destination: Place
+      + pickup: Place
+      + delivery: Place
+      + departureAt: string
+      + carrier: TripParty
+      + merchant: TripParty
+      + vehicle: object
+      + driverId: number | null
+      + driverName: string | null
+      + lastPoint: TrackingPoint | null
+      + openAlerts: number
+      + totalDistanceKm: number | null
+      + pickedUpAt: string | null
+      + deliveredAt: string | null
+      + confirmedAt: string | null
+      + cancelledAt: string | null
+      + cancellationReason: string | null
+      + createdAt: string | null
+      + label: string
+      + isCarrier: boolean
+      + isMerchant: boolean
+      + isActive: boolean
+      + isClosed: boolean
+      + isOnTheRoad: boolean
+      + canPickUp: boolean
+      + canDeliver: boolean
+      + canConfirm: boolean
+      + canCancel: boolean
+      + canTrack: boolean
+      + canAssignDriver: boolean
+      + hasSettlement: boolean
+      + counterpart: TripParty
+      + cancellationMayCauseCompensation: boolean
+  }
+
+  interface TripParty {
+      + name: string
+      + phone: string | null
+  }
+
+  enum TripStatus {
+      SCHEDULED
+      PICKED_UP
+      IN_TRANSIT
+      DELIVERED
+      CONFIRMED
+      CANCELLED
+  }
+
+  interface TripStatusChange {
+      + fromStatus: string | null
+      + toStatus: string
+      + changedAt: string
+  }
+
+  class ReportIncidentCommand <<command>> {
+      + type: IncidentType
+      + description: string
+  }
+
+  class ExecutionStore <<store>> {
+      - api: ExecutionApi
+      + trips: Signal<Trip[]>
+      + iotDevices: Signal<IotDevice[]>
+      + loaded: Signal
+      + activeTrips: Signal
+      + openAlerts: Signal
+      + loadTrips(): Promise<void>
+      + getTrip(id: string): Promise<Trip>
+      + getHistory(id: string): Promise<TripStatusChange[]>
+      + assignDriver(trip: Trip, driverId: number | null): Promise<Trip>
+      + runAction(trip: Trip, action: TripAction): Promise<Trip>
+      + cancelTrip(trip: Trip, reason: string): Promise<Trip>
+      + listTrackingPoints(tripId: string): Promise<TrackingPoint[]>
+      + recordTrackingPoint(tripId: string, point: object): Promise<TrackingResult>
+      + listAlerts(tripId: string): Promise<DeviationAlert[]>
+      + acknowledgeAlert(tripId: string, alertId: number): Promise<void>
+      + listIncidents(tripId: string): Promise<Incident[]>
+      + reportIncident(tripId: string, command: ReportIncidentCommand): Promise<Incident>
+      + addEvidence(tripId: string, incidentId: number, s3Key: string): Promise<Evidence>
+      + resolveIncident(tripId: string, incidentId: number, resolution: string): Promise<Incident>
+      + loadIotDevices(): Promise<void>
+  }
+
+  class ExecutionApi <<api>> {
+      + {static} TRIPS_PATH: string
+      + {static} IOT_DEVICES_PATH: string
+      + listTrips(): Observable<Trip[]>
+      + getTrip(id: string): Observable<Trip>
+      + getHistory(id: string): Observable<TripStatusChange[]>
+      + assignDriver(id: string, driverId: number | null): Observable<Trip>
+      + runAction(id: string, action: TripAction): Observable<Trip>
+      + cancel(id: string, reason: string): Observable<Trip>
+      + listTrackingPoints(id: string): Observable<TrackingPoint[]>
+      + recordTrackingPoint(id: string, point: object): Observable<TrackingResult>
+      + listAlerts(id: string): Observable<DeviationAlert[]>
+      + acknowledgeAlert(id: string, alertId: number): Observable<unknown>
+      + listIncidents(id: string): Observable<Incident[]>
+      + reportIncident(id: string, command: ReportIncidentCommand): Observable<Incident>
+      + addEvidence(id: string, incidentId: number, s3Key: string): Observable<Evidence>
+      + resolveIncident(id: string, incidentId: number, resolution: string): Observable<Incident>
+      + listIotDevices(): Observable<IotDevice[]>
+  }
+
+  interface TrackingResult <<value object>> {
+      + point: TrackingPoint
+      + alert: DeviationAlert | null
+      + tripStatus: string
+  }
+
+  class IotDeviceList <<view>> {
+      # store: ExecutionStore
+      # locale: LocaleService
+      # loading: WritableSignal
+      # columns: unknown[]
+      + ngOnInit(): void
+  }
+
+  class TripDetail <<view>> {
+      + {static} POLL_INTERVAL_MS: number
+      + id: InputSignal<string>
+      # locale: LocaleService
+      # fleet: FleetStore
+      # trip: WritableSignal<Trip | null>
+      # track: WritableSignal<TrackingPoint[]>
+      # alerts: WritableSignal<DeviationAlert[]>
+      # history: WritableSignal<TripStatusChange[]>
+      # busy: WritableSignal
+      # sharing: WritableSignal
+      # key
+      # openAlerts: Signal
+      # canRate: Signal
+      # stops
+      + ngOnInit(): Promise<void>
+      # ask(action: TripAction): void
+      # cancel(): void
+      # assignDriver(driverId: number | null): Promise<void>
+      # acknowledge(alert: DeviationAlert): Promise<void>
+      # rate(): void
+      # toggleSharing(): void
+  }
+
+  class TripList <<view>> {
+      # store: ExecutionStore
+      # locale: LocaleService
+      # filter: WritableSignal<TripFilter>
+      # columns: unknown[]
+      # trips: Signal
+      + ngOnInit(): void
+      # open(trip: Trip): void
+  }
+
+  class IncidentPanel <<component>> {
+      + tripId: InputSignal<string>
+      + canReport: InputSignal<boolean>
+      # locale: LocaleService
+      # types
+      # incidents: WritableSignal<Incident[]>
+      # reporting: WritableSignal
+      # evidenceKeys: Record<number, string>
+      # resolutions: Record<number, string>
+      # reportForm: FormBuilder
+      # typeKey
+      + ngOnInit(): void
+      # report(): Promise<void>
+      # addEvidence(incident: Incident): Promise<void>
+      # resolve(incident: Incident): Promise<void>
+  }
+
+}
+
+package "Loyalty & Reputation Bounded Context" as reputation {
+  class LoyaltyAccount <<entity>> {
+      + balance: number
+      + entries: LoyaltyEntry[]
+      + assertCanRedeem(points: number | null): void
+  }
+
+  interface LoyaltyEntry {
+      + id: number
+      + points: number
+      + reason: string
+      + createdAt: string
+  }
+
+  class Rating <<entity>> {
+      + {static} MIN_SCORE: number
+      + {static} MAX_SCORE: number
+      + id: number
+      + tripId: string
+      + counterpartId: string
+      + counterpartName: string
+      + score: number
+      + comment: string | null
+      + createdAt: string
+      + {static} assertScore(score: number): void
+  }
+
+  class ReputationStore <<store>> {
+      - api: ReputationApi
+      + received: Signal<Rating[]>
+      + given: Signal<Rating[]>
+      + loyalty: Signal<LoyaltyAccount>
+      + loaded: Signal
+      + averageScore
+      + loadRatings(): Promise<void>
+      + loadLoyalty(): Promise<void>
+      + hasRated(tripId: string): boolean
+      + rateTrip(tripId: string, score: number, comment: string): Promise<Rating>
+      + redeemPoints(points: number | null): Promise<void>
+  }
+
+  class ReputationApi <<api>> {
+      + {static} RATINGS_PATH: string
+      + {static} LOYALTY_PATH: string
+      + rate(tripId: string, score: number, comment: string | null): Observable<Rating>
+      + listReceived(): Observable<Rating[]>
+      + listGiven(): Observable<Rating[]>
+      + getSummary(userId: string): Observable<RatingSummaryResource>
+      + getPoints(): Observable<LoyaltyAccount>
+      + redeem(points: number): Observable<LoyaltyAccount>
+  }
+
+  class LoyaltyPoints <<view>> {
+      # store: ReputationStore
+      # locale: LocaleService
+      # columns: unknown[]
+      # key
+      # points: number | null
+      + ngOnInit(): void
+      # redeem(): Promise<void>
+  }
+
+  class RatingList <<view>> {
+      # store: ReputationStore
+      # locale: LocaleService
+      # tabs: unknown[]
+      # roundedAverage: Signal
+      + ngOnInit(): void
+  }
+
+  class RatingDialog <<component>> {
+      # data
+      # score: WritableSignal
+      # sending: WritableSignal
+      # comment: string
+      # submit(): Promise<void>
+  }
+
+}
+
+package "Payment & Billing Bounded Context" as billing {
+  class CancellationCompensation <<entity>> {
+      + trip: SettlementTrip
+      + myRole: string
+      + amount: number
+      + currency: string
+      + status: string
+      + createdAt: string
+      + settledAt: string | null
+      + id: string
+      + isOpen: boolean
+      + canSettle: boolean
+      + canDispute: boolean
+  }
+
+  class FreightSettlement <<entity>> {
+      + trip: SettlementTrip
+      + myRole: string
+      + amount: number
+      + currency: string
+      + status: string
+      + merchantMarkedPaidAt: string | null
+      + carrierConfirmedAt: string | null
+      + externalReference: string | null
+      + id: string
+      + canMarkPaid: boolean
+      + canConfirm: boolean
+  }
+
+  class Plan <<entity>> {
+      + code: string
+      + name: string
+      + monitoringType: string
+      + pricingUnit: string
+      + price: number
+      + currency: string
+      + billingPeriod: string
+      + minVehicles: number
+      + maxVehicles: number | null
+      + includesIotDevice: boolean
+      + isPackage: boolean
+      + acceptsVehicleCount(count: number): boolean
+      + priceFor(count: number): number
+  }
+
+  interface SettlementTrip <<value object>> {
+      + id: string
+      + status: string
+      + originAddress: string
+      + destinationAddress: string
+  }
+
+  class Subscription <<entity>> {
+      + id: number
+      + plan: Plan
+      + status: string
+      + currentPeriodStart: string
+      + currentPeriodEnd: string
+      + monthlyAmount: number
+      + vehicles: object[]
+      + payments: SubscriptionPayment[]
+      + cancelledAt: string | null
+      + createdAt: string | null
+      + isCancelled: boolean
+  }
+
+  interface SubscriptionPayment {
+      + id: number
+      + amount: number
+      + currency: string
+      + status: string
+      + gatewayPaymentId: string | null
+      + paidAt: string | null
+  }
+
+  class BillingStore <<store>> {
+      - api: BillingApi
+      + plans: Signal<Plan[]>
+      + subscriptions: Signal<Subscription[]>
+      + settlements: Signal<FreightSettlement[]>
+      + compensations: Signal<CancellationCompensation[]>
+      + loadPlans(): Promise<void>
+      + loadSubscriptions(): Promise<void>
+      + subscribe(plan: Plan, vehicleIds: string[]): Promise<Subscription>
+      + renew(subscription: Subscription): Promise<void>
+      + cancelSubscription(subscription: Subscription): Promise<void>
+      + loadSettlements(): Promise<void>
+      + markPaid(settlement: FreightSettlement, externalReference: string | null): Promise<void>
+      + confirmSettlement(settlement: FreightSettlement): Promise<void>
+      + updateCompensation(compensation: CancellationCompensation, action: CompensationAction): Promise<void>
+  }
+
+  class BillingApi <<api>> {
+      + {static} PLANS_PATH: string
+      + {static} SUBSCRIPTIONS_PATH: string
+      + {static} SETTLEMENTS_PATH: string
+      + {static} COMPENSATIONS_PATH: string
+      + listPlans(): Observable<Plan[]>
+      + listSubscriptions(): Observable<Subscription[]>
+      + subscribe(planCode: string, vehicleIds: string[]): Observable<Subscription>
+      + renew(id: number): Observable<Subscription>
+      + cancelSubscription(id: number): Observable<Subscription>
+      + listSettlements(): Observable<FreightSettlement[]>
+      + markPaid(tripId: string, externalReference: string | null): Observable<FreightSettlement>
+      + confirmSettlement(tripId: string): Observable<FreightSettlement>
+      + listCompensations(): Observable<CancellationCompensation[]>
+      + updateCompensation(tripId: string, action: CompensationAction): Observable<CancellationCompensation>
+  }
+
+  class BillingAssembler <<assembler>> {
+      + {static} toPlan(resource: PlanResource): Plan
+      + {static} toSubscription(resource: SubscriptionResource): Subscription
+      + {static} toFreightSettlement(resource: FreightSettlementResource): FreightSettlement
+      + {static} toCompensation(resource: CancellationCompensationResource): CancellationCompensation
+  }
+
+  class PlanList <<view>> {
+      # store: BillingStore
+      # key
+      + ngOnInit(): void
+      # rangeText(plan: Plan): string
+      # choose(plan: Plan): void
+  }
+
+  class SettlementList <<view>> {
+      # store: BillingStore
+      # locale: LocaleService
+      # settlementColumns: unknown[]
+      # compensationColumns: unknown[]
+      + ngOnInit(): void
+      # markPaid(settlement: FreightSettlement): void
+      # confirm(settlement: FreightSettlement): void
+      # compensate(compensation: CancellationCompensation, action: CompensationAction): void
+  }
+
+  class SubscriptionList <<view>> {
+      # store: BillingStore
+      # locale: LocaleService
+      # paymentColumns: unknown[]
+      + ngOnInit(): void
+      # renew(subscription: Subscription): void
+      # cancel(subscription: Subscription): void
+  }
+
+  class SubscribeDialog <<component>> {
+      # plan
+      # fleet: FleetStore
+      # vehicleIds: WritableSignal<string[]>
+      # sending: WritableSignal
+      # total: Signal
+      # validCount: Signal
+      # rangeText: Signal
+      # toggle(id: string, checked: boolean): void
+      # subscribe(): Promise<void>
+  }
+
+}
+
+DriverAssembler ..> Driver
+DriverDialog ..> FleetStore
+DriverList ..> FleetStore
+DriverList ..> DriverDialog : opens
+FleetStore ..> IamApi
+FleetStore --> "0..*" Vehicle : vehicles
+FleetStore --> "0..*" Driver : drivers
+FleetStore --> "0..*" SavedAddress : savedAddresses
+IamApi ..> SignUpCommand
+IamApi ..> SignInCommand
+IamApi ..> MerchantData
+IamApi ..> IdentityVerification
+IamApi ..> VehicleAssembler
+IamApi ..> DriverAssembler
+IamApi ..> SavedAddressAssembler
+IamStore ..> IamApi
+IamStore ..> SessionTokenStorage
+IamStore --> "0..*" IdentityVerification : verifications
+IamStore ..> User
+IamStore ..> SignInCommand
+IamStore ..> SignUpCommand
+IamStore ..> UserRole
+IamStore ..> MerchantData
+Profile ..> IamStore
+SavedAddressAssembler ..> SavedAddress
+SavedAddressDialog ..> FleetStore
+SavedAddressList ..> FleetStore
+SavedAddressList ..> SavedAddressDialog : opens
+SessionRefresher ..> SessionTokenStorage
+SignIn ..> IamStore
+SignUp ..> IamStore
+SignUpCommand --> "0..*" UserRole : roles
+SignUpCommand --> "0..1" MerchantData : merchant
+User --> "0..*" UserRole : roles
+User --> "0..1" MerchantProfile : merchantProfile
+UserAssembler ..> User
+VehicleAssembler ..> Vehicle
+VehicleDialog ..> FleetStore
+VehicleList ..> FleetStore
+VehicleList ..> VehicleDialog : opens
+ChatPanel ..> MatchmakingStore
+MatchProposal --> "1" ReturnRoute : route
+MatchProposal --> "1" ShipmentRequest : shipment
+MatchProposal --> "1" Party : carrier
+MatchmakingApi ..> ReturnRoute
+MatchmakingApi ..> CreateReturnRouteCommand
+MatchmakingApi ..> ShipmentRequest
+MatchmakingApi ..> CreateShipmentRequestCommand
+MatchmakingApi ..> MatchProposal
+MatchmakingApi ..> CreateMatchProposalCommand
+MatchmakingApi ..> Message
+MatchmakingApi ..> MatchmakingAssembler
+MatchmakingAssembler ..> ReturnRoute
+MatchmakingAssembler ..> ShipmentRequest
+MatchmakingAssembler ..> MatchProposal
+MatchmakingAssembler ..> Message
+MatchmakingStore ..> MatchmakingApi
+MatchmakingStore --> "0..*" ReturnRoute : myRoutes
+MatchmakingStore --> "0..*" ShipmentRequest : myShipments
+MatchmakingStore --> "0..*" MatchProposal : proposals
+MatchmakingStore ..> CreateReturnRouteCommand
+MatchmakingStore ..> CreateShipmentRequestCommand
+MatchmakingStore ..> CreateMatchProposalCommand
+MatchmakingStore ..> Message
+OfferDialog ..> MatchmakingStore
+OpenShipments ..> MatchmakingStore
+OpenShipments ..> OfferDialog : opens
+ProposalDetail ..> MatchmakingStore
+ProposalDetail ..> ChatPanel : uses
+ProposalList ..> MatchmakingStore
+ReturnRoute --> "1" RouteVehicle : vehicle
+ReturnRouteForm ..> MatchmakingStore
+ReturnRouteList ..> MatchmakingStore
+RouteSuggestions ..> MatchmakingStore
+RouteSuggestions ..> OfferDialog : opens
+ShipmentRequestForm ..> MatchmakingStore
+ShipmentRequestList ..> MatchmakingStore
+ShipmentRequestList ..> CompatibleRoutesDialog : opens
+ExecutionApi ..> Trip
+ExecutionApi ..> TripStatusChange
+ExecutionApi ..> TrackingPoint
+ExecutionApi ..> DeviationAlert
+ExecutionApi ..> Incident
+ExecutionApi ..> ReportIncidentCommand
+ExecutionApi ..> Evidence
+ExecutionApi ..> IotDevice
+ExecutionStore ..> ExecutionApi
+ExecutionStore --> "0..*" Trip : trips
+ExecutionStore --> "0..*" IotDevice : iotDevices
+ExecutionStore ..> TripStatusChange
+ExecutionStore ..> TrackingPoint
+ExecutionStore ..> DeviationAlert
+ExecutionStore ..> Incident
+ExecutionStore ..> ReportIncidentCommand
+ExecutionStore ..> Evidence
+Incident --> "0..*" Evidence : evidences
+IncidentPanel ..> ExecutionStore
+IotDeviceList ..> ExecutionStore
+Trip --> "1" TripParty : carrier
+Trip --> "0..1" TrackingPoint : lastPoint
+TripDetail ..> ExecutionStore
+TripDetail ..> IncidentPanel : uses
+TripList ..> ExecutionStore
+LoyaltyAccount --> "0..*" LoyaltyEntry : entries
+LoyaltyPoints ..> ReputationStore
+RatingDialog ..> ReputationStore
+RatingList ..> ReputationStore
+ReputationApi ..> Rating
+ReputationApi ..> LoyaltyAccount
+ReputationStore ..> ReputationApi
+ReputationStore --> "0..*" Rating : received
+ReputationStore --> "1" LoyaltyAccount : loyalty
+BillingApi ..> Plan
+BillingApi ..> Subscription
+BillingApi ..> FreightSettlement
+BillingApi ..> CancellationCompensation
+BillingApi ..> BillingAssembler
+BillingAssembler ..> Plan
+BillingAssembler ..> Subscription
+BillingAssembler ..> FreightSettlement
+BillingAssembler ..> CancellationCompensation
+BillingStore ..> BillingApi
+BillingStore --> "0..*" Plan : plans
+BillingStore --> "0..*" Subscription : subscriptions
+BillingStore --> "0..*" FreightSettlement : settlements
+BillingStore --> "0..*" CancellationCompensation : compensations
+CancellationCompensation --> "1" SettlementTrip : trip
+FreightSettlement --> "1" SettlementTrip : trip
+PlanList ..> BillingStore
+PlanList ..> SubscribeDialog : opens
+SettlementList ..> BillingStore
+SubscribeDialog ..> BillingStore
+Subscription --> "1" Plan : plan
+Subscription --> "0..*" SubscriptionPayment : payments
+SubscriptionList ..> BillingStore
+
+' ---- Between bounded contexts ----
+PlanList ..> FleetStore
+SubscribeDialog ..> FleetStore
+TripDetail ..> FleetStore
+TripDetail ..> ReputationStore
+TripDetail ..> RatingDialog : opens
+ProposalDetail ..> IamStore
+ProposalList ..> IamStore
+ReturnRouteForm ..> FleetStore
+ShipmentRequestForm ..> FleetStore
+@enduml
