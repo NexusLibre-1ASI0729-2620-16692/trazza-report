@@ -11,7 +11,9 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (NexusLibre): conn
         # ---------------------------------------------------------------
         # External systems
         # ---------------------------------------------------------------
-        maps = softwareSystem "Google Maps Platform" "Provides maps, geocoding and traffic data to plan and display routes." "External"
+        osmTiles = softwareSystem "OpenStreetMap Tile Service" "Serves the OpenStreetMap map tiles that the web application draws with Leaflet." "External"
+        nominatim = softwareSystem "Nominatim Geocoding Service" "OpenStreetMap geocoding service that turns addresses into coordinates and coordinates into addresses." "External"
+        osrm = softwareSystem "OSRM Routing Service" "Open Source Routing Machine server that computes the street route between pickup and delivery points." "External"
         kyc = softwareSystem "Identity Validation Service (KYC)" "Validates carriers' national ID (DNI) during registration." "External"
         notifications = softwareSystem "Email and Notification Service" "Sends emails and push notifications to users." "External"
         paymentGw = softwareSystem "Payment Gateway" "Processes card and digital wallet payments and confirms their status to the platform." "External"
@@ -27,11 +29,11 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (NexusLibre): conn
 
             webHosting = container "Web Hosting Server" "Hosts and serves the static files (HTML, CSS, JS) of the Single-Page Application." "AWS Amplify Hosting"
 
-            webapp = container "Single-Page Application" "Application that runs in the user's browser and delivers all of Trazza's functionality." "Angular, TypeScript" "Web Browser" {
+            webapp = container "Single-Page Application" "Application that runs in the user's browser and delivers all of Trazza's functionality." "Angular, TypeScript, Leaflet" "Web Browser" {
 
-                webIam = component "IAM & Profiles (Frontend)" "Sign up, login, carrier and entrepreneur profiles, fleet management and identity validation." "Angular Bounded Context Module"
+                webIam = component "IAM & Profiles (Frontend)" "Sign up, login, carrier and entrepreneur profiles, saved addresses, fleet management and identity validation." "Angular Bounded Context Module"
                 webMatch = component "Matchmaking & Routing (Frontend)" "Return route publishing, shipment requests, load suggestions, search, negotiation and chat." "Angular Bounded Context Module"
-                webMonitor = component "Service Execution & Monitoring (Frontend)" "Pickup and delivery confirmation, live map, browser geolocation sharing, route deviation alerts, trip history and incident reporting." "Angular Bounded Context Module"
+                webMonitor = component "Service Execution & Monitoring (Frontend)" "Pickup and delivery confirmation, live map, browser geolocation sharing, GPS simulator, route deviation alerts, trip history and incident reporting." "Angular Bounded Context Module"
                 webPayment = component "Payment & Billing (Frontend)" "Payment of the agreed rate, payment status, payment history and receipts." "Angular Bounded Context Module"
                 webReputation = component "Loyalty & Reputation (Frontend)" "Carrier and entrepreneur ratings and reputation display." "Angular Bounded Context Module"
             }
@@ -39,7 +41,7 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (NexusLibre): conn
             api = container "API Application" "RESTful backend service that exposes Trazza's business logic, secures routes with JWT, and runs the matching engine and routing algorithms." "Java, Spring Boot" "API" {
 
                 apiIam = component "IAM & Profiles" "Registration, JWT authentication, password hashing, profiles, vehicles and identity validation (KYC)." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
-                apiMatch = component "Matchmaking & Routing" "Core Domain: manages return routes and shipment requests, runs the AI matching engine, computes routes (Dijkstra, TSP, Backtracking, BFS) and handles negotiation and chat." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
+                apiMatch = component "Matchmaking & Routing" "Core Domain: manages return routes and shipment requests, runs the AI matching engine, computes route distances (Dijkstra, TSP, Backtracking, BFS) and handles negotiation and chat." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
                 apiMonitor = component "Service Execution & Monitoring" "Manages the trip lifecycle, receives location coordinates (browser geolocation now, GPS/IoT devices in the future), detects route deviations and records cargo incidents." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
                 apiPayment = component "Payment & Billing" "Registers payment transactions for completed trips, integrates with the payment gateway and issues receipts." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
                 apiReputation = component "Loyalty & Reputation" "Records ratings between users and maintains each user's reputation summary." "Spring Boot Bounded Context (Interfaces, Application, Domain, Infrastructure)"
@@ -55,7 +57,9 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (NexusLibre): conn
         carrier -> trazza "Publishes return routes, receives suggested loads, negotiates rates, confirms pickup and delivery and receives payment"
         entrepreneur -> trazza "Requests shipments, searches for carriers, tracks goods, pays for the service and rates it"
 
-        trazza -> maps "Retrieves maps, geocoding and traffic" "HTTPS/JSON"
+        trazza -> osmTiles "Loads map tiles" "HTTPS"
+        trazza -> nominatim "Geocodes addresses and coordinates" "HTTPS/JSON"
+        trazza -> osrm "Retrieves street routes between stops" "HTTPS/JSON"
         trazza -> kyc "Validates carriers' national ID" "HTTPS/JSON"
         trazza -> notifications "Requests emails and notifications to be sent" "HTTPS/JSON"
         trazza -> paymentGw "Requests charges and receives payment confirmations" "HTTPS/JSON"
@@ -76,9 +80,10 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (NexusLibre): conn
         webHosting -> webapp "Delivers the Single-Page Application to the user's browser" "HTTPS"
         webapp -> api "Consumes business services" "JSON/HTTPS (REST + JWT)"
         api -> db "Reads and writes data" "SQL/TCP (Spring Data JPA)"
-        webapp -> maps "Renders maps and routes in the browser" "HTTPS/JavaScript"
+        webapp -> osmTiles "Loads map tiles with Leaflet" "HTTPS"
+        webapp -> nominatim "Searches addresses and reverse-geocodes points" "HTTPS/JSON"
+        webapp -> osrm "Retrieves the street route between stops" "HTTPS/JSON"
         webapp -> paymentGw "Tokenizes payment data in the browser" "HTTPS/JavaScript"
-        api -> maps "Retrieves distances, times and geocoding" "HTTPS/JSON"
         api -> kyc "Validates carriers' national ID" "HTTPS/JSON"
         api -> notifications "Requests notifications to be sent" "HTTPS/JSON"
         api -> paymentGw "Creates charges and queries payment status" "HTTPS/JSON"
@@ -94,8 +99,13 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (NexusLibre): conn
         webMonitor -> api "Trip status, browser geolocation, alerts and incidents" "JSON/HTTPS (REST + JWT)"
         webPayment -> api "Payments and receipts" "JSON/HTTPS (REST + JWT)"
         webReputation -> api "Ratings and reputation" "JSON/HTTPS (REST + JWT)"
-        webMatch -> maps "Displays routes and pickup and delivery points" "HTTPS/JavaScript"
-        webMonitor -> maps "Displays the vehicle's location on the map" "HTTPS/JavaScript"
+        webIam -> osmTiles "Shows saved addresses on the map (Leaflet)" "HTTPS"
+        webIam -> nominatim "Searches and reverse-geocodes saved addresses" "HTTPS/JSON"
+        webMatch -> osmTiles "Shows pickup and delivery points on the map (Leaflet)" "HTTPS"
+        webMatch -> nominatim "Geocodes pickup and delivery addresses" "HTTPS/JSON"
+        webMatch -> osrm "Draws the street route between stops" "HTTPS/JSON"
+        webMonitor -> osmTiles "Shows the vehicle's location on the map (Leaflet)" "HTTPS"
+        webMonitor -> osrm "Draws the planned street route of the trip" "HTTPS/JSON"
         webPayment -> paymentGw "Tokenizes payment data in the browser" "HTTPS/JavaScript"
 
         # Session dependency: the consumer modules read the session from IAM
@@ -127,8 +137,6 @@ workspace "Trazza" "C4 model of the Trazza logistics platform (NexusLibre): conn
         apiReputation -> db "Reads and writes ratings and reputation summaries" "SQL/TCP (Spring Data JPA)"
 
         apiIam -> kyc "Validates the carrier's national ID" "HTTPS/JSON"
-        apiMatch -> maps "Retrieves distances and times for the cost matrix" "HTTPS/JSON"
-        apiMonitor -> maps "Compares location against the planned route" "HTTPS/JSON"
         apiPayment -> paymentGw "Creates charges and queries payment status" "HTTPS/JSON"
         apiPayment -> invoicing "Sends electronic receipts for validation (future)" "HTTPS/JSON"
 
