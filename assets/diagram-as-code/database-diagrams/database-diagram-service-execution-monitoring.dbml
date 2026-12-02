@@ -1,0 +1,113 @@
+// Trazza - Database Diagram (Service Execution & Monitoring)
+// Motor: MySQL
+
+Table deviation_alerts {
+  id bigint [pk, not null]
+  trip_id bigint [not null]
+  location point [not null]
+  deviation_km decimal(6,2) [not null]
+  detected_at datetime(6) [not null]
+  notified_at datetime(6)
+  acknowledged_at datetime(6)
+}
+
+Table incidents {
+  id bigint [pk, not null]
+  trip_id bigint [not null]
+  reported_by_user_id bigint [not null]
+  type varchar(255) [not null]
+  description varchar(1000) [not null]
+  status varchar(255) [not null]
+  resolution varchar(1000)
+  reported_at datetime(6) [not null]
+  resolved_at datetime(6)
+}
+
+Table iot_devices {
+  id bigint [pk, not null]
+  serial_number varchar(60) [not null]
+  status varchar(255) [not null]
+  assigned_vehicle_id bigint
+  loaned_at datetime(6)
+  created_at datetime(6) [not null]
+}
+
+Table tracking_points {
+  id bigint [pk, not null]
+  trip_id bigint [not null]
+  location point [not null]
+  speed_kmh decimal(5,1)
+  source varchar(255) [not null]
+  recorded_at datetime(6) [not null]
+}
+
+Table trips {
+  id bigint [pk, not null]
+  public_id binary(16) [not null]
+  match_proposal_id bigint [not null]
+  driver_id bigint
+  agreed_rate decimal(10,2) [not null]
+  currency varchar(3) [not null]
+  status varchar(255) [not null]
+  picked_up_at datetime(6)
+  delivered_at datetime(6)
+  confirmed_at datetime(6)
+  cancelled_at datetime(6)
+  cancelled_by_user_id bigint
+  cancellation_reason varchar(255)
+  total_distance_km decimal(8,2)
+  created_at datetime(6) [not null]
+  updated_at datetime(6) [not null]
+}
+
+Table incident_evidences {
+  id bigint [pk, not null]
+  incident_id bigint [not null]
+  s3_key varchar(512) [not null]
+  uploaded_at datetime(6) [not null]
+}
+
+Table trip_status_history {
+  id bigint [pk, not null]
+  trip_id bigint [not null]
+  from_status varchar(20)
+  to_status varchar(20) [not null]
+  changed_by_user_id bigint
+  changed_at datetime(6) [not null]
+}
+
+Table drivers {
+  id bigint [pk, not null]
+
+  Note: 'Tabla del contexto IAM & Profiles'
+}
+
+Table match_proposals {
+  id bigint [pk, not null]
+
+  Note: 'Tabla del contexto Matchmaking & Routing'
+}
+
+Table users {
+  id bigint [pk, not null]
+
+  Note: 'Tabla del contexto IAM & Profiles'
+}
+
+Table vehicles {
+  id bigint [pk, not null]
+
+  Note: 'Tabla del contexto IAM & Profiles'
+}
+
+Ref: deviation_alerts.trip_id > trips.id
+Ref: incidents.trip_id > trips.id
+Ref: incidents.reported_by_user_id > users.id
+Ref: iot_devices.assigned_vehicle_id > vehicles.id
+Ref: tracking_points.trip_id > trips.id
+Ref: trips.match_proposal_id > match_proposals.id
+Ref: trips.driver_id > drivers.id
+Ref: trips.cancelled_by_user_id > users.id
+Ref: incident_evidences.incident_id > incidents.id
+Ref: trip_status_history.trip_id > trips.id
+Ref: trip_status_history.changed_by_user_id > users.id
