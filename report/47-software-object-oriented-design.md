@@ -7,18 +7,18 @@ La estructura del diseño se organiza de acuerdo con los bounded contexts identi
 Asimismo, se presenta el Class Dictionary, donde se detallan los atributos, tipos de datos, métodos y responsabilidades de las principales clases del sistema.
 
 ### 4.7.1. Class Diagrams
-![C4 Class Diagrams](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/0_Trazza_Full_Class_Diagram.png)
+![UML Class Diagram - Trazza completo](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/0_Trazza_Full_Class_Diagram.png)
 
 **IAM & Profiles** 
-![C4 Class Diagrams-IAM & Profiles ](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/1_IAM_and_Profiles.png)
+![UML Class Diagram - IAM & Profiles](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/1_IAM_and_Profiles.png)
 **Matchmaking & Routing** 
-![C4 Class Diagrams-Matchmaking & Routing ](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/2_Matchmaking_and_Routing.png)
+![UML Class Diagram - Matchmaking & Routing](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/2_Matchmaking_and_Routing.png)
 **Service Execution & Monitoring** 
-![C4 Class Diagrams-Service Execution & Monitoring](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/3_Service_Execution_and_Monitoring.png)
+![UML Class Diagram - Service Execution & Monitoring](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/3_Service_Execution_and_Monitoring.png)
 **Loyalty & Reputation**
-![C4 Class Diagrams-Loyalty & Reputation](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/4_Loyalty_and_Reputation.png)
+![UML Class Diagram - Loyalty & Reputation](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/4_Loyalty_and_Reputation.png)
 **Payment & Billing**  
-![C4 Class Diagrams-Payment & Billing](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/5_Payment_and_Billing.png)
+![UML Class Diagram - Payment & Billing](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/5_Payment_and_Billing.png)
 
 
 ### 4.7.2. Class Dictionary
