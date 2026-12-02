@@ -11,7 +11,7 @@ Carrera de Ingeniería de Software
 NRC  
 **16692**
 
-### Informe del Trabajo Final
+### Informe de Trabajo Final
 
 Docente  
 **Velásquez Núñez, Ángel Augusto**
