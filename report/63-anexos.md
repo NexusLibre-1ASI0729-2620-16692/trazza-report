@@ -1,22 +1,6 @@
 # Anexos
 
-## Anexo A. Estructura para la sección Objetivo del Estudiante (Student Outcome)
-
-Esta sección ya fue abordada y completada detalladamente en la sección introductoria (ver `front-matter/05-student-outcome.md`).
-
-<!-- Salto de Pagina -->
-<div style="page-break-after: always;"></div>
-
-
-## Anexo B. Estructura para el Informe de participación
-
-El *Final Project Individual Member Performance Report (by Team Leader)* será adjuntado como documento Word independiente en las entregas oficiales correspondientes por el líder del equipo, siguiendo el formato establecido.
-
-<!-- Salto de Pagina -->
-<div style="page-break-after: always;"></div>
-
-
-## Anexo C. Videos de Exposiciones
+## Anexo A. Videos de Exposiciones
 
 A continuación, se listan progresivamente los enlaces a las exposiciones correspondientes a cada hito de evaluación del proyecto.
 
@@ -29,24 +13,7 @@ A continuación, se listan progresivamente los enlaces a las exposiciones corres
 <!-- Salto de Pagina -->
 <div style="page-break-after: always;"></div>
 
-## Anexo D. Formato para Evaluación de User Experience según Heurísticas
-
-Las sesiones de validación aplicaron las tablas de heurísticas solicitadas, evidenciando las violaciones de principios, severidad (del 1 al 4) y las recomendaciones en la sección de Validation Interviews de este reporte (Capítulo 5).
-
-<!-- Salto de Pagina -->
-<div style="page-break-after: always;"></div>
-
-
-## Anexo E. Errores típicos en la traducción y uso de términos para Ingeniería de Software
-
-Se ha prestado atención minuciosa para evitar la transliteración y uso de Spanglish en términos técnicos como *deploy* o *test*, manteniendo el lenguaje oficial y la nomenclatura técnica estandarizada.
-
-
-<!-- Salto de Pagina -->
-<div style="page-break-after: always;"></div>
-
-
-# Anexo F. Event Storming Completo (Big Picture + Design Level)
+## Anexo B. Event Storming Completo (Big Picture + Design Level)
 
 Este anexo contiene el tablero completo de Event Storming realizado para el proyecto Trazza, que incluye tanto el **Big Picture Event Storming** (sección 2.4) como el **Design-Level Event Storming** (sección 4.6.1).
 
@@ -58,7 +25,7 @@ Este anexo contiene el tablero completo de Event Storming realizado para el proy
 <div style="page-break-after: always;"></div>
 
 
-## Anexo G. Diagrama de Base de Datos Completo (ERD)
+## Anexo C. Diagrama de Base de Datos Completo (ERD)
 
 Este anexo contiene el diagrama entidad-relación completo de la base de datos de Trazza, organizado según los Bounded Contexts definidos mediante Domain-Driven Design.
 
