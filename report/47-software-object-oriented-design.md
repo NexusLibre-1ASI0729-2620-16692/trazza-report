@@ -1,25 +1,118 @@
 ## 4.7. Software Object-Oriented Design
 
-En esta sección se presenta el diseño orientado a objetos de Trazza, considerando los principios de Domain-Driven Design (DDD) definidos para la arquitectura del sistema. El diseño de clases representa las principales entidades, objetos de valor, servicios y componentes de las capas Domain, Application, Infrastructure y Presentation.
+En esta sección se presenta el diseño orientado a objetos de Trazza, considerando los principios de Domain-Driven Design (DDD) definidos para la arquitectura del sistema. El diseño de clases representa las principales entidades, objetos de valor, enumeraciones, servicios y componentes de cada producto de software.
 
-La estructura del diseño se organiza de acuerdo con los bounded contexts identificados para la plataforma: IAM & Profiles, Matchmaking & Routing, Service Execution & Monitoring, Payment & Billing y Loyalty & Reputation. Esta organización permite mantener separadas las responsabilidades de cada contexto y representar las relaciones existentes entre los principales elementos del dominio.
+La estructura del diseño se organiza de acuerdo con los bounded contexts identificados para la plataforma: IAM & Profiles, Matchmaking & Routing, Service Execution & Monitoring, Loyalty & Reputation y Payment & Billing. Esta organización permite mantener separadas las responsabilidades de cada contexto y representar las relaciones existentes entre los principales elementos del dominio.
 
 Asimismo, se presenta el Class Dictionary, donde se detallan los atributos, tipos de datos, métodos y responsabilidades de las principales clases del sistema.
 
 ### 4.7.1. Class Diagrams
-![C4 Class Diagrams](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/0_Trazza_Full_Class_Diagram.png)
 
-**IAM & Profiles** 
-![C4 Class Diagrams-IAM & Profiles ](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/1_IAM_and_Profiles.png)
-**Matchmaking & Routing** 
-![C4 Class Diagrams-Matchmaking & Routing ](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/2_Matchmaking_and_Routing.png)
-**Service Execution & Monitoring** 
-![C4 Class Diagrams-Service Execution & Monitoring](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/3_Service_Execution_and_Monitoring.png)
+Los diagramas se elaboraron con PlantUML (diagram-as-code) para los dos productos con diseño orientado a objetos: la Web Application y el Web Service. El Landing Page es un sitio estático en HTML, CSS y JavaScript que no define clases, por lo que no tiene diagrama de clases. Cada producto incluye un diagrama general y un diagrama por bounded context.
+
+En los diagramas, la visibilidad de cada miembro se indica con `+` (public), `-` (private) y `#` (protected). Las flechas continuas son asociaciones con el nombre del atributo y su multiplicidad; las flechas punteadas son dependencias de uso y las punteadas con triángulo, realizaciones de una interfaz. Por legibilidad no se incluye el módulo Shared de cada producto.
+
+El código fuente de cada diagrama (.puml) se encuentra en `assets/diagram-as-code/class-diagrams`.
+
+#### Web Application
+
+Desarrollada con Angular, organizada en las capas Domain, Application (stores basados en signals), Infrastructure (APIs y assemblers) y Presentation (vistas y componentes). Los diagramas incluyen las entidades, objetos de valor, comandos, stores, APIs, assemblers, vistas y componentes de cada bounded context; por legibilidad no se incluyen las interfaces de recursos (DTO) que intercambia con el Web Service.
+
+**Diagrama general**
+
+[![Class Diagram - Web Application](../assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-full.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-full.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-full.svg)
+
+**IAM & Profiles**
+
+Modela User, Vehicle, Driver y SavedAddress, junto con los objetos de valor Dni, Email, Phone, Ruc y LicensePlate, que validan los datos ingresados, y la enumeración UserRole. IamStore administra la sesión y el perfil del usuario, y FleetStore la flota (vehículos, conductores y direcciones guardadas); ambos usan IamApi. La sesión se guarda con SessionTokenStorage y se renueva con SessionRefresher.
+
+[![Class Diagram - Web Application - IAM & Profiles](../assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-iam-profiles.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-iam-profiles.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-iam-profiles.svg)
+
+**Matchmaking & Routing**
+
+Modela ReturnRoute, ShipmentRequest, MatchProposal y Message. Los comandos CreateReturnRouteCommand, CreateShipmentRequestCommand y CreateMatchProposalCommand agrupan los datos de cada formulario. MatchmakingStore centraliza las rutas de retorno, las solicitudes de envío, las propuestas y el chat, y se comunica con el Web Service mediante MatchmakingApi y MatchmakingAssembler.
+
+[![Class Diagram - Web Application - Matchmaking & Routing](../assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-matchmaking-routing.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-matchmaking-routing.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-matchmaking-routing.svg)
+
+**Service Execution & Monitoring**
+
+Modela Trip con su historial de estados (TripStatusChange) y su enumeración TripStatus, además de TrackingPoint, DeviationAlert, Incident con sus evidencias e IotDevice. ExecutionStore gestiona el ciclo de vida del viaje, el seguimiento, las alertas de desvío y las incidencias a través de ExecutionApi.
+
+[![Class Diagram - Web Application - Service Execution & Monitoring](../assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-service-execution-monitoring.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-service-execution-monitoring.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-service-execution-monitoring.svg)
+
 **Loyalty & Reputation**
-![C4 Class Diagrams-Loyalty & Reputation](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/4_Loyalty_and_Reputation.png)
-**Payment & Billing**  
-![C4 Class Diagrams-Payment & Billing](../assets/images/chapter4/diagrams-v2/DC-BoundedContext/5_Payment_and_Billing.png)
 
+Modela Rating, LoyaltyAccount y LoyaltyEntry. ReputationStore gestiona las calificaciones y los puntos de fidelidad a través de ReputationApi.
+
+[![Class Diagram - Web Application - Loyalty & Reputation](../assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-loyalty-reputation.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-loyalty-reputation.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-loyalty-reputation.svg)
+
+**Payment & Billing**
+
+Modela Plan, Subscription con sus pagos (SubscriptionPayment), FreightSettlement, CancellationCompensation y SettlementTrip. BillingStore gestiona las suscripciones, las liquidaciones de flete y las compensaciones por cancelación a través de BillingApi y BillingAssembler.
+
+[![Class Diagram - Web Application - Payment & Billing](../assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-payment-billing.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-payment-billing.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-application/class-diagram-web-application-payment-billing.svg)
+
+#### Web Service
+
+Desarrollado con Spring Boot (Java) y Spring Data JPA sobre MySQL, organizado en las capas Domain, Application, Infrastructure e Interfaces. Los diagramas muestran los agregados, entidades, objetos de valor, enumeraciones, servicios, repositorios, controllers y fachadas ACL de cada bounded context; por legibilidad no se incluyen comandos, DTO (resources), assemblers ni clases de configuración o seguridad transversal. Las relaciones entre agregados se guardan por identificador (por ejemplo `carrierProfileId`), por lo que se muestran como asociaciones nombradas con ese atributo.
+
+**Diagrama general**
+
+[![Class Diagram - Web Service](../assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-full.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-full.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-full.svg)
+
+**IAM & Profiles**
+
+Contiene los agregados User (con su rol UserRole), PersonIdentity, IdentityVerification, RefreshToken, CarrierProfile, MerchantProfile, Vehicle, Driver y SavedAddress, y los objetos de valor Dni, Ruc, EmailAddress, LicensePlate y Roles. Los servicios UserCommandService, UserQueryService, FleetCommandService y FleetQueryService atienden la cuenta, la sesión y la flota. Los puertos HashingService, TokenService, PersonalDataProtector e IdentityVerificationProvider se implementan en los adaptadores BCryptHashingService, JwtTokenService, AesGcmPersonalDataProtector y SimulatedReniecProvider. IamContextFacade expone datos de este contexto a los demás.
+
+[![Class Diagram - Web Service - IAM & Profiles](../assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-iam-profiles.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-iam-profiles.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-iam-profiles.svg)
+
+**Matchmaking & Routing**
+
+Contiene los agregados ReturnRoute, ShipmentRequest, MatchProposal y Message con sus estados, los servicios de comandos y consultas, y las clases MatchingRules y Places, que validan direcciones y deciden si una solicitud cabe en una ruta de retorno según horario, capacidad y recorrido. MatchmakingContextFacade expone datos de este contexto a los demás.
+
+[![Class Diagram - Web Service - Matchmaking & Routing](../assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-matchmaking-routing.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-matchmaking-routing.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-matchmaking-routing.svg)
+
+**Service Execution & Monitoring**
+
+Contiene Trip con su historial de estados (TripStatusChange), TrackingPoint, DeviationAlert, Incident con sus evidencias (IncidentEvidence) e IotDevice, junto con los servicios de viaje, seguimiento e incidencias. TripAccessService garantiza que cada viaje solo lo vean su transportista y su emprendedor. ExecutionContextFacade expone datos de este contexto a los demás.
+
+[![Class Diagram - Web Service - Service Execution & Monitoring](../assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-service-execution-monitoring.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-service-execution-monitoring.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-service-execution-monitoring.svg)
+
+**Loyalty & Reputation**
+
+Contiene los agregados Rating y LoyaltyPointEntry, los servicios de comandos y consultas de reputación, y los controllers de calificaciones y puntos de fidelidad. ReputationContextFacade permite que Service Execution & Monitoring otorgue los puntos de fidelidad cuando el emprendedor confirma el viaje.
+
+[![Class Diagram - Web Service - Loyalty & Reputation](../assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-loyalty-reputation.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-loyalty-reputation.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-loyalty-reputation.svg)
+
+**Payment & Billing**
+
+Contiene Plan, Subscription con sus vehículos (SubscriptionVehicle), SubscriptionPayment, FreightSettlement y CancellationCompensation, junto con los servicios de suscripciones, liquidaciones y consultas. BillingContextFacade permite que Service Execution & Monitoring cree la liquidación del flete cuando el transportista entrega la carga, y la compensación cuando el emprendedor cancela después de la hora de salida de la ruta.
+
+[![Class Diagram - Web Service - Payment & Billing](../assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-payment-billing.png)](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-payment-billing.svg)
+
+[Ver diagrama ampliado](https://raw.githubusercontent.com/NexusLibre-1ASI0729-2620-16692/trazza-report/develop/assets/images/chapter4/software-object-oriented-design/web-service/class-diagram-web-service-payment-billing.svg)
 
 ### 4.7.2. Class Dictionary
 A continuación se presenta el diccionario de clases en formato markdown, organizado por bounded context. Para cada clase se indican su capa y estereotipo, sus atributos con sus tipos y sus métodos con una breve descripción. Los constructores no se listan.

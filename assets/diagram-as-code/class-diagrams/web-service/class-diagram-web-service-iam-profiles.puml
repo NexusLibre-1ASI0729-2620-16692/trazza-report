@@ -1,0 +1,449 @@
+@startuml
+title Trazza - Class Diagram (Web Service, IAM & Profiles)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "IAM & Profiles Bounded Context" as iam {
+  class CarrierProfile <<aggregate root>> {
+      - id: Long
+      - userId: Long
+  }
+
+  class Driver <<aggregate root>> {
+      - id: Long
+      - carrierProfileId: Long
+      - fullName: String
+      - sex: DriverSex
+      - experienceStars: int
+      - active: boolean
+      + update(fullName: String, sex: DriverSex, experienceStars: int, active: boolean): void
+      + deactivate(): void
+  }
+
+  class IdentityVerification <<aggregate root>> {
+      + {static} SIMULATED_PROVIDER: String
+      - id: Long
+      - userId: Long
+      - provider: String
+      - status: VerificationStatus
+      - externalReference: String
+      - rejectionReason: String
+      - documentFrontS3Key: String
+      - documentBackS3Key: String
+      - submittedAt: Instant
+      - reviewedAt: Instant
+      + validate(externalReference: String, now: Instant): void
+      + reject(reason: String, now: Instant): void
+  }
+
+  class MerchantProfile <<aggregate root>> {
+      - id: Long
+      - userId: Long
+      - businessName: String
+      - ruc: String
+      - businessType: String
+      + update(businessName: String, businessType: String): void
+  }
+
+  class PersonIdentity <<aggregate root>> {
+      - userId: Long
+      - fullName: String
+      - dniEncrypted: byte[]
+      - dniHash: byte[]
+      - dniLast3: String
+      - phoneEncrypted: byte[]
+      - kycStatus: KycStatus
+      + updateContact(fullName: String, phoneEncrypted: byte[]): void
+      + setKycStatus(status: KycStatus): void
+  }
+
+  class RefreshToken <<aggregate root>> {
+      - id: Long
+      - userId: Long
+      - tokenHash: byte[]
+      - expiresAt: Instant
+      - revokedAt: Instant
+      - createdAt: Instant
+      + isActive(now: Instant): boolean
+      + revoke(now: Instant): void
+  }
+
+  class SavedAddress <<aggregate root>> {
+      - id: Long
+      - userId: Long
+      - label: String
+      - address: String
+      - district: String
+      - location: GeoLocation
+      - createdAt: Instant
+  }
+
+  class User <<aggregate root>> {
+      + {static} MAX_FAILED_LOGINS: int
+      + {static} LOCKOUT_DURATION: Duration
+      - id: Long
+      - publicId: UUID
+      - email: String
+      - passwordHash: String
+      - active: boolean
+      - failedLoginCount: int
+      - lockedUntil: Instant
+      - lastLoginAt: Instant
+      - deletedAt: Instant
+      - roles: List<UserRole>
+      + getRoles(): List<UserRole>
+      + roleTypes(): List<UserRoleType>
+      + hasRole(role: UserRoleType): boolean
+      + grantRole(role: UserRoleType, now: Instant): boolean
+      + canSignIn(): boolean
+      + isLocked(now: Instant): boolean
+      + registerFailedLogin(now: Instant): void
+      + registerSuccessfulLogin(now: Instant): void
+  }
+
+  class UserRole <<value object>> {
+      - role: UserRoleType
+      - grantedAt: Instant
+  }
+
+  class Vehicle <<aggregate root>> {
+      - id: Long
+      - publicId: UUID
+      - carrierProfileId: Long
+      - plate: String
+      - model: String
+      - maxLoadKg: BigDecimal
+      - cargoLengthM: BigDecimal
+      - cargoWidthM: BigDecimal
+      - cargoHeightM: BigDecimal
+      - cargoVolumeM3: BigDecimal
+      - photoS3Key: String
+      - active: boolean
+      + update(plate: String, model: String, maxLoadKg: BigDecimal, cargoLengthM: BigDecimal, cargoWidthM: BigDecimal, cargoHeightM: BigDecimal, cargoVolumeM3: BigDecimal, photoS3Key: String, active: boolean): void
+      + deactivate(): void
+  }
+
+  class Dni <<value object>> {
+      - value: String
+      + {static} create(value: String): Result<Dni>
+      + lastThree(): String
+  }
+
+  enum DriverSex {
+      F
+      M
+      X
+  }
+
+  class EmailAddress <<value object>> {
+      - value: String
+      + {static} create(value: String): Result<EmailAddress>
+  }
+
+  enum KycStatus {
+      PENDING
+      VALIDATED
+      REJECTED
+  }
+
+  class LicensePlate <<value object>> {
+      - value: String
+      + {static} create(value: String): Result<LicensePlate>
+  }
+
+  class Roles <<value object>> {
+      + {static} CARRIER: String
+      + {static} MERCHANT: String
+  }
+
+  class Ruc <<value object>> {
+      - value: String
+      + {static} create(value: String): Result<Ruc>
+  }
+
+  enum UserRoleType {
+      CARRIER
+      MERCHANT
+  }
+
+  enum VerificationStatus {
+      SUBMITTED
+      VALIDATED
+      REJECTED
+  }
+
+  interface FleetCommandService <<command service>> {
+      + handle(command: CreateVehicleCommand): Result<Vehicle>
+      + handle(command: UpdateVehicleCommand): Result<Vehicle>
+      + handle(command: DeactivateVehicleCommand): Result<Vehicle>
+      + handle(command: CreateDriverCommand): Result<Driver>
+      + handle(command: UpdateDriverCommand): Result<Driver>
+      + handle(command: DeactivateDriverCommand): Result<Driver>
+      + handle(command: CreateSavedAddressCommand): Result<SavedAddress>
+      + handle(command: DeleteSavedAddressCommand): Result<Boolean>
+  }
+
+  interface FleetQueryService <<query service>> {
+      + listVehicles(userId: Long): List<Vehicle>
+      + listDrivers(userId: Long): List<Driver>
+      + listSavedAddresses(userId: Long): List<SavedAddress>
+  }
+
+  interface UserCommandService <<command service>> {
+      + handle(command: SignUpCommand): Result<AuthenticatedSession>
+      + handle(command: SignInCommand): Result<AuthenticatedSession>
+      + handle(command: RefreshSessionCommand): Result<AuthenticatedSession>
+      + handle(command: SignOutCommand): Result<Boolean>
+      + handle(command: UpdateIdentityCommand): Result<UserAccount>
+      + handle(command: AddRoleCommand): Result<UserAccount>
+      + handle(command: UpdateMerchantProfileCommand): Result<UserAccount>
+      + handle(command: SubmitIdentityVerificationCommand): Result<IdentityVerification>
+  }
+
+  interface UserQueryService <<query service>> {
+      + getAccount(userId: Long): Optional<UserAccount>
+      + listVerifications(userId: Long): List<IdentityVerification>
+  }
+
+  class FleetCommandServiceImpl <<application service>> {
+      + {static} MAX_LOAD_KG: BigDecimal
+      + {static} MAX_DIMENSION_M: BigDecimal
+      - carrierProfileRepository: CarrierProfileRepository
+      - vehicleRepository: VehicleRepository
+      - driverRepository: DriverRepository
+      - savedAddressRepository: SavedAddressRepository
+  }
+
+  class FleetQueryServiceImpl <<application service>> {
+      - carrierProfileRepository: CarrierProfileRepository
+      - vehicleRepository: VehicleRepository
+      - driverRepository: DriverRepository
+      - savedAddressRepository: SavedAddressRepository
+  }
+
+  class UserCommandServiceImpl <<application service>> {
+      + {static} MIN_PASSWORD_LENGTH: int
+      - userRepository: UserRepository
+      - identityRepository: PersonIdentityRepository
+      - verificationRepository: IdentityVerificationRepository
+      - refreshTokenRepository: RefreshTokenRepository
+      - carrierProfileRepository: CarrierProfileRepository
+      - merchantProfileRepository: MerchantProfileRepository
+      - userQueryService: UserQueryService
+      - hashingService: HashingService
+      - tokenService: TokenService
+      - dataProtector: PersonalDataProtector
+      - verificationProvider: IdentityVerificationProvider
+  }
+
+  class UserQueryServiceImpl <<application service>> {
+      - userRepository: UserRepository
+      - identityRepository: PersonIdentityRepository
+      - verificationRepository: IdentityVerificationRepository
+      - carrierProfileRepository: CarrierProfileRepository
+      - merchantProfileRepository: MerchantProfileRepository
+      - dataProtector: PersonalDataProtector
+  }
+
+  interface HashingService <<outbound service>> {
+      + hashPassword(password: String): String
+      + verifyPassword(password: String, passwordHash: String): boolean
+  }
+
+  interface IdentityVerificationProvider <<outbound service>> {
+      + verify(dni: String, fullName: String): VerificationOutcome
+  }
+
+  interface PersonalDataProtector <<outbound service>> {
+      + encrypt(plainText: String): byte[]
+      + decrypt(cipher: byte[]): String
+      + hashDni(dni: String): byte[]
+  }
+
+  interface TokenService <<outbound service>> {
+      + generateAccessToken(user: User): IssuedToken
+      + validateAccessToken(token: String): Optional<UUID>
+      + generateRefreshToken(): IssuedRefreshToken
+      + hashRefreshToken(token: String): byte[]
+  }
+
+  interface IamContextFacade <<acl facade>> {
+      + findCarrierProfileId(userId: Long): Optional<Long>
+      + findMerchantProfileId(userId: Long): Optional<Long>
+      + findUserIdByCarrierProfileId(carrierProfileId: Long): Optional<Long>
+      + findUserIdByMerchantProfileId(merchantProfileId: Long): Optional<Long>
+      + findVehicle(publicId: UUID): Optional<VehicleSnapshot>
+      + listVehicles(ids: Collection<Long>): List<VehicleSnapshot>
+      + listVehiclesByPublicIds(publicIds: Collection<UUID>): List<VehicleSnapshot>
+      + listVehiclesOfCarrier(carrierProfileId: Long): List<VehicleSnapshot>
+      + findDriver(driverId: Long): Optional<DriverSnapshot>
+      + findContact(userId: Long): Optional<ContactSnapshot>
+      + findUserIdByPublicId(publicId: UUID): Optional<Long>
+  }
+
+  class IamContextFacadeImpl <<acl facade impl>> {
+      - userRepository: UserRepository
+      - identityRepository: PersonIdentityRepository
+      - carrierProfileRepository: CarrierProfileRepository
+      - merchantProfileRepository: MerchantProfileRepository
+      - vehicleRepository: VehicleRepository
+      - driverRepository: DriverRepository
+      - dataProtector: PersonalDataProtector
+  }
+
+  interface CarrierProfileRepository <<repository>> {
+      + findByUserId(userId: Long): Optional<CarrierProfile>
+  }
+
+  interface DriverRepository <<repository>> {
+      + findByCarrierProfileIdOrderByFullName(carrierProfileId: Long): List<Driver>
+  }
+
+  interface IdentityVerificationRepository <<repository>> {
+      + findByUserIdOrderBySubmittedAtDesc(userId: Long): List<IdentityVerification>
+  }
+
+  interface MerchantProfileRepository <<repository>> {
+      + findByUserId(userId: Long): Optional<MerchantProfile>
+      + existsByRuc(ruc: String): boolean
+  }
+
+  interface PersonIdentityRepository <<repository>> {
+      + existsByDniHash(dniHash: byte[]): boolean
+  }
+
+  interface RefreshTokenRepository <<repository>> {
+      + findByTokenHash(tokenHash: byte[]): Optional<RefreshToken>
+  }
+
+  interface SavedAddressRepository <<repository>> {
+      + findByUserIdOrderByLabel(userId: Long): List<SavedAddress>
+      + deleteByIdAndUserId(id: Long, userId: Long): long
+  }
+
+  interface UserRepository <<repository>> {
+      + findByEmail(email: String): Optional<User>
+      + findByPublicId(publicId: UUID): Optional<User>
+      + existsByEmail(email: String): boolean
+  }
+
+  interface VehicleRepository <<repository>> {
+      + findByCarrierProfileIdOrderByPlate(carrierProfileId: Long): List<Vehicle>
+      + findByPublicId(publicId: UUID): Optional<Vehicle>
+      + existsByPlate(plate: String): boolean
+      + existsByPlateAndIdNot(plate: String, id: Long): boolean
+  }
+
+  class AesGcmPersonalDataProtector <<adapter>> {
+      - encryptionKey: SecretKeySpec
+      - hashKey: SecretKeySpec
+  }
+
+  class BCryptHashingService <<adapter>> {
+      - encoder: BCryptPasswordEncoder
+  }
+
+  class JwtTokenService <<adapter>> {
+      - settings: TokenSettings
+      - signingKey: SecretKey
+  }
+
+  class SimulatedReniecProvider <<adapter>> {
+      + {static} REJECTED_TEST_DNI: String
+  }
+
+  class AuthenticationController <<controller>> {
+      - userCommandService: UserCommandService
+      - results: RestResults
+      + signUp(resource: SignUpResource): ResponseEntity<Object>
+      + signIn(resource: SignInResource): ResponseEntity<Object>
+      + refresh(resource: RefreshSessionResource): ResponseEntity<Object>
+      + signOut(user: AuthenticatedUser, resource: RefreshSessionResource): ResponseEntity<Object>
+  }
+
+  class DriversController <<controller>> {
+      - fleetCommandService: FleetCommandService
+      - fleetQueryService: FleetQueryService
+      - results: RestResults
+      + list(user: AuthenticatedUser): ResponseEntity<Object>
+      + create(user: AuthenticatedUser, resource: SaveDriverResource): ResponseEntity<Object>
+      + update(user: AuthenticatedUser, driverId: Long, resource: SaveDriverResource): ResponseEntity<Object>
+      + deactivate(user: AuthenticatedUser, driverId: Long): ResponseEntity<Object>
+  }
+
+  class SavedAddressesController <<controller>> {
+      - fleetCommandService: FleetCommandService
+      - fleetQueryService: FleetQueryService
+      - results: RestResults
+      + list(user: AuthenticatedUser): ResponseEntity<Object>
+      + create(user: AuthenticatedUser, resource: CreateSavedAddressResource): ResponseEntity<Object>
+      + delete(user: AuthenticatedUser, savedAddressId: Long): ResponseEntity<Object>
+  }
+
+  class UsersController <<controller>> {
+      - userCommandService: UserCommandService
+      - userQueryService: UserQueryService
+      - results: RestResults
+      + getMe(user: AuthenticatedUser): ResponseEntity<Object>
+      + updateIdentity(user: AuthenticatedUser, resource: UpdateIdentityResource): ResponseEntity<Object>
+      + addRole(user: AuthenticatedUser, resource: AddRoleResource): ResponseEntity<Object>
+      + updateMerchantProfile(user: AuthenticatedUser, resource: UpdateMerchantProfileResource): ResponseEntity<Object>
+      + listIdentityVerifications(user: AuthenticatedUser): ResponseEntity<Object>
+      + submitIdentityVerification(user: AuthenticatedUser, resource: SubmitIdentityVerificationResource): ResponseEntity<Object>
+  }
+
+  class VehiclesController <<controller>> {
+      - fleetCommandService: FleetCommandService
+      - fleetQueryService: FleetQueryService
+      - results: RestResults
+      + list(user: AuthenticatedUser): ResponseEntity<Object>
+      + create(user: AuthenticatedUser, resource: SaveVehicleResource): ResponseEntity<Object>
+      + update(user: AuthenticatedUser, vehicleId: UUID, resource: SaveVehicleResource): ResponseEntity<Object>
+      + deactivate(user: AuthenticatedUser, vehicleId: UUID): ResponseEntity<Object>
+  }
+
+}
+
+AesGcmPersonalDataProtector ..|> PersonalDataProtector
+AuthenticationController ..> UserCommandService
+BCryptHashingService ..|> HashingService
+CarrierProfile "0..*" --> "1" User : userId
+CarrierProfileRepository ..> CarrierProfile : manages
+Driver "0..*" --> "1" CarrierProfile : carrierProfileId
+Driver --> "0..1" DriverSex : sex
+DriverRepository ..> Driver : manages
+DriversController ..> FleetCommandService
+DriversController ..> FleetQueryService
+FleetCommandServiceImpl ..|> FleetCommandService
+FleetQueryServiceImpl ..|> FleetQueryService
+IamContextFacadeImpl ..|> IamContextFacade
+IdentityVerification "0..*" --> "1" User : userId
+IdentityVerification --> "1" VerificationStatus : status
+IdentityVerificationRepository ..> IdentityVerification : manages
+JwtTokenService ..|> TokenService
+MerchantProfile "0..*" --> "1" User : userId
+MerchantProfileRepository ..> MerchantProfile : manages
+PersonIdentity "0..1" --> "1" User : userId
+PersonIdentity --> "1" KycStatus : kycStatus
+PersonIdentityRepository ..> PersonIdentity : manages
+RefreshToken "0..*" --> "1" User : userId
+RefreshTokenRepository ..> RefreshToken : manages
+SavedAddress "0..*" --> "1" User : userId
+SavedAddressRepository ..> SavedAddress : manages
+SavedAddressesController ..> FleetCommandService
+SavedAddressesController ..> FleetQueryService
+SimulatedReniecProvider ..|> IdentityVerificationProvider
+User "1" *-- "0..*" UserRole : roles
+UserCommandServiceImpl ..|> UserCommandService
+UserQueryServiceImpl ..|> UserQueryService
+UserRepository ..> User : manages
+UserRole --> "1" UserRoleType : role
+UsersController ..> UserCommandService
+UsersController ..> UserQueryService
+Vehicle "0..*" --> "1" CarrierProfile : carrierProfileId
+VehicleRepository ..> Vehicle : manages
+VehiclesController ..> FleetCommandService
+VehiclesController ..> FleetQueryService
+@enduml

@@ -1,0 +1,189 @@
+@startuml
+title Trazza - Class Diagram (Web Application, Payment & Billing)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "Payment & Billing Bounded Context" as billing {
+  class CancellationCompensation <<entity>> {
+      + trip: SettlementTrip
+      + myRole: string
+      + amount: number
+      + currency: string
+      + status: string
+      + createdAt: string
+      + settledAt: string | null
+      + id: string
+      + isOpen: boolean
+      + canSettle: boolean
+      + canDispute: boolean
+  }
+
+  class FreightSettlement <<entity>> {
+      + trip: SettlementTrip
+      + myRole: string
+      + amount: number
+      + currency: string
+      + status: string
+      + merchantMarkedPaidAt: string | null
+      + carrierConfirmedAt: string | null
+      + externalReference: string | null
+      + id: string
+      + canMarkPaid: boolean
+      + canConfirm: boolean
+  }
+
+  class Plan <<entity>> {
+      + code: string
+      + name: string
+      + monitoringType: string
+      + pricingUnit: string
+      + price: number
+      + currency: string
+      + billingPeriod: string
+      + minVehicles: number
+      + maxVehicles: number | null
+      + includesIotDevice: boolean
+      + isPackage: boolean
+      + acceptsVehicleCount(count: number): boolean
+      + priceFor(count: number): number
+  }
+
+  interface SettlementTrip <<value object>> {
+      + id: string
+      + status: string
+      + originAddress: string
+      + destinationAddress: string
+  }
+
+  class Subscription <<entity>> {
+      + id: number
+      + plan: Plan
+      + status: string
+      + currentPeriodStart: string
+      + currentPeriodEnd: string
+      + monthlyAmount: number
+      + vehicles: object[]
+      + payments: SubscriptionPayment[]
+      + cancelledAt: string | null
+      + createdAt: string | null
+      + isCancelled: boolean
+  }
+
+  interface SubscriptionPayment {
+      + id: number
+      + amount: number
+      + currency: string
+      + status: string
+      + gatewayPaymentId: string | null
+      + paidAt: string | null
+  }
+
+  class BillingStore <<store>> {
+      - api: BillingApi
+      + plans: Signal<Plan[]>
+      + subscriptions: Signal<Subscription[]>
+      + settlements: Signal<FreightSettlement[]>
+      + compensations: Signal<CancellationCompensation[]>
+      + loadPlans(): Promise<void>
+      + loadSubscriptions(): Promise<void>
+      + subscribe(plan: Plan, vehicleIds: string[]): Promise<Subscription>
+      + renew(subscription: Subscription): Promise<void>
+      + cancelSubscription(subscription: Subscription): Promise<void>
+      + loadSettlements(): Promise<void>
+      + markPaid(settlement: FreightSettlement, externalReference: string | null): Promise<void>
+      + confirmSettlement(settlement: FreightSettlement): Promise<void>
+      + updateCompensation(compensation: CancellationCompensation, action: CompensationAction): Promise<void>
+  }
+
+  class BillingApi <<api>> {
+      + {static} PLANS_PATH: string
+      + {static} SUBSCRIPTIONS_PATH: string
+      + {static} SETTLEMENTS_PATH: string
+      + {static} COMPENSATIONS_PATH: string
+      + listPlans(): Observable<Plan[]>
+      + listSubscriptions(): Observable<Subscription[]>
+      + subscribe(planCode: string, vehicleIds: string[]): Observable<Subscription>
+      + renew(id: number): Observable<Subscription>
+      + cancelSubscription(id: number): Observable<Subscription>
+      + listSettlements(): Observable<FreightSettlement[]>
+      + markPaid(tripId: string, externalReference: string | null): Observable<FreightSettlement>
+      + confirmSettlement(tripId: string): Observable<FreightSettlement>
+      + listCompensations(): Observable<CancellationCompensation[]>
+      + updateCompensation(tripId: string, action: CompensationAction): Observable<CancellationCompensation>
+  }
+
+  class BillingAssembler <<assembler>> {
+      + {static} toPlan(resource: PlanResource): Plan
+      + {static} toSubscription(resource: SubscriptionResource): Subscription
+      + {static} toFreightSettlement(resource: FreightSettlementResource): FreightSettlement
+      + {static} toCompensation(resource: CancellationCompensationResource): CancellationCompensation
+  }
+
+  class PlanList <<view>> {
+      # store: BillingStore
+      # key
+      + ngOnInit(): void
+      # rangeText(plan: Plan): string
+      # choose(plan: Plan): void
+  }
+
+  class SettlementList <<view>> {
+      # store: BillingStore
+      # locale: LocaleService
+      # settlementColumns: unknown[]
+      # compensationColumns: unknown[]
+      + ngOnInit(): void
+      # markPaid(settlement: FreightSettlement): void
+      # confirm(settlement: FreightSettlement): void
+      # compensate(compensation: CancellationCompensation, action: CompensationAction): void
+  }
+
+  class SubscriptionList <<view>> {
+      # store: BillingStore
+      # locale: LocaleService
+      # paymentColumns: unknown[]
+      + ngOnInit(): void
+      # renew(subscription: Subscription): void
+      # cancel(subscription: Subscription): void
+  }
+
+  class SubscribeDialog <<component>> {
+      # plan
+      # fleet: FleetStore
+      # vehicleIds: WritableSignal<string[]>
+      # sending: WritableSignal
+      # total: Signal
+      # validCount: Signal
+      # rangeText: Signal
+      # toggle(id: string, checked: boolean): void
+      # subscribe(): Promise<void>
+  }
+
+}
+
+BillingApi ..> Plan
+BillingApi ..> Subscription
+BillingApi ..> FreightSettlement
+BillingApi ..> CancellationCompensation
+BillingApi ..> BillingAssembler
+BillingAssembler ..> Plan
+BillingAssembler ..> Subscription
+BillingAssembler ..> FreightSettlement
+BillingAssembler ..> CancellationCompensation
+BillingStore ..> BillingApi
+BillingStore --> "0..*" Plan : plans
+BillingStore --> "0..*" Subscription : subscriptions
+BillingStore --> "0..*" FreightSettlement : settlements
+BillingStore --> "0..*" CancellationCompensation : compensations
+CancellationCompensation --> "1" SettlementTrip : trip
+FreightSettlement --> "1" SettlementTrip : trip
+PlanList ..> BillingStore
+PlanList ..> SubscribeDialog : opens
+SettlementList ..> BillingStore
+SubscribeDialog ..> BillingStore
+Subscription --> "1" Plan : plan
+Subscription --> "0..*" SubscriptionPayment : payments
+SubscriptionList ..> BillingStore
+@enduml
