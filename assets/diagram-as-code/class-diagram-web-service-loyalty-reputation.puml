@@ -5,107 +5,108 @@ skinparam classAttributeIconSize 0
 hide empty members
 left to right direction
 
-package "Loyalty & Reputation Bounded Context" as bc4 {
-  package "Domain" as bc4_Domain {
-    package "Aggregates" as bc4_Domain_Aggregates {
+package "Loyalty & Reputation Bounded Context" as bc1 {
+  package "Domain" as bc1_Domain {
+    package "Aggregates" as bc1_Domain_Aggregates {
       class LoyaltyPointEntry <<aggregate root>> {
-          + {static} TripCompletedPoints: int
-          + {static} RatingGivenPoints: int
-          + Id: ulong
-          + UserId: ulong
-          + TripId: ulong?
-          + Points: int
-          + Reason: LoyaltyReason
-          + CreatedAt: DateTime
+          - id: Long
+          - userId: Long
+          - tripId: Long
+          - points: int
+          - reason: LoyaltyReason
+          - createdAt: Instant
 
           # LoyaltyPointEntry()
-          + LoyaltyPointEntry(userId: ulong, tripId: ulong?, points: int, reason: LoyaltyReason, now: DateTime)
+          + LoyaltyPointEntry(userId: Long, tripId: Long, points: int, reason: LoyaltyReason, now: Instant)
       }
-
-      enum LoyaltyReason {
-          TripCompleted
-          RatingGiven
-          Redemption
-          Adjustment
-      }
-
       class Rating <<aggregate root>> {
-          + {static} MaxCommentLength: int
-          + Id: ulong
-          + TripId: ulong
-          + RaterUserId: ulong
-          + RatedUserId: ulong
-          + Score: byte
-          + Comment: string?
-          + CreatedAt: DateTime
+          - id: Long
+          - tripId: Long
+          - raterUserId: Long
+          - ratedUserId: Long
+          - score: int
+          - comment: String
+          - createdAt: Instant
 
           # Rating()
-          + Rating(tripId: ulong, raterUserId: ulong, ratedUserId: ulong, score: byte, comment: string?, now: DateTime)
+          + Rating(tripId: Long, raterUserId: Long, ratedUserId: Long, score: int, comment: String, now: Instant)
       }
-
     }
-    package "Repositories" as bc4_Domain_Repositories {
-      interface ILoyaltyPointEntryRepository <<repository>> {
-          + ListByUserAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<LoyaltyPointEntry>>
-          + GetBalanceAsync(userId: ulong, cancellationToken: CancellationToken): Task<int>
-          + ExistsAsync(userId: ulong, tripId: ulong, reason: LoyaltyReason, cancellationToken: CancellationToken): Task<bool>
+    package "Value Objects" as bc1_Domain_ValueObjects {
+      enum LoyaltyReason {
+          TRIP_COMPLETED
+          RATING_GIVEN
+          REDEMPTION
+          ADJUSTMENT
       }
-
-      interface IRatingRepository <<repository>> {
-          + ExistsAsync(tripId: ulong, raterUserId: ulong, cancellationToken: CancellationToken): Task<bool>
-          + ListReceivedAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<Rating>>
-          + ListGivenAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<Rating>>
-      }
-
     }
-    package "Services" as bc4_Domain_Services {
-      interface IReputationCommandService <<command service>> {
-          + Handle(command: RateTripCommand, ct: CancellationToken): Task<Result<RatingView, CommandError>>
-          + Handle(command: RedeemPointsCommand, ct: CancellationToken): Task<Result<LoyaltyAccount, CommandError>>
+    package "Services" as bc1_Domain_Services {
+      class LoyaltyAccount <<read model>> {
+          + balance: int
+          + entries: List<LoyaltyPointEntry>
       }
-
-      interface IReputationQueryService <<query service>> {
-          + ListReceivedAsync(userId: ulong, ct: CancellationToken): Task<List<RatingView>>
-          + ListGivenAsync(userId: ulong, ct: CancellationToken): Task<List<RatingView>>
-          + GetSummaryAsync(userPublicId: Guid, ct: CancellationToken): Task<Result<ReputationSummary, CommandError>>
-          + GetLoyaltyAccountAsync(userId: ulong, ct: CancellationToken): Task<LoyaltyAccount>
+      class RatingView <<read model>> {
+          + rating: Rating
+          + tripPublicId: UUID
+          + counterpartPublicId: UUID
+          + counterpartName: String
       }
-
+      interface ReputationCommandService <<service>> {
+          + handle(command: RateTripCommand): Result<RatingView>
+          + handle(command: RedeemPointsCommand): Result<LoyaltyAccount>
+      }
+      interface ReputationQueryService <<service>> {
+          + listReceived(userId: Long): List<RatingView>
+          + listGiven(userId: Long): List<RatingView>
+          + getSummary(userPublicId: UUID): Result<ReputationSummary>
+          + getLoyaltyAccount(userId: Long): LoyaltyAccount
+      }
+      class ReputationSummary <<read model>> {
+          + userPublicId: UUID
+          + name: String
+          + averageScore: Double
+          + ratingsCount: int
+      }
     }
   }
-  package "Interfaces" as bc4_Interfaces {
-    package "Controllers" as bc4_Interfaces_Controllers {
+  package "Infrastructure" as bc1_Infrastructure {
+    package "Repositories" as bc1_Infrastructure_Repositories {
+      interface LoyaltyPointEntryRepository <<repository>> {
+          + findByUserIdOrderByCreatedAtDescIdDesc(userId: Long): List<LoyaltyPointEntry>
+          + sumPoints(userId: Long): long
+          + existsByUserIdAndTripIdAndReason(userId: Long, tripId: Long, reason: LoyaltyReason): boolean
+      }
+      interface RatingRepository <<repository>> {
+          + existsByTripIdAndRaterUserId(tripId: Long, raterUserId: Long): boolean
+          + findByRatedUserIdOrderByCreatedAtDesc(ratedUserId: Long): List<Rating>
+          + findByRaterUserIdOrderByCreatedAtDesc(raterUserId: Long): List<Rating>
+      }
+    }
+  }
+  package "Interfaces" as bc1_Interfaces {
+    package "Controllers" as bc1_Interfaces_Controllers {
       class LoyaltyController <<controller>> {
-          - commandService: IReputationCommandService
-          - queryService: IReputationQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + Points(ct: CancellationToken): Task<IActionResult>
-          + Redeem(resource: RedeemPointsResource, ct: CancellationToken): Task<IActionResult>
+          + LoyaltyController(commandService: ReputationCommandService, queryService: ReputationQueryService, results: RestResults)
+          + points(user: AuthenticatedUser): ResponseEntity<Object>
+          + redeem(user: AuthenticatedUser, resource: RedeemPointsResource): ResponseEntity<Object>
       }
-
       class RatingsController <<controller>> {
-          - commandService: IReputationCommandService
-          - queryService: IReputationQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + Rate(resource: RateTripResource, ct: CancellationToken): Task<IActionResult>
-          + Received(ct: CancellationToken): Task<IActionResult>
-          + Given(ct: CancellationToken): Task<IActionResult>
-          + Summary(userId: Guid, ct: CancellationToken): Task<IActionResult>
+          + RatingsController(commandService: ReputationCommandService, queryService: ReputationQueryService, results: RestResults)
+          + rate(user: AuthenticatedUser, resource: RateTripResource): ResponseEntity<Object>
+          + received(user: AuthenticatedUser): ResponseEntity<Object>
+          + given(user: AuthenticatedUser): ResponseEntity<Object>
+          + summary(userId: UUID): ResponseEntity<Object>
       }
-
     }
   }
 }
 
 LoyaltyPointEntry "1" --> "1" LoyaltyReason : reason
-RatingsController "1" --> "1" IReputationCommandService : commandService
-RatingsController "1" --> "1" IReputationQueryService : queryService
-LoyaltyController "1" --> "1" IReputationCommandService : commandService
-LoyaltyController "1" --> "1" IReputationQueryService : queryService
-IRatingRepository ..> Rating : manages
-ILoyaltyPointEntryRepository ..> LoyaltyPointEntry : manages
+LoyaltyPointEntryRepository ..> LoyaltyPointEntry : manages
+RatingRepository ..> Rating : manages
+LoyaltyController "1" --> "1" ReputationCommandService : commandService
+LoyaltyController "1" --> "1" ReputationQueryService : queryService
+RatingsController "1" --> "1" ReputationCommandService : commandService
+RatingsController "1" --> "1" ReputationQueryService : queryService
+
 @enduml
