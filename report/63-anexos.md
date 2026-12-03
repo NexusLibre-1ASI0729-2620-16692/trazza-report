@@ -119,7 +119,7 @@ Este anexo contiene el diagrama entidad-relación completo de la base de datos d
 
 ## Anexo H. Diagramas de Clases Completos de la Web Application
 
-Este anexo reúne el diagrama de clases general y el diagrama de cada Bounded Context de la Web Application (Angular), tal como se presentan en la sección 4.7.1. No incluyen el módulo Shared. El código PlantUML de cada diagrama se encuentra en `assets/diagram-as-code/class-diagrams/web-application`.
+Este anexo reúne el diagrama de clases general y el diagrama de cada Bounded Context de la Web Application (Angular), tal como se presentan en la sección 4.7.1. No incluyen el módulo Shared. El código PlantUML de cada diagrama se encuentra en `assets/diagram-as-code/class-diagram-web-application-*.puml`.
 
 **Diagrama general**
 
@@ -163,7 +163,7 @@ Este anexo reúne el diagrama de clases general y el diagrama de cada Bounded Co
 
 ## Anexo I. Diagramas de Clases Completos del Web Service
 
-Este anexo reúne el diagrama de clases general y el diagrama de cada Bounded Context del Web Service (Spring Boot), tal como se presentan en la sección 4.7.1. No incluyen el módulo Shared ni DTOs, comandos o clases de configuración. El código PlantUML de cada diagrama se encuentra en `assets/diagram-as-code/class-diagrams/web-service`.
+Este anexo reúne el diagrama de clases general y el diagrama de cada Bounded Context del Web Service (Spring Boot), tal como se presentan en la sección 4.7.1. No incluyen el módulo Shared ni DTOs, comandos o clases de configuración. El código PlantUML de cada diagrama se encuentra en `assets/diagram-as-code/class-diagram-web-service-*.puml`.
 
 **Diagrama general**
 
