@@ -1,6 +1,6 @@
 ### 5.2.4. Sprint 4
 
-En esta sección se registra el Sprint 4, el Sprint de cierre de la versión (Release Review). Como las 31 User Stories del Product Backlog se implementaron en los Sprints 1 a 3, el Sprint 4 se organiza con ocho Technical Stories (TS01 a TS08) que cubren la calidad, la validación con usuarios, los videos, el despliegue final y el informe. Las evidencias de esta sección corresponden al avance al 2026-11-26.
+En esta sección se registra el Sprint 4, el Sprint de cierre de la versión (Release Review). Como las 48 User Stories del Product Backlog se implementaron en los Sprints 1 a 3, el Sprint 4 se organiza con ocho Technical Stories (TS01 a TS08) que cubren la calidad, la validación con usuarios, los videos, el despliegue final y el informe. Las evidencias de esta sección corresponden al avance al 2026-11-26.
 
 #### 5.2.4.1. Sprint Planning 4
 
