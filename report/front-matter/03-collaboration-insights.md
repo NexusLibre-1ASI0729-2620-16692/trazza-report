@@ -61,3 +61,45 @@ A continuación, explicamos y detallamos las analíticas de colaboración en bas
   <h4>4. Network Graph</h4>
   <img src="../../assets/images/github-network-graph.jpeg" alt="GitHub Network Graph" width="700">
 </div>
+
+### Entregable Sprint 1
+
+A continuación se presentan las analíticas de colaboración de GitHub Insights del Sprint 1: el gráfico **Contributors** y el **Network Graph** de cada repositorio.
+
+<div align="center">
+  <h4>trazza-report</h4>
+  <img src="../../assets/images/chapter5/sprint1-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 1" width="700">
+  <br><br>
+  <img src="../../assets/images/chapter5/sprint1-insights-report-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 1" width="700">
+  <br><br>
+  <h4>trazza-website</h4>
+  <img src="../../assets/images/chapter5/sprint1-insights-website-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 1" width="700">
+  <br><br>
+  <img src="../../assets/images/chapter5/sprint1-insights-website-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-website durante el Sprint 1" width="700">
+</div>
+
+### Entregable Sprint 4
+
+A continuación se presentan las analíticas de colaboración de GitHub Insights del Sprint 4: el gráfico **Contributors** y el **Network Graph** de cada repositorio.
+
+<div align="center">
+  <h4>trazza-report</h4>
+  <img src="../../assets/images/chapter5/sprint4-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 4" width="700">
+  <br><br>
+  <img src="../../assets/images/chapter5/sprint4-insights-report-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 4" width="700">
+  <br><br>
+  <h4>trazza-webapp</h4>
+  <img src="../../assets/images/chapter5/sprint4-insights-webapp-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-webapp durante el Sprint 4" width="700">
+  <br><br>
+  <img src="../../assets/images/chapter5/sprint4-insights-webapp-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-webapp durante el Sprint 4" width="700">
+  <br><br>
+  <h4>trazza-webservice</h4>
+  <img src="../../assets/images/chapter5/sprint4-insights-webservice-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-webservice durante el Sprint 4" width="700">
+  <br><br>
+  <img src="../../assets/images/chapter5/sprint4-insights-webservice-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-webservice durante el Sprint 4" width="700">
+  <br><br>
+  <h4>trazza-website</h4>
+  <img src="../../assets/images/chapter5/sprint4-insights-website-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 4" width="700">
+  <br><br>
+  <img src="../../assets/images/chapter5/sprint4-insights-website-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-website durante el Sprint 4" width="700">
+</div>
