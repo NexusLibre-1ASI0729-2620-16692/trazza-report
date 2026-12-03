@@ -138,6 +138,8 @@ En esta sección se registran las entrevistas de validación realizadas con usua
 | Merchant | Elegir transportista y confirmar match | Completado. | Se decide por tarifa, reputación y experiencia del transportista. | Destacar la reputación en la tarjeta de la oferta. |
 | Merchant | Seguimiento y confirmación de entrega | Completado; ambas valoraron el seguimiento en el mapa. | El seguimiento genera seguridad y permite coordinar con el cliente final. | Tutorial de bienvenida paso a paso para nuevos usuarios. |
 
+**Conclusiones del registro:** las cuatro personas entrevistadas recibieron Trazza de forma muy positiva. En ambos segmentos se entendió la propuesta de valor desde el Landing Page, los flujos principales se completaron sin ayuda y quienes calificaron la facilidad de uso le dieron 5 de 5. Los transportistas valoran que no se cobre comisión y que las cargas coincidan con su ruta, y los emprendedores valoran la sencillez, la reputación de los transportistas y la seguridad que da el seguimiento en el mapa. Todos manifestaron que usarían o recomendarían la plataforma. Las mejoras sugeridas (filtros de cargas, estimación de ganancia neta, autocompletado de direcciones, ayudas en la verificación y un tutorial de bienvenida) se llevan al Product Backlog para siguientes iteraciones.
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 Esta sección presenta la evaluación de la experiencia de usuario de **Trazza** según heurísticas de usabilidad (Nielsen), principios de Inclusive Design y criterios de Arquitectura de Información (Morville), siguiendo la estructura del Anexo D.
