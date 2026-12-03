@@ -1,3 +1,5 @@
+# Capítulo IV: Product Design
+
 ## 4.1. Style Guidelines
 
 En esta sección, como equipo de estudiantes de 5to ciclo de Ingeniería de Software de la UPC, hemos establecido las bases para contar con un repositorio central y organizado de uso común (nuestro Design System). Nuestro objetivo es mantener una presentación visual consistente, profesional y enfocada que transmita fielmente la misión de **Trazza**: revolucionar y mejorar los sistemas de rutas vehiculares a nivel nacional, brindando seguridad, rentabilidad y eficiencia tanto a transportistas como a emprendedores.

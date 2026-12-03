@@ -1,3 +1,5 @@
+# Capítulo V: Product Implementation, Validation & Deployment
+
 ## 5.1. Software Configuration Management
 
 En esta sección el equipo NexusLibre establece las decisiones y convenciones que permiten mantener la consistencia de Trazza durante todo su ciclo de vida. Se describen las herramientas que utiliza cada integrante para colaborar, la organización de los repositorios en GitHub, el flujo de trabajo GitFlow, las convenciones de versionamiento y de mensajes de commit, las guías de estilo de cada lenguaje y la configuración de despliegue de los productos digitales de la solución: Landing Page, Frontend Web Application y RESTful Web Services.
@@ -62,22 +64,24 @@ A continuación se presentan los productos de software que utiliza el equipo, ag
 | Swagger UI (OpenAPI Specification) | Documentación y prueba manual de los endpoints de la RESTful API, integrada en Spring Boot mediante springdoc-openapi. | Librería | [https://swagger.io/tools/swagger-ui/](https://swagger.io/tools/swagger-ui/) |
 | Chrome DevTools | Pruebas de responsive design (Desktop 1280 px / Mobile 390 px), revisión de atributos ARIA y depuración de llamadas HTTP. | Desktop | [https://developer.chrome.com/docs/devtools](https://developer.chrome.com/docs/devtools) |
 | Lighthouse | Auditoría de accesibilidad, rendimiento y SEO del Landing Page y la Web Application. | Desktop | [https://developer.chrome.com/docs/lighthouse](https://developer.chrome.com/docs/lighthouse) |
-| Jasmine + Karma | Pruebas unitarias de la Frontend Web Application (por ejemplo, `route-matching.service.spec.ts`). | Librería | [https://angular.dev/guide/testing](https://angular.dev/guide/testing) |
-| JUnit 5 | Pruebas unitarias y de integración de la RESTful API en Spring Boot. | Librería | [https://junit.org/junit5/](https://junit.org/junit5/) |
+| Jasmine + Karma | Pruebas unitarias de la Frontend Web Application: 94 pruebas en 18 archivos `*.spec.ts`. | Librería | [https://angular.dev/guide/testing](https://angular.dev/guide/testing) |
+| JUnit 5 | Pruebas de los Web Services en Spring Boot (`./mvnw test`). En el Sprint 4 se amplían con pruebas unitarias y de integración. | Librería | [https://junit.org/junit5/](https://junit.org/junit5/) |
 
 #### Software Deployment
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
 | :--- | :--- | :--- | :--- |
-| AWS Amplify Hosting | Publicación continua del Landing Page y de la Frontend Web Application a partir de la rama `main` de cada repositorio. | SaaS (Cloud) | [https://aws.amazon.com/amplify/hosting/](https://aws.amazon.com/amplify/hosting/) |
+| AWS Amplify Hosting | Publicación del Landing Page y de la Frontend Web Application mediante despliegue manual del build de cada repositorio. | SaaS (Cloud) | [https://aws.amazon.com/amplify/hosting/](https://aws.amazon.com/amplify/hosting/) |
 | EC2 | Publicación temporal del Fake API (json-server) consumido por la primera versión de la Web Application. | SaaS (Cloud) | [https://aws.amazon.com/ec2/](https://aws.amazon.com/ec2/) |
-| AWS EC2 · AWS RDS for MySQL | Infraestructura planificada para la RESTful API y su base de datos a partir del Sprint 3. | SaaS (Cloud) | [https://aws.amazon.com](https://aws.amazon.com) |
+| Amazon EC2 + Amazon CloudFront | Ejecución de la RESTful API en Spring Boot y su publicación por HTTPS. | SaaS (Cloud) | [https://aws.amazon.com/ec2/](https://aws.amazon.com/ec2/) |
+| Amazon RDS for MySQL | Base de datos `trazza_java` de los Web Services. | SaaS (Cloud) | [https://aws.amazon.com/rds/mysql/](https://aws.amazon.com/rds/mysql/) |
+| AWS Systems Manager | Administración de la instancia EC2 sin SSH (Session Manager) y almacenamiento cifrado de credenciales (Parameter Store). | SaaS (Cloud) | [https://aws.amazon.com/systems-manager/](https://aws.amazon.com/systems-manager/) |
 
 #### Software Documentation
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
 | :--- | :--- | :--- | :--- |
-| GitHub (Trazza-report) | Redacción y control de versiones del Project Report en Markdown. | SaaS | [https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-report](https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-report) |
+| GitHub (repositorio del report) | Redacción y control de versiones del Project Report en Markdown. | SaaS | [https://github.com/NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report](https://github.com/NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report) |
 | Microsoft Stream | Publicación de los videos de exposición, entrevistas y navegación por Sprint. | SaaS | [https://www.microsoft.com/microsoft-365/microsoft-stream](https://www.microsoft.com/microsoft-365/microsoft-stream) |
 | OpenAPI (Swagger) | Documentación de los Web Services desde el propio proyecto Spring Boot mediante springdoc-openapi. | Especificación | [https://swagger.io/specification/](https://swagger.io/specification/) |
 
@@ -87,10 +91,10 @@ El equipo utiliza GitHub como plataforma y sistema de control de versiones. Todo
 
 | Producto | Repositorio | Contenido |
 | :--- | :--- | :--- |
-| Project Report | [https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-report](https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-report) | Informe en Markdown, imágenes y diagramas como código (`.puml`). |
+| Project Report | [https://github.com/NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report](https://github.com/NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report) | Informe en Markdown, imágenes y diagramas como código (`.puml`). |
 | Landing Page | [https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-landingPage](https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-landingPage) | Sitio estático en HTML5, CSS3 y JavaScript con i18n (EN / ES). |
 | Frontend Web Application | [https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-webApp](https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-webApp) | Aplicación Angular + Angular Material organizada por bounded context (`iam`, `matchmaking`, `execution`, `billing`, `reputation` y `shared`) y Fake API en `server/db.json`. |
-| Web Services (RESTful API) | [https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-WebAPI](https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-WebAPI) | Proyecto Spring Boot + Spring Data JPA y sus pruebas unitarias y de integración/aceptación. |
+| Web Services (RESTful API) | [https://github.com/NexusLibre-1ASI0729-2620-16692/webservice](https://github.com/NexusLibre-1ASI0729-2620-16692/webservice) | Proyecto Spring Boot + Spring Data JPA y sus pruebas unitarias y de integración/aceptación. |
 
 #### GitFlow Workflow
 
@@ -107,11 +111,13 @@ El equipo aplica el modelo de ramificación GitFlow propuesto por Vincent Driess
 
 | Tipo | Se crea desde | Se integra en | Convención de nombre | Ejemplos |
 | :--- | :--- | :--- | :--- | :--- |
-| Feature | `develop` | `develop` | `feature/<nombre-del-aspecto>` en kebab-case e inglés: el bounded context en la Web Application o la sección en el Landing Page. | `feature/matchmaking-routing`, `feature/loyalty-reputation`, `feature/hero-section` |
-| Release | `develop` | `main` y `develop` | `release/v<MAJOR>.<MINOR>.<PATCH>` | `release/v1.1.0`, `release/v0.1.0` |
-| Hotfix | `main` | `main` y `develop` | `hotfix/v<MAJOR>.<MINOR>.<PATCH>-<short-description>` | `hotfix/v1.1.1-mobile-menu-overflow` |
+| Feature | `develop` | `develop` | `feature/<nombre-del-aspecto>` en kebab-case e inglés: el bounded context en la Web Application o la sección en el Landing Page. | `feature/matchmaking-routing`, `feature/loyalty-reputation`, `feature/service-execution-monitoring`, `feature/hero-section` |
+| Release | `develop` | `main` y `develop` | `release/v<MAJOR>.<MINOR>.<PATCH>` | `release/v1.1.0` (trazza-website), `release/3.0` (trazza-report) |
+| Hotfix | `main` | `main` y `develop` | `hotfix/v<MAJOR>.<MINOR>.<PATCH>-<short-description>` | `hotfix/1.0.1` (trazza-webservice) |
 
 En el repositorio del informe se aplica la misma estrategia: cada sección del informe se trabaja en una rama `feature/<número-de-sección>-<nombre>` (por ejemplo `feature/44-web-applications-ux-ui-design` o `feature/51-software-configuration-management`) y se integra a `develop` mediante Pull Request.
+
+Todos los cambios se integran en `develop` mediante Pull Requests que se fusionan con un merge commit; `main` solo recibe los releases. Los commits de cada Pull Request quedan visibles en el historial de `develop`, que es la rama por defecto de `trazza-report`, `trazza-website` y `trazza-webapp`.
 
 #### Semantic Versioning
 
@@ -121,14 +127,16 @@ Los releases de cada producto se nombran con Semantic Versioning 2.0.0 (`MAJOR.M
 * **MINOR**: nuevas funcionalidades compatibles con la versión anterior.
 * **PATCH**: corrección de errores que no altera la funcionalidad.
 
-Mientras la Web Application y la RESTful API estén en desarrollo inicial se usa la serie `0.y.z`; la versión `1.0.0` se reserva para el primer release completo con los Web Services integrados.
+La versión `1.0.0` de cada producto marca su primer release completo. La siguiente tabla lista los releases etiquetados en cada repositorio; los releases del Sprint 4 se agregan al cerrar el Sprint.
 
 | Producto | Versión | Entrega | Alcance |
 | :--- | :--- | :--- | :--- |
 | Landing Page | `v1.0.0` | AV1 – Sprint 1 | Primera versión del Landing Page desplegada en AWS Amplify. |
 | Landing Page | `v1.1.0` | TB1 – Sprint 2 | Inglés como idioma por defecto, selector EN / ES funcional, rediseño según el mock-up actualizado y fotografías reales en las secciones para transportistas y comerciantes. |
 | Frontend Web Application | `v0.1.0` | TB1 – Sprint 2 | Primera versión desplegada: Sign up / Sign in, dashboards por rol, rutas de retorno, solicitudes de flete, vehículos e historial de envíos sobre el Fake API. |
-| RESTful API | `v0.1.0` | AV2 – Sprint 3 | Primera versión de los Web Services documentados con OpenAPI. |
+| Frontend Web Application | `v1.2.0` | AV2 – Sprint 3 | Integración con los Web Services en Java y despliegue con la URL de la nueva API. |
+| RESTful API | `v1.0.0` | AV2 – Sprint 3 | Primera versión de los Web Services en Java con los cinco bounded contexts, documentados con OpenAPI. |
+| RESTful API | `v1.0.1` | AV2 – Sprint 3 | Hotfix del mapeo JSON en el bounded context IAM. |
 
 #### Conventional Commits
 
@@ -152,12 +160,15 @@ Los mensajes de commit siguen la especificación Conventional Commits 1.0.0, con
 | `test` | Creación o modificación de pruebas. |
 | `chore` | Configuración, dependencias o tareas de mantenimiento. |
 
+En la práctica el equipo escribe los commits solo con la línea de asunto: 617 de los 624 commits sin merge de los cuatro repositorios no tienen cuerpo.
+
 Ejemplos tomados del historial del proyecto:
 
-* `feat(matchmaking): add route-matching domain service` (Trazza-webApp)
-* `test(matchmaking): add route-matching service unit tests` (Trazza-webApp)
-* `feat(i18n): add language engine and base translations` (Trazza-landingPage)
-* `style(header): add responsive navigation styles` (Trazza-landingPage)
+* `test(execution): add trip list spec` (trazza-webapp)
+* `feat(execution): validate active shipment actions` (trazza-webapp)
+* `feat(config): add datasource and jpa settings` (trazza-webservice)
+* `feat(hero): add call-to-action buttons and trust chips` (trazza-website)
+* `docs(chapter 5): update software configuration management` (trazza-report)
 
 ### 5.1.3. Source Code Style Guide & Conventions
 
@@ -219,66 +230,54 @@ Referencia: [Gherkin Conventions for Readable Specifications](https://specflow.o
 
 ### 5.1.4. Software Deployment Configuration
 
-La solución Trazza se compone de tres productos que se despliegan de forma independiente. La siguiente tabla resume la configuración vigente al Sprint 2.
+La solución Trazza se compone de tres productos que se despliegan de forma independiente en una cuenta de AWS, en la región `us-east-1`. La siguiente tabla resume la configuración vigente desde el Sprint 3.
 
-| Producto | Repositorio / rama | Tecnología | Servicio de despliegue | URL pública |
+| Producto | Repositorio / versión | Tecnología | Servicio de despliegue | URL pública |
 | :--- | :--- | :--- | :--- | :--- |
-| Landing Page | `Trazza-landingPage` / `main` | HTML5, CSS3, JavaScript | AWS Amplify Hosting | [https://main.dop9j8vefsnfj.amplifyapp.com](https://main.dop9j8vefsnfj.amplifyapp.com) |
-| Frontend Web Application | `Trazza-webApp` / `main` | Angular, Angular Material, TypeScript, ngx-translate | AWS Amplify Hosting | [https://main.d11tospvoprjej.amplifyapp.com](https://main.d11tospvoprjej.amplifyapp.com) |
-| Fake API (temporal) | `Trazza-webApp` / `main` (carpeta `server`) | json-server | Render (Web Service) | Pendiente |
-| RESTful API (Sprint 3) | `Trazza-WebAPI` / `main` | Spring Boot, Java, Spring Data JPA | AWS EC2 | Pendiente |
-| Base de datos (Sprint 3) | — | MySQL | AWS RDS for MySQL | Pendiente |
+| Landing Page | `Trazza-landingPage` / `main` | HTML5, CSS3, JavaScript | AWS Amplify Hosting | [https://main.d2soatgf2kprn3.amplifyapp.com](https://main.d2soatgf2kprn3.amplifyapp.com) |
+| Frontend Web Application | `Trazza-webApp` / `v1.2.0` | Angular, Angular Material, TypeScript, ngx-translate | AWS Amplify Hosting | [https://main.d3ay7a8hqjpl0e.amplifyapp.com](https://main.d3ay7a8hqjpl0e.amplifyapp.com) |
+| Web Services (RESTful API) | `webservice` / `v1.0.1` | Java 21, Spring Boot, Spring Data JPA, springdoc-openapi | Amazon EC2 + Amazon CloudFront | [https://d3ffa60zhvxa6z.cloudfront.net/api/v1](https://d3ffa60zhvxa6z.cloudfront.net/api/v1) |
+| Base de datos | Script SQL del esquema | MySQL | Amazon RDS for MySQL | Sin acceso público (solo desde la API) |
 
-#### Landing Page (AWS Amplify Hosting)
+En los Sprints 1 y 2 la Web Application consumía un Fake API con json-server; desde el Sprint 3 ese servicio fue reemplazado por los Web Services en Java.
 
-1. Ingresar a la consola de AWS Amplify y seleccionar **Create new app → GitHub**.
-2. Autorizar a AWS Amplify en la organización `NexusLibre-1ASI0729-2620-16692` y seleccionar el repositorio `Trazza-landingPage` y la rama `main`.
-3. Al ser un sitio estático, no se configura comando de build y el directorio de salida es la raíz del repositorio (`/`).
-4. Guardar y desplegar. Amplify publica el sitio en un dominio `*.amplifyapp.com` con HTTPS.
-5. Cada merge en `main` dispara automáticamente un nuevo despliegue (despliegue continuo).
+#### Base de datos (Amazon RDS for MySQL)
+
+1. Crear en la instancia de Amazon RDS for MySQL la base de datos `trazza_java` y un usuario de aplicación con permisos solo sobre esa base.
+2. Cargar el esquema y los datos iniciales ejecutando el script SQL del proyecto.
+3. Registrar la cadena de conexión, el usuario y la contraseña en AWS Systems Manager Parameter Store como parámetros cifrados, sin guardarlos en el repositorio.
+
+#### Web Services (Amazon EC2 + Amazon CloudFront)
+
+1. Empaquetar el proyecto con `./mvnw clean package` para generar el archivo `.jar` de Spring Boot.
+2. Copiar el `.jar` a la instancia Amazon EC2 `trazza-api`, administrada con AWS Systems Manager (Session Manager), sin abrir el puerto SSH.
+3. Ejecutar la aplicación como servicio del sistema, con las variables de entorno que lee `application.yaml`: `PORT`, `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `TOKEN_SECRET`, `PERSONAL_DATA_ENCRYPTION_KEY`, `PERSONAL_DATA_HASH_KEY` y `CORS_ALLOWED_ORIGINS`. Sus valores se leen desde Parameter Store.
+4. Crear una distribución de Amazon CloudFront con la instancia EC2 como origen, para publicar la API por HTTPS.
+5. Verificar el despliegue abriendo la documentación OpenAPI en Swagger UI (`/swagger-ui.html`).
 
 #### Frontend Web Application (AWS Amplify Hosting)
 
-1. En AWS Amplify, crear una nueva app conectada al repositorio `Trazza-webApp`, rama `main`.
-2. Configurar el build en `amplify.yml`:
-
-```yaml
-version: 1
-frontend:
-  phases:
-    preBuild:
-      commands:
-        - npm ci
-    build:
-      commands:
-        - npm run build
-  artifacts:
-    baseDirectory: dist/trazza-web-application/browser
-    files:
-      - '**/*'
-  cache:
-    paths:
-      - node_modules/**/*
-```
-
-3. Configurar en `src/environments/environment.ts` la propiedad `platformProviderApiBaseUrl` con la URL pública del Fake API (en el Sprint 3 se reemplazará por la URL de la RESTful API).
-4. Agregar la regla Rewrites and redirects para que Angular Router funcione al recargar cualquier ruta:
+1. Configurar en `src/environments/environment.ts` la propiedad `platformProviderApiBaseUrl` con la URL pública de la API (`https://d3ffa60zhvxa6z.cloudfront.net/api/v1`).
+2. Generar el build de producción con `npm ci` y `npm run build`. Los archivos quedan en `dist/trazza-web-application/browser`.
+3. Crear la app en AWS Amplify Hosting con la opción de despliegue manual y subir el contenido de esa carpeta.
+4. Agregar la regla de Rewrites and redirects para que Angular Router funcione al recargar cualquier ruta:
 
 | Source address | Target address | Type |
 | :--- | :--- | :--- |
 | `</^[^.]+$\|\.(?!(css\|gif\|ico\|jpg\|js\|png\|txt\|svg\|woff\|woff2\|ttf\|map\|json\|webp)$)([^.]+$)/>` | `/index.html` | `200 (Rewrite)` |
 
-5. Guardar y desplegar. Cada merge en `main` genera un nuevo build y despliegue.
+5. Registrar la URL de Amplify en `CORS_ALLOWED_ORIGINS` de los Web Services para que el navegador permita las llamadas a la API.
 
-#### Fake API (Render)
+#### Fake API (AWS EC2)
 
-1. Crear un **Web Service** en Render conectado al repositorio `Trazza-webApp`.
-2. Configurar Root Directory `server`, Build Command `npm install` y Start Command `npx json-server db.json --routes routes.json --host 0.0.0.0 --port $PORT` (el archivo `routes.json` agrega el prefijo `/api/v1`).
-3. Copiar la URL pública generada y registrarla en la propiedad `platformProviderApiBaseUrl` de `src/environments/environment.ts`.
+1. Aprovisionar una instancia AWS EC2 con Node.js y clonar el repositorio `Trazza-webApp`.
+2. Desde la carpeta `server`, ejecutar `json-server --watch db.json --routes routes.json` (script `start.sh`) en el puerto `3000`. El archivo `routes.json` agrega el prefijo `/api/v1`.
+3. Configurar Nginx como proxy inverso hacia el puerto `3000` y asociar el dominio `trazza-api2.duckdns.org` a la IP pública de la instancia, con certificado HTTPS para que la Web Application desplegada en Amplify pueda consumir el API sin contenido mixto.
+4. Registrar la URL `https://trazza-api2.duckdns.org/api/v1` en la propiedad `platformProviderApiBaseUrl` de `src/environments/environment.ts`.
 
-#### RESTful API y base de datos (planificado para el Sprint 3)
+#### Landing Page (AWS Amplify Hosting)
 
-1. Aprovisionar una instancia de AWS RDS for MySQL y restringir su Security Group para aceptar conexiones solo desde la instancia EC2 de la API.
-2. Empaquetar el proyecto Spring Boot con `./mvnw clean package` y ejecutar el `.jar` generado (`java -jar target/*.jar`) en una instancia AWS EC2 detrás de Nginx como proxy inverso.
-3. Configurar como variables de entorno `SPRING_PROFILES_ACTIVE=prod`, la conexión a MySQL (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD`) y la clave para la generación de tokens JWT, sin exponer credenciales en el repositorio.
-4. Habilitar Swagger UI (springdoc-openapi) en `/swagger-ui/index.html` como evidencia de la documentación OpenAPI.
+1. Verificar que los botones de registro e inicio de sesión apunten a la URL de la Web Application.
+2. Crear la app en AWS Amplify Hosting con la opción de despliegue manual.
+3. Subir el contenido del repositorio (`index.html`, `terms.html` y la carpeta `assets`). Al ser un sitio estático no requiere comando de build.
+4. Amplify publica el sitio en un dominio `*.amplifyapp.com` con HTTPS.

@@ -1,0 +1,1348 @@
+@startuml
+title Trazza - Class Diagram (Web Service, by Bounded Context)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "IAM & Profiles Bounded Context" as bc1 {
+  package "Domain" as bc1_Domain {
+    package "Aggregates" as bc1_Domain_Aggregates {
+      class CarrierProfile <<aggregate root>> {
+          - id: Long
+          - userId: Long
+
+          # CarrierProfile()
+          + CarrierProfile(userId: Long)
+      }
+      class Driver <<aggregate root>> {
+          - id: Long
+          - carrierProfileId: Long
+          - fullName: String
+          - sex: DriverSex
+          - experienceStars: int
+          - active: boolean
+
+          # Driver()
+          + Driver(carrierProfileId: Long, fullName: String, sex: DriverSex, experienceStars: int)
+          + update(fullName: String, sex: DriverSex, experienceStars: int, active: boolean): void
+          + deactivate(): void
+      }
+      class IdentityVerification <<aggregate root>> {
+          - id: Long
+          - userId: Long
+          - provider: String
+          - status: VerificationStatus
+          - externalReference: String
+          - rejectionReason: String
+          - documentFrontS3Key: String
+          - documentBackS3Key: String
+          - submittedAt: Instant
+          - reviewedAt: Instant
+
+          # IdentityVerification()
+          + IdentityVerification(userId: Long, documentFrontS3Key: String, documentBackS3Key: String, now: Instant)
+          + validate(externalReference: String, now: Instant): void
+          + reject(reason: String, now: Instant): void
+      }
+      class MerchantProfile <<aggregate root>> {
+          - id: Long
+          - userId: Long
+          - businessName: String
+          - ruc: String
+          - businessType: String
+
+          # MerchantProfile()
+          + MerchantProfile(userId: Long, businessName: String, ruc: String, businessType: String)
+          + update(businessName: String, businessType: String): void
+      }
+      class PersonIdentity <<aggregate root>> {
+          - userId: Long
+          - fullName: String
+          - dniEncrypted: byte[]
+          - dniHash: byte[]
+          - dniLast3: String
+          - phoneEncrypted: byte[]
+          - kycStatus: KycStatus
+
+          # PersonIdentity()
+          + PersonIdentity(userId: Long, fullName: String, dniEncrypted: byte[], dniHash: byte[], dniLast3: String, phoneEncrypted: byte[])
+          + updateContact(fullName: String, phoneEncrypted: byte[]): void
+          + setKycStatus(status: KycStatus): void
+      }
+      class RefreshToken <<aggregate root>> {
+          - id: Long
+          - userId: Long
+          - tokenHash: byte[]
+          - expiresAt: Instant
+          - revokedAt: Instant
+          - createdAt: Instant
+
+          # RefreshToken()
+          + RefreshToken(userId: Long, tokenHash: byte[], expiresAt: Instant, now: Instant)
+          + isActive(now: Instant): boolean
+          + revoke(now: Instant): void
+      }
+      class SavedAddress <<aggregate root>> {
+          - id: Long
+          - userId: Long
+          - label: String
+          - address: String
+          - district: String
+          - location: GeoLocation
+          - createdAt: Instant
+
+          # SavedAddress()
+          + SavedAddress(userId: Long, label: String, address: String, district: String, location: GeoLocation, now: Instant)
+      }
+      class User <<aggregate root>> {
+          - id: Long
+          - publicId: UUID
+          - email: String
+          - passwordHash: String
+          - active: boolean
+          - failedLoginCount: int
+          - lockedUntil: Instant
+          - lastLoginAt: Instant
+          - deletedAt: Instant
+          - roles: List<UserRole>
+
+          # User()
+          + User(email: String, passwordHash: String)
+          + getRoles(): List<UserRole>
+          + roleTypes(): List<UserRoleType>
+          + hasRole(role: UserRoleType): boolean
+          + grantRole(role: UserRoleType, now: Instant): boolean
+          + canSignIn(): boolean
+          + isLocked(now: Instant): boolean
+          + registerFailedLogin(now: Instant): void
+          + registerSuccessfulLogin(now: Instant): void
+      }
+      class UserRole <<aggregate root>> {
+          - role: UserRoleType
+          - grantedAt: Instant
+
+          # UserRole()
+          + UserRole(role: UserRoleType, grantedAt: Instant)
+      }
+      class Vehicle <<aggregate root>> {
+          - id: Long
+          - publicId: UUID
+          - carrierProfileId: Long
+          - plate: String
+          - model: String
+          - maxLoadKg: BigDecimal
+          - cargoLengthM: BigDecimal
+          - cargoWidthM: BigDecimal
+          - cargoHeightM: BigDecimal
+          - cargoVolumeM3: BigDecimal
+          - photoS3Key: String
+          - active: boolean
+
+          # Vehicle()
+          + Vehicle(carrierProfileId: Long, plate: String, model: String, maxLoadKg: BigDecimal, cargoLengthM: BigDecimal, cargoWidthM: BigDecimal, cargoHeightM: BigDecimal, cargoVolumeM3: BigDecimal, photoS3Key: String)
+          + update(plate: String, model: String, maxLoadKg: BigDecimal, cargoLengthM: BigDecimal, cargoWidthM: BigDecimal, cargoHeightM: BigDecimal, cargoVolumeM3: BigDecimal, photoS3Key: String, active: boolean): void
+          + deactivate(): void
+      }
+    }
+    package "Value Objects" as bc1_Domain_ValueObjects {
+      class Dni <<value object>> {
+          + value: String
+
+          + {static} create(value: String): Result<Dni>
+          + lastThree(): String
+      }
+      enum DriverSex {
+          F
+          M
+          X
+      }
+      class EmailAddress <<value object>> {
+          + value: String
+
+          + {static} create(value: String): Result<EmailAddress>
+      }
+      enum KycStatus {
+          PENDING
+          VALIDATED
+          REJECTED
+      }
+      class LicensePlate <<value object>> {
+          + value: String
+
+          + {static} create(value: String): Result<LicensePlate>
+      }
+      class Roles <<value object>> {
+      }
+      class Ruc <<value object>> {
+          + value: String
+
+          + {static} create(value: String): Result<Ruc>
+      }
+      enum UserRoleType {
+          CARRIER
+          MERCHANT
+      }
+      enum VerificationStatus {
+          SUBMITTED
+          VALIDATED
+          REJECTED
+      }
+    }
+    package "Services" as bc1_Domain_Services {
+      class AuthenticatedSession <<read model>> {
+          + account: UserAccount
+          + accessToken: String
+          + accessTokenExpiresAt: Instant
+          + refreshToken: String
+          + refreshTokenExpiresAt: Instant
+      }
+      interface FleetCommandService <<service>> {
+          + handle(command: CreateVehicleCommand): Result<Vehicle>
+          + handle(command: UpdateVehicleCommand): Result<Vehicle>
+          + handle(command: DeactivateVehicleCommand): Result<Vehicle>
+          + handle(command: CreateDriverCommand): Result<Driver>
+          + handle(command: UpdateDriverCommand): Result<Driver>
+          + handle(command: DeactivateDriverCommand): Result<Driver>
+          + handle(command: CreateSavedAddressCommand): Result<SavedAddress>
+          + handle(command: DeleteSavedAddressCommand): Result<Boolean>
+      }
+      interface FleetQueryService <<service>> {
+          + listVehicles(userId: Long): List<Vehicle>
+          + listDrivers(userId: Long): List<Driver>
+          + listSavedAddresses(userId: Long): List<SavedAddress>
+      }
+      class UserAccount <<read model>> {
+          + user: User
+          + identity: PersonIdentity
+          + phone: String
+          + carrierProfile: CarrierProfile
+          + merchantProfile: MerchantProfile
+      }
+      interface UserCommandService <<service>> {
+          + handle(command: SignUpCommand): Result<AuthenticatedSession>
+          + handle(command: SignInCommand): Result<AuthenticatedSession>
+          + handle(command: RefreshSessionCommand): Result<AuthenticatedSession>
+          + handle(command: SignOutCommand): Result<Boolean>
+          + handle(command: UpdateIdentityCommand): Result<UserAccount>
+          + handle(command: AddRoleCommand): Result<UserAccount>
+          + handle(command: UpdateMerchantProfileCommand): Result<UserAccount>
+          + handle(command: SubmitIdentityVerificationCommand): Result<IdentityVerification>
+      }
+      interface UserQueryService <<service>> {
+          + getAccount(userId: Long): Optional<UserAccount>
+          + listVerifications(userId: Long): List<IdentityVerification>
+      }
+    }
+  }
+  package "Infrastructure" as bc1_Infrastructure {
+    package "Repositories" as bc1_Infrastructure_Repositories {
+      interface CarrierProfileRepository <<repository>> {
+          + findByUserId(userId: Long): Optional<CarrierProfile>
+      }
+      interface DriverRepository <<repository>> {
+          + findByCarrierProfileIdOrderByFullName(carrierProfileId: Long): List<Driver>
+      }
+      interface IdentityVerificationRepository <<repository>> {
+          + findByUserIdOrderBySubmittedAtDesc(userId: Long): List<IdentityVerification>
+      }
+      interface MerchantProfileRepository <<repository>> {
+          + findByUserId(userId: Long): Optional<MerchantProfile>
+          + existsByRuc(ruc: String): boolean
+      }
+      interface PersonIdentityRepository <<repository>> {
+          + existsByDniHash(dniHash: byte[]): boolean
+      }
+      interface RefreshTokenRepository <<repository>> {
+          + findByTokenHash(tokenHash: byte[]): Optional<RefreshToken>
+      }
+      interface SavedAddressRepository <<repository>> {
+          + findByUserIdOrderByLabel(userId: Long): List<SavedAddress>
+          + deleteByIdAndUserId(id: Long, userId: Long): long
+      }
+      interface UserRepository <<repository>> {
+          + findByEmail(email: String): Optional<User>
+          + findByPublicId(publicId: UUID): Optional<User>
+          + existsByEmail(email: String): boolean
+      }
+      interface VehicleRepository <<repository>> {
+          + findByCarrierProfileIdOrderByPlate(carrierProfileId: Long): List<Vehicle>
+          + findByPublicId(publicId: UUID): Optional<Vehicle>
+          + existsByPlate(plate: String): boolean
+          + existsByPlateAndIdNot(plate: String, id: Long): boolean
+      }
+    }
+  }
+  package "Interfaces" as bc1_Interfaces {
+    package "Controllers" as bc1_Interfaces_Controllers {
+      class AuthenticationController <<controller>> {
+          + AuthenticationController(userCommandService: UserCommandService, results: RestResults)
+          + signUp(resource: SignUpResource): ResponseEntity<Object>
+          + signIn(resource: SignInResource): ResponseEntity<Object>
+          + refresh(resource: RefreshSessionResource): ResponseEntity<Object>
+          + signOut(user: AuthenticatedUser, resource: RefreshSessionResource): ResponseEntity<Object>
+      }
+      class DriversController <<controller>> {
+          + DriversController(fleetCommandService: FleetCommandService, fleetQueryService: FleetQueryService, results: RestResults)
+          + list(user: AuthenticatedUser): ResponseEntity<Object>
+          + create(user: AuthenticatedUser, resource: SaveDriverResource): ResponseEntity<Object>
+          + update(user: AuthenticatedUser, driverId: Long, resource: SaveDriverResource): ResponseEntity<Object>
+          + deactivate(user: AuthenticatedUser, driverId: Long): ResponseEntity<Object>
+      }
+      class SavedAddressesController <<controller>> {
+          + SavedAddressesController(fleetCommandService: FleetCommandService, fleetQueryService: FleetQueryService, results: RestResults)
+          + list(user: AuthenticatedUser): ResponseEntity<Object>
+          + create(user: AuthenticatedUser, resource: CreateSavedAddressResource): ResponseEntity<Object>
+          + delete(user: AuthenticatedUser, savedAddressId: Long): ResponseEntity<Object>
+      }
+      class UsersController <<controller>> {
+          + UsersController(userCommandService: UserCommandService, userQueryService: UserQueryService, results: RestResults)
+          + getMe(user: AuthenticatedUser): ResponseEntity<Object>
+          + updateIdentity(user: AuthenticatedUser, resource: UpdateIdentityResource): ResponseEntity<Object>
+          + addRole(user: AuthenticatedUser, resource: AddRoleResource): ResponseEntity<Object>
+          + updateMerchantProfile(user: AuthenticatedUser, resource: UpdateMerchantProfileResource): ResponseEntity<Object>
+          + listIdentityVerifications(user: AuthenticatedUser): ResponseEntity<Object>
+          + submitIdentityVerification(user: AuthenticatedUser, resource: SubmitIdentityVerificationResource): ResponseEntity<Object>
+      }
+      class VehiclesController <<controller>> {
+          + VehiclesController(fleetCommandService: FleetCommandService, fleetQueryService: FleetQueryService, results: RestResults)
+          + list(user: AuthenticatedUser): ResponseEntity<Object>
+          + create(user: AuthenticatedUser, resource: SaveVehicleResource): ResponseEntity<Object>
+          + update(user: AuthenticatedUser, vehicleId: UUID, resource: SaveVehicleResource): ResponseEntity<Object>
+          + deactivate(user: AuthenticatedUser, vehicleId: UUID): ResponseEntity<Object>
+      }
+    }
+  }
+}
+
+package "Matchmaking & Routing Bounded Context" as bc2 {
+  package "Domain" as bc2_Domain {
+    package "Aggregates" as bc2_Domain_Aggregates {
+      class MatchProposal <<aggregate root>> {
+          - id: Long
+          - publicId: UUID
+          - shipmentRequestId: Long
+          - returnRouteId: Long
+          - offeredRate: BigDecimal
+          - currency: String
+          - status: MatchProposalStatus
+          - respondedAt: Instant
+
+          # MatchProposal()
+          + MatchProposal(shipmentRequestId: Long, returnRouteId: Long, offeredRate: BigDecimal, currency: String)
+          + isPending(): boolean
+          + accept(now: Instant): void
+          + reject(now: Instant): void
+          + cancel(now: Instant): void
+          + expire(now: Instant): void
+          + withdraw(now: Instant): void
+      }
+      class Message <<aggregate root>> {
+          - id: Long
+          - matchProposalId: Long
+          - senderUserId: Long
+          - content: String
+          - sentAt: Instant
+          - readAt: Instant
+
+          # Message()
+          + Message(matchProposalId: Long, senderUserId: Long, content: String, sentAt: Instant)
+          + markRead(now: Instant): void
+      }
+      class ReturnRoute <<aggregate root>> {
+          - id: Long
+          - publicId: UUID
+          - carrierProfileId: Long
+          - vehicleId: Long
+          - driverId: Long
+          - originAddress: String
+          - origin: GeoLocation
+          - destinationAddress: String
+          - destination: GeoLocation
+          - departureAt: Instant
+          - maxShipments: int
+          - status: ReturnRouteStatus
+
+          # ReturnRoute()
+          + ReturnRoute(carrierProfileId: Long, vehicleId: Long, driverId: Long, originAddress: String, origin: GeoLocation, destinationAddress: String, destination: GeoLocation, departureAt: Instant, maxShipments: int)
+          + isOpenForProposals(): boolean
+          + isClosed(): boolean
+          + markFull(): void
+          + reopen(): void
+          + start(): void
+          + complete(): void
+          + cancel(): void
+      }
+      class ShipmentRequest <<aggregate root>> {
+          - id: Long
+          - publicId: UUID
+          - merchantProfileId: Long
+          - description: String
+          - weightKg: BigDecimal
+          - volumeM3: BigDecimal
+          - pickupAddress: String
+          - pickup: GeoLocation
+          - deliveryAddress: String
+          - delivery: GeoLocation
+          - pickupFrom: Instant
+          - pickupUntil: Instant
+          - status: ShipmentRequestStatus
+          - cancelledAt: Instant
+          - cancellationReason: String
+
+          # ShipmentRequest()
+          + ShipmentRequest(merchantProfileId: Long, description: String, weightKg: BigDecimal, volumeM3: BigDecimal, pickupAddress: String, pickup: GeoLocation, deliveryAddress: String, delivery: GeoLocation, pickupFrom: Instant, pickupUntil: Instant)
+          + markMatched(): void
+          + markInTransit(): void
+          + markDelivered(): void
+          + reopen(): void
+          + cancel(reason: String, now: Instant): void
+      }
+    }
+    package "Value Objects" as bc2_Domain_ValueObjects {
+      enum MatchProposalStatus {
+          PENDING
+          ACCEPTED
+          REJECTED
+          EXPIRED
+          CANCELLED
+      }
+      enum ReturnRouteStatus {
+          PUBLISHED
+          FULL
+          IN_PROGRESS
+          COMPLETED
+          CANCELLED
+      }
+      enum ShipmentRequestStatus {
+          OPEN
+          MATCHED
+          IN_TRANSIT
+          DELIVERED
+          CANCELLED
+      }
+    }
+    package "Services" as bc2_Domain_Services {
+      interface MatchProposalCommandService <<service>> {
+          + handle(command: CreateMatchProposalCommand): Result<MatchProposalView>
+          + handle(command: AcceptMatchProposalCommand): Result<MatchProposalView>
+          + handle(command: RejectMatchProposalCommand): Result<MatchProposalView>
+          + handle(command: CancelMatchProposalCommand): Result<MatchProposalView>
+          + handle(command: SendMessageCommand): Result<MessageView>
+          + handle(command: MarkMessagesReadCommand): Result<Integer>
+      }
+      class MatchProposalView <<read model>> {
+          + proposal: MatchProposal
+          + route: ReturnRouteView
+          + shipment: ShipmentRequestView
+          + carrierUserId: Long
+          + carrierName: String
+          + carrierPhone: String
+          + merchantUserId: Long
+          + merchantName: String
+          + merchantPhone: String
+          + tripPublicId: UUID
+      }
+      interface MatchmakingQueryService <<service>> {
+          + listMyRoutes(userId: Long): List<ReturnRouteView>
+          + getRoute(userId: Long, routeId: UUID): Result<ReturnRouteView>
+          + suggestShipments(userId: Long, routeId: UUID): Result<List<ShipmentRequestView>>
+          + listMyShipments(userId: Long): List<ShipmentRequestView>
+          + listOpenShipments(): List<ShipmentRequestView>
+          + suggestRoutes(userId: Long, shipmentId: UUID): Result<List<ReturnRouteView>>
+          + listMyProposals(userId: Long): List<MatchProposalView>
+          + getProposal(userId: Long, proposalId: UUID): Result<MatchProposalView>
+          + listMessages(userId: Long, proposalId: UUID): Result<List<MessageView>>
+          + searchReturnRoutes(query: SearchReturnRoutesQuery): List<ReturnRouteView>
+          + listRouteProposals(userId: Long, routeId: UUID): Result<List<MatchProposalView>>
+          + getShipment(userId: Long, shipmentId: UUID): Result<ShipmentRequestView>
+          + searchOpenShipments(query: SearchOpenShipmentsQuery): List<ShipmentRequestView>
+          + listShipmentProposals(userId: Long, shipmentId: UUID): Result<List<MatchProposalView>>
+      }
+      class MessageView <<read model>> {
+          + message: Message
+          + senderPublicId: UUID
+          + senderName: String
+          + isMine: boolean
+      }
+      interface ReturnRouteCommandService <<service>> {
+          + handle(command: CreateReturnRouteCommand): Result<ReturnRouteView>
+          + handle(command: CancelReturnRouteCommand): Result<ReturnRouteView>
+      }
+      class ReturnRouteView <<read model>> {
+          + route: ReturnRoute
+          + vehiclePublicId: UUID
+          + vehiclePlate: String
+          + vehicleModel: String
+          + driverName: String
+          + acceptedShipments: int
+          + availableWeightKg: BigDecimal
+          + availableVolumeM3: BigDecimal
+          + pendingProposals: int
+      }
+      interface ShipmentRequestCommandService <<service>> {
+          + handle(command: CreateShipmentRequestCommand): Result<ShipmentRequestView>
+          + handle(command: CancelShipmentRequestCommand): Result<ShipmentRequestView>
+      }
+      class ShipmentRequestView <<read model>> {
+          + shipment: ShipmentRequest
+          + merchantName: String
+          + pendingProposals: int
+      }
+    }
+  }
+  package "Infrastructure" as bc2_Infrastructure {
+    package "Repositories" as bc2_Infrastructure_Repositories {
+      interface MatchProposalRepository <<repository>> {
+          + findByPublicId(publicId: UUID): Optional<MatchProposal>
+          + existsByShipmentRequestIdAndReturnRouteId(shipmentRequestId: Long, returnRouteId: Long): boolean
+          + findByReturnRouteIdInOrderByCreatedAtDesc(returnRouteIds: Collection<Long>): List<MatchProposal>
+          + findByShipmentRequestIdInOrderByCreatedAtDesc(shipmentRequestIds: Collection<Long>): List<MatchProposal>
+          + findByReturnRouteIdAndStatus(returnRouteId: Long, status: MatchProposalStatus): List<MatchProposal>
+      }
+      interface MessageRepository <<repository>> {
+          + findByMatchProposalIdOrderBySentAt(matchProposalId: Long): List<Message>
+          + deleteByProposal(matchProposalId: Long): int
+      }
+      interface ReturnRouteRepository <<repository>> {
+          + findByPublicId(publicId: UUID): Optional<ReturnRoute>
+          + findByCarrierProfileIdOrderByDepartureAtDesc(carrierProfileId: Long): List<ReturnRoute>
+          + findByStatusAndDepartureAtBetween(status: ReturnRouteStatus, from: Instant, until: Instant): List<ReturnRoute>
+      }
+      interface ShipmentRequestRepository <<repository>> {
+          + findByPublicId(publicId: UUID): Optional<ShipmentRequest>
+          + findByMerchantProfileIdOrderByCreatedAtDesc(merchantProfileId: Long): List<ShipmentRequest>
+          + findByStatusAndPickupUntilAfterOrderByPickupFrom(status: ShipmentRequestStatus, now: Instant): List<ShipmentRequest>
+      }
+    }
+  }
+  package "Interfaces" as bc2_Interfaces {
+    package "Controllers" as bc2_Interfaces_Controllers {
+      class MatchProposalsController <<controller>> {
+          + MatchProposalsController(commandService: MatchProposalCommandService, queryService: MatchmakingQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + get(user: AuthenticatedUser, proposalId: UUID): ResponseEntity<Object>
+          + create(user: AuthenticatedUser, resource: CreateMatchProposalResource): ResponseEntity<Object>
+          + accept(user: AuthenticatedUser, proposalId: UUID): ResponseEntity<Object>
+          + reject(user: AuthenticatedUser, proposalId: UUID): ResponseEntity<Object>
+          + cancel(user: AuthenticatedUser, proposalId: UUID): ResponseEntity<Object>
+          + listMessages(user: AuthenticatedUser, proposalId: UUID): ResponseEntity<Object>
+          + sendMessage(user: AuthenticatedUser, proposalId: UUID, resource: SendMessageResource): ResponseEntity<Object>
+          + markMessagesRead(user: AuthenticatedUser, proposalId: UUID): ResponseEntity<Object>
+      }
+      class ReturnRoutesController <<controller>> {
+          + ReturnRoutesController(commandService: ReturnRouteCommandService, queryService: MatchmakingQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + listMineAlias(user: AuthenticatedUser): ResponseEntity<Object>
+          + search(pickupLatitude: Double, pickupLongitude: Double, deliveryLatitude: Double, deliveryLongitude: Double, pickupFrom: String, pickupUntil: String, maxDistanceKm: Double): ResponseEntity<Object>
+          + get(user: AuthenticatedUser, routeId: UUID): ResponseEntity<Object>
+          + create(user: AuthenticatedUser, resource: CreateReturnRouteResource): ResponseEntity<Object>
+          + cancel(user: AuthenticatedUser, routeId: UUID): ResponseEntity<Object>
+          + suggestShipments(user: AuthenticatedUser, routeId: UUID): ResponseEntity<Object>
+          + listProposals(user: AuthenticatedUser, routeId: UUID): ResponseEntity<Object>
+      }
+      class ShipmentRequestsController <<controller>> {
+          + ShipmentRequestsController(commandService: ShipmentRequestCommandService, queryService: MatchmakingQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + listMineAlias(user: AuthenticatedUser): ResponseEntity<Object>
+          + search(originLatitude: Double, originLongitude: Double, destinationLatitude: Double, destinationLongitude: Double, departureAt: String, maxDistanceKm: Double): ResponseEntity<Object>
+          + get(user: AuthenticatedUser, shipmentId: UUID): ResponseEntity<Object>
+          + listProposals(user: AuthenticatedUser, shipmentId: UUID): ResponseEntity<Object>
+          + listOpen(): ResponseEntity<Object>
+          + create(user: AuthenticatedUser, resource: CreateShipmentRequestResource): ResponseEntity<Object>
+          + cancel(user: AuthenticatedUser, shipmentId: UUID, resource: CancelWithReasonResource): ResponseEntity<Object>
+          + suggestRoutes(user: AuthenticatedUser, shipmentId: UUID): ResponseEntity<Object>
+      }
+    }
+  }
+}
+
+package "Service Execution & Monitoring Bounded Context" as bc3 {
+  package "Domain" as bc3_Domain {
+    package "Aggregates" as bc3_Domain_Aggregates {
+      class DeviationAlert <<aggregate root>> {
+          - id: Long
+          - tripId: Long
+          - location: GeoLocation
+          - deviationKm: BigDecimal
+          - detectedAt: Instant
+          - notifiedAt: Instant
+          - acknowledgedAt: Instant
+
+          # DeviationAlert()
+          + DeviationAlert(tripId: Long, location: GeoLocation, deviationKm: BigDecimal, now: Instant)
+          + acknowledge(now: Instant): void
+      }
+      class Incident <<aggregate root>> {
+          - id: Long
+          - tripId: Long
+          - reportedByUserId: Long
+          - type: IncidentType
+          - description: String
+          - status: IncidentStatus
+          - resolution: String
+          - reportedAt: Instant
+          - resolvedAt: Instant
+          - evidences: List<IncidentEvidence>
+
+          # Incident()
+          + Incident(tripId: Long, reportedByUserId: Long, type: IncidentType, description: String, now: Instant)
+          + getEvidences(): List<IncidentEvidence>
+          + addEvidence(s3Key: String, now: Instant): IncidentEvidence
+          + resolve(resolutionText: String, now: Instant): void
+      }
+      class IotDevice <<aggregate root>> {
+          - id: Long
+          - serialNumber: String
+          - status: IotDeviceStatus
+          - assignedVehicleId: Long
+          - loanedAt: Instant
+          - createdAt: Instant
+
+          # IotDevice()
+          + IotDevice(id: Long, serialNumber: String)
+          + loanTo(vehicleId: Long, now: Instant): void
+          + returnDevice(): void
+      }
+      class TrackingPoint <<aggregate root>> {
+          - id: Long
+          - tripId: Long
+          - location: GeoLocation
+          - speedKmh: BigDecimal
+          - source: TrackingSource
+          - recordedAt: Instant
+
+          # TrackingPoint()
+          + TrackingPoint(tripId: Long, location: GeoLocation, speedKmh: BigDecimal, source: TrackingSource, recordedAt: Instant)
+      }
+      class Trip <<aggregate root>> {
+          - id: Long
+          - publicId: UUID
+          - matchProposalId: Long
+          - driverId: Long
+          - agreedRate: BigDecimal
+          - currency: String
+          - status: TripStatus
+          - pickedUpAt: Instant
+          - deliveredAt: Instant
+          - confirmedAt: Instant
+          - cancelledAt: Instant
+          - cancelledByUserId: Long
+          - cancellationReason: String
+          - totalDistanceKm: BigDecimal
+          - history: List<TripStatusChange>
+
+          # Trip()
+          + Trip(matchProposalId: Long, driverId: Long, agreedRate: BigDecimal, currency: String, createdByUserId: Long, now: Instant)
+          + getHistory(): List<TripStatusChange>
+          + isClosed(): boolean
+          + isOnTheRoad(): boolean
+          + assignDriver(newDriverId: Long): Result<Trip>
+          + pickUp(userId: Long, now: Instant): Result<Trip>
+          + registerMovement(addedDistanceKm: double, userId: Long, now: Instant): void
+          + deliver(userId: Long, now: Instant): Result<Trip>
+          + confirm(userId: Long, now: Instant): Result<Trip>
+          + cancel(userId: Long, reason: String, now: Instant): Result<Trip>
+      }
+    }
+    package "Entities" as bc3_Domain_Entities {
+      class IncidentEvidence <<entity>> {
+          - id: Long
+          - s3Key: String
+          - uploadedAt: Instant
+
+          # IncidentEvidence()
+          + IncidentEvidence(s3Key: String, uploadedAt: Instant)
+      }
+      class TripStatusChange <<entity>> {
+          - id: Long
+          - fromStatus: String
+          - toStatus: String
+          - changedByUserId: Long
+          - changedAt: Instant
+
+          # TripStatusChange()
+          + TripStatusChange(fromStatus: TripStatus, toStatus: TripStatus, changedByUserId: Long, changedAt: Instant)
+      }
+    }
+    package "Value Objects" as bc3_Domain_ValueObjects {
+      enum IncidentStatus {
+          OPEN
+          IN_REVIEW
+          RESOLVED
+      }
+      enum IncidentType {
+          DAMAGED
+          INCOMPLETE
+          DELAY
+          OTHER
+      }
+      enum IotDeviceStatus {
+          AVAILABLE
+          LOANED
+          MAINTENANCE
+          RETIRED
+      }
+      enum TrackingSource {
+          PHONE
+          IOT
+      }
+      enum TripStatus {
+          SCHEDULED
+          PICKED_UP
+          IN_TRANSIT
+          DELIVERED
+          CONFIRMED
+          CANCELLED
+      }
+    }
+    package "Services" as bc3_Domain_Services {
+      interface ExecutionQueryService <<service>> {
+          + listMyTrips(userId: Long): List<TripView>
+          + getTrip(userId: Long, tripId: UUID): Result<TripView>
+          + listHistory(userId: Long, tripId: UUID): Result<List<TripStatusChange>>
+          + listTrackingPoints(userId: Long, tripId: UUID): Result<List<TrackingPoint>>
+          + listDeviationAlerts(userId: Long, tripId: UUID): Result<List<DeviationAlert>>
+          + listIncidents(userId: Long, tripId: UUID): Result<List<Incident>>
+          + listMyIotDevices(userId: Long): List<IotDeviceView>
+      }
+      interface IncidentCommandService <<service>> {
+          + handle(command: ReportIncidentCommand): Result<Incident>
+          + handle(command: AddIncidentEvidenceCommand): Result<Incident>
+          + handle(command: ResolveIncidentCommand): Result<Incident>
+      }
+      class IotDeviceView <<read model>> {
+          + device: IotDevice
+          + vehiclePublicId: UUID
+          + vehiclePlate: String
+      }
+      interface TrackingCommandService <<service>> {
+          + handle(command: RecordTrackingPointCommand): Result<TrackingResult>
+          + handle(command: AcknowledgeDeviationAlertCommand): Result<Boolean>
+      }
+      class TrackingResult <<read model>> {
+          + point: TrackingPoint
+          + alert: DeviationAlert
+          + tripStatus: String
+      }
+      interface TripCommandService <<service>> {
+          + handle(command: AssignDriverCommand): Result<TripView>
+          + handle(command: PickUpTripCommand): Result<TripView>
+          + handle(command: DeliverTripCommand): Result<TripView>
+          + handle(command: ConfirmTripCommand): Result<TripView>
+          + handle(command: CancelTripCommand): Result<TripView>
+      }
+      class TripView <<read model>> {
+          + trip: Trip
+          + context: TripContextSnapshot
+          + carrierUserId: Long
+          + carrierName: String
+          + carrierPhone: String
+          + merchantUserId: Long
+          + merchantName: String
+          + merchantPhone: String
+          + vehiclePublicId: UUID
+          + vehiclePlate: String
+          + driverName: String
+          + lastPoint: TrackingPoint
+          + openAlerts: int
+          + isCarrier: boolean
+      }
+    }
+  }
+  package "Infrastructure" as bc3_Infrastructure {
+    package "Repositories" as bc3_Infrastructure_Repositories {
+      interface DeviationAlertRepository <<repository>> {
+          + findByTripIdOrderByDetectedAtDesc(tripId: Long): List<DeviationAlert>
+          + findFirstByTripIdAndAcknowledgedAtIsNullOrderByDetectedAtDesc(tripId: Long): Optional<DeviationAlert>
+          + findByIdAndTripId(id: Long, tripId: Long): Optional<DeviationAlert>
+          + countByTripIdAndAcknowledgedAtIsNull(tripId: Long): long
+      }
+      interface IncidentRepository <<repository>> {
+          + findByTripIdOrderByReportedAtDesc(tripId: Long): List<Incident>
+          + findByIdAndTripId(id: Long, tripId: Long): Optional<Incident>
+      }
+      interface IotDeviceRepository <<repository>> {
+          + findByStatusAndAssignedVehicleIdIsNullOrderById(status: IotDeviceStatus, limit: Limit): List<IotDevice>
+          + findByAssignedVehicleIdIn(vehicleIds: Collection<Long>): List<IotDevice>
+      }
+      interface TrackingPointRepository <<repository>> {
+          + findByTripIdOrderByRecordedAtAscIdAsc(tripId: Long): List<TrackingPoint>
+          + findFirstByTripIdOrderByRecordedAtDescIdDesc(tripId: Long): Optional<TrackingPoint>
+      }
+      interface TripRepository <<repository>> {
+          + findByPublicId(publicId: UUID): Optional<Trip>
+          + findByMatchProposalId(matchProposalId: Long): Optional<Trip>
+          + findByMatchProposalIdIn(matchProposalIds: Collection<Long>): List<Trip>
+      }
+    }
+  }
+  package "Interfaces" as bc3_Interfaces {
+    package "Controllers" as bc3_Interfaces_Controllers {
+      class IotDevicesController <<controller>> {
+          + IotDevicesController(queryService: ExecutionQueryService)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+      }
+      class TripsController <<controller>> {
+          + TripsController(tripCommandService: TripCommandService, trackingCommandService: TrackingCommandService, incidentCommandService: IncidentCommandService, queryService: ExecutionQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + get(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + history(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + assignDriver(user: AuthenticatedUser, tripId: UUID, resource: AssignDriverResource): ResponseEntity<Object>
+          + pickUp(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + deliver(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + confirm(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + cancel(user: AuthenticatedUser, tripId: UUID, resource: CancelTripResource): ResponseEntity<Object>
+          + listTrackingPoints(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + recordTrackingPoint(user: AuthenticatedUser, tripId: UUID, resource: RecordTrackingPointResource): ResponseEntity<Object>
+          + listDeviationAlerts(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + acknowledgeDeviationAlert(user: AuthenticatedUser, tripId: UUID, alertId: Long): ResponseEntity<Object>
+          + listIncidents(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + reportIncident(user: AuthenticatedUser, tripId: UUID, resource: ReportIncidentResource): ResponseEntity<Object>
+          + addIncidentEvidence(user: AuthenticatedUser, tripId: UUID, incidentId: Long, resource: AddIncidentEvidenceResource): ResponseEntity<Object>
+          + resolveIncident(user: AuthenticatedUser, tripId: UUID, incidentId: Long, resource: ResolveIncidentResource): ResponseEntity<Object>
+      }
+    }
+  }
+}
+
+package "Loyalty & Reputation Bounded Context" as bc4 {
+  package "Domain" as bc4_Domain {
+    package "Aggregates" as bc4_Domain_Aggregates {
+      class LoyaltyPointEntry <<aggregate root>> {
+          - id: Long
+          - userId: Long
+          - tripId: Long
+          - points: int
+          - reason: LoyaltyReason
+          - createdAt: Instant
+
+          # LoyaltyPointEntry()
+          + LoyaltyPointEntry(userId: Long, tripId: Long, points: int, reason: LoyaltyReason, now: Instant)
+      }
+      class Rating <<aggregate root>> {
+          - id: Long
+          - tripId: Long
+          - raterUserId: Long
+          - ratedUserId: Long
+          - score: int
+          - comment: String
+          - createdAt: Instant
+
+          # Rating()
+          + Rating(tripId: Long, raterUserId: Long, ratedUserId: Long, score: int, comment: String, now: Instant)
+      }
+    }
+    package "Value Objects" as bc4_Domain_ValueObjects {
+      enum LoyaltyReason {
+          TRIP_COMPLETED
+          RATING_GIVEN
+          REDEMPTION
+          ADJUSTMENT
+      }
+    }
+    package "Services" as bc4_Domain_Services {
+      class LoyaltyAccount <<read model>> {
+          + balance: int
+          + entries: List<LoyaltyPointEntry>
+      }
+      class RatingView <<read model>> {
+          + rating: Rating
+          + tripPublicId: UUID
+          + counterpartPublicId: UUID
+          + counterpartName: String
+      }
+      interface ReputationCommandService <<service>> {
+          + handle(command: RateTripCommand): Result<RatingView>
+          + handle(command: RedeemPointsCommand): Result<LoyaltyAccount>
+      }
+      interface ReputationQueryService <<service>> {
+          + listReceived(userId: Long): List<RatingView>
+          + listGiven(userId: Long): List<RatingView>
+          + getSummary(userPublicId: UUID): Result<ReputationSummary>
+          + getLoyaltyAccount(userId: Long): LoyaltyAccount
+      }
+      class ReputationSummary <<read model>> {
+          + userPublicId: UUID
+          + name: String
+          + averageScore: Double
+          + ratingsCount: int
+      }
+    }
+  }
+  package "Infrastructure" as bc4_Infrastructure {
+    package "Repositories" as bc4_Infrastructure_Repositories {
+      interface LoyaltyPointEntryRepository <<repository>> {
+          + findByUserIdOrderByCreatedAtDescIdDesc(userId: Long): List<LoyaltyPointEntry>
+          + sumPoints(userId: Long): long
+          + existsByUserIdAndTripIdAndReason(userId: Long, tripId: Long, reason: LoyaltyReason): boolean
+      }
+      interface RatingRepository <<repository>> {
+          + existsByTripIdAndRaterUserId(tripId: Long, raterUserId: Long): boolean
+          + findByRatedUserIdOrderByCreatedAtDesc(ratedUserId: Long): List<Rating>
+          + findByRaterUserIdOrderByCreatedAtDesc(raterUserId: Long): List<Rating>
+      }
+    }
+  }
+  package "Interfaces" as bc4_Interfaces {
+    package "Controllers" as bc4_Interfaces_Controllers {
+      class LoyaltyController <<controller>> {
+          + LoyaltyController(commandService: ReputationCommandService, queryService: ReputationQueryService, results: RestResults)
+          + points(user: AuthenticatedUser): ResponseEntity<Object>
+          + redeem(user: AuthenticatedUser, resource: RedeemPointsResource): ResponseEntity<Object>
+      }
+      class RatingsController <<controller>> {
+          + RatingsController(commandService: ReputationCommandService, queryService: ReputationQueryService, results: RestResults)
+          + rate(user: AuthenticatedUser, resource: RateTripResource): ResponseEntity<Object>
+          + received(user: AuthenticatedUser): ResponseEntity<Object>
+          + given(user: AuthenticatedUser): ResponseEntity<Object>
+          + summary(userId: UUID): ResponseEntity<Object>
+      }
+    }
+  }
+}
+
+package "Payment & Billing Bounded Context" as bc5 {
+  package "Domain" as bc5_Domain {
+    package "Aggregates" as bc5_Domain_Aggregates {
+      class CancellationCompensation <<aggregate root>> {
+          - tripId: Long
+          - amount: BigDecimal
+          - currency: String
+          - status: CompensationStatus
+          - createdAt: Instant
+          - settledAt: Instant
+
+          # CancellationCompensation()
+          + CancellationCompensation(tripId: Long, amount: BigDecimal, currency: String, now: Instant)
+          + isOpen(): boolean
+          + confirmPaid(now: Instant): void
+          + waive(now: Instant): void
+          + dispute(): void
+      }
+      class FreightSettlement <<aggregate root>> {
+          - tripId: Long
+          - amount: BigDecimal
+          - currency: String
+          - merchantMarkedPaidAt: Instant
+          - carrierConfirmedAt: Instant
+          - externalReference: String
+
+          # FreightSettlement()
+          + FreightSettlement(tripId: Long, amount: BigDecimal, currency: String)
+          + status(): SettlementStatus
+          + markPaid(reference: String, now: Instant): void
+          + confirmReceived(now: Instant): void
+      }
+      class Plan <<aggregate root>> {
+          - id: Integer
+          - code: String
+          - name: String
+          - monitoringType: MonitoringType
+          - pricingUnit: PricingUnit
+          - price: BigDecimal
+          - currency: String
+          - billingPeriod: BillingPeriod
+          - minVehicles: int
+          - maxVehicles: Integer
+          - active: boolean
+
+          # Plan()
+          + includesIot(): boolean
+          + acceptsVehicleCount(count: int): boolean
+          + priceFor(vehicleCount: int): BigDecimal
+      }
+      class Subscription <<aggregate root>> {
+          - id: Long
+          - userId: Long
+          - planId: Integer
+          - status: SubscriptionStatus
+          - currentPeriodStart: Instant
+          - currentPeriodEnd: Instant
+          - gatewaySubscriptionId: String
+          - cancelledAt: Instant
+          - createdAt: Instant
+          - vehicles: List<SubscriptionVehicle>
+
+          # Subscription()
+          + Subscription(userId: Long, planId: Integer, vehicleIds: Collection<Long>, gatewaySubscriptionId: String, now: Instant)
+          + getVehicles(): List<SubscriptionVehicle>
+          + vehicleIds(): List<Long>
+          + isActive(): boolean
+          + renew(): void
+          + cancel(now: Instant): void
+      }
+      class SubscriptionPayment <<aggregate root>> {
+          - id: Long
+          - subscriptionId: Long
+          - amount: BigDecimal
+          - currency: String
+          - status: PaymentStatus
+          - gatewayPaymentId: String
+          - paidAt: Instant
+          - createdAt: Instant
+
+          # SubscriptionPayment()
+          + {static} simulated(subscriptionId: Long, amount: BigDecimal, currency: String, now: Instant): SubscriptionPayment
+      }
+    }
+    package "Entities" as bc5_Domain_Entities {
+      class SubscriptionVehicle <<entity>> {
+          - vehicleId: Long
+          - addedAt: Instant
+
+          # SubscriptionVehicle()
+          + SubscriptionVehicle(vehicleId: Long, addedAt: Instant)
+      }
+    }
+    package "Value Objects" as bc5_Domain_ValueObjects {
+      enum BillingPeriod {
+          MONTHLY
+      }
+      enum CompensationAction {
+          CONFIRM_PAID
+          WAIVE
+          DISPUTE
+      }
+      enum CompensationStatus {
+          PENDING
+          PAID_EXTERNALLY
+          WAIVED
+          DISPUTED
+      }
+      enum MonitoringType {
+          ROUTE
+          IOT_CARGO
+          FULL
+      }
+      enum PaymentStatus {
+          PENDING
+          PAID
+          FAILED
+          REFUNDED
+      }
+      enum PricingUnit {
+          PER_VEHICLE
+          PACKAGE
+      }
+      enum SettlementStatus {
+          PENDING
+          MARKED_PAID
+          SETTLED
+      }
+      enum SubscriptionStatus {
+          ACTIVE
+          PAST_DUE
+          CANCELLED
+      }
+    }
+    package "Services" as bc5_Domain_Services {
+      interface BillingQueryService <<service>> {
+          + listPlans(): List<Plan>
+          + listMySubscriptions(userId: Long): List<SubscriptionView>
+          + listMySettlements(userId: Long): List<FreightSettlementView>
+          + listMyCompensations(userId: Long): List<CompensationView>
+      }
+      class CompensationView <<read model>> {
+          + compensation: CancellationCompensation
+          + trip: TripSnapshot
+          + isCarrier: boolean
+      }
+      class FreightSettlementView <<read model>> {
+          + settlement: FreightSettlement
+          + trip: TripSnapshot
+          + isCarrier: boolean
+      }
+      interface SettlementCommandService <<service>> {
+          + handle(command: MarkFreightPaidCommand): Result<FreightSettlementView>
+          + handle(command: ConfirmFreightReceivedCommand): Result<FreightSettlementView>
+          + handle(command: UpdateCompensationCommand): Result<CompensationView>
+      }
+      class SubscribedVehicle <<read model>> {
+          + id: UUID
+          + plate: String
+      }
+      interface SubscriptionCommandService <<service>> {
+          + handle(command: SubscribeCommand): Result<SubscriptionView>
+          + handle(command: RenewSubscriptionCommand): Result<SubscriptionView>
+          + handle(command: CancelSubscriptionCommand): Result<SubscriptionView>
+      }
+      class SubscriptionView <<read model>> {
+          + subscription: Subscription
+          + plan: Plan
+          + vehicles: List<SubscribedVehicle>
+          + payments: List<SubscriptionPayment>
+      }
+    }
+  }
+  package "Infrastructure" as bc5_Infrastructure {
+    package "Repositories" as bc5_Infrastructure_Repositories {
+      interface CancellationCompensationRepository <<repository>> {
+          + findByTripIdIn(tripIds: Collection<Long>): List<CancellationCompensation>
+      }
+      interface FreightSettlementRepository <<repository>> {
+          + findByTripIdIn(tripIds: Collection<Long>): List<FreightSettlement>
+      }
+      interface PlanRepository <<repository>> {
+          + findByActiveTrueOrderByPrice(): List<Plan>
+          + findByCode(code: String): Optional<Plan>
+      }
+      interface SubscriptionPaymentRepository <<repository>> {
+          + findBySubscriptionIdInOrderByCreatedAtDescIdDesc(subscriptionIds: Collection<Long>): List<SubscriptionPayment>
+      }
+      interface SubscriptionRepository <<repository>> {
+          + findByUserIdOrderByCreatedAtDesc(userId: Long): List<Subscription>
+          + findSubscribedVehicleIds(status: SubscriptionStatus, vehicleIds: Collection<Long>): List<Long>
+      }
+    }
+  }
+  package "Interfaces" as bc5_Interfaces {
+    package "Controllers" as bc5_Interfaces_Controllers {
+      class CancellationCompensationsController <<controller>> {
+          + CancellationCompensationsController(commandService: SettlementCommandService, queryService: BillingQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + confirmPaid(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + waive(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + dispute(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+      }
+      class FreightSettlementsController <<controller>> {
+          + FreightSettlementsController(commandService: SettlementCommandService, queryService: BillingQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + markPaid(user: AuthenticatedUser, tripId: UUID, resource: MarkFreightPaidResource): ResponseEntity<Object>
+          + confirm(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+      }
+      class PlansController <<controller>> {
+          + PlansController(queryService: BillingQueryService)
+          + list(): ResponseEntity<Object>
+      }
+      class SubscriptionsController <<controller>> {
+          + SubscriptionsController(commandService: SubscriptionCommandService, queryService: BillingQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + subscribe(user: AuthenticatedUser, resource: SubscribeResource): ResponseEntity<Object>
+          + renew(user: AuthenticatedUser, subscriptionId: Long): ResponseEntity<Object>
+          + cancel(user: AuthenticatedUser, subscriptionId: Long): ResponseEntity<Object>
+      }
+    }
+  }
+}
+
+package "Shared Kernel" as bc6 {
+  package "Domain" as bc6_Domain {
+    package "Model" as bc6_Domain_Model {
+      class CommandError {
+          + kind: CommandErrorKind
+          + code: String
+
+          + {static} validation(code: String): CommandError
+          + {static} unauthorized(code: String): CommandError
+          + {static} forbidden(code: String): CommandError
+          + {static} notFound(code: String): CommandError
+          + {static} conflict(code: String): CommandError
+      }
+      enum CommandErrorKind {
+          VALIDATION
+          UNAUTHORIZED
+          FORBIDDEN
+          NOT_FOUND
+          CONFLICT
+      }
+      class Result {
+          - value: T
+          - error: CommandError
+
+          + {static} success(value: T): Result<T>
+          + {static} failure(error: CommandError): Result<T>
+          + isSuccess(): boolean
+          + isFailure(): boolean
+          + value(): T
+          + error(): CommandError
+          + map(mapper: Function<T, R>): Result<R>
+          + asFailure(): Result<R>
+      }
+    }
+    package "Entities" as bc6_Domain_Entities {
+      abstract class AuditableEntity <<entity>> {
+          - createdAt: Instant
+          - updatedAt: Instant
+
+          # onCreate(): void
+          # onUpdate(): void
+          + getCreatedAt(): Instant
+          + getUpdatedAt(): Instant
+      }
+    }
+    package "Value Objects" as bc6_Domain_ValueObjects {
+      class EnumText <<value object>> {
+          + {static} tryParse(type: Class<E>, text: String): > Optional<E>
+      }
+      class GeoLocation <<value object>> {
+          + latitude: double
+          + longitude: double
+
+          + {static} create(latitude: Double, longitude: Double): Result<GeoLocation>
+          + toWkt(): String
+          + {static} fromWkt(wkt: String): GeoLocation
+          + distanceTo(other: GeoLocation): double
+          + distanceToSegment(start: GeoLocation, end: GeoLocation): double
+          + distanceToPath(path: List<GeoLocation>): double
+      }
+      class Money <<value object>> {
+          + amount: BigDecimal
+          + currency: String
+
+          + {static} create(amount: BigDecimal, currency: String): Result<Money>
+      }
+      class PhoneNumber <<value object>> {
+          + value: String
+
+          + {static} create(value: String): Result<PhoneNumber>
+          + toString(): String
+      }
+      class PublicIds <<value object>> {
+          + {static} newId(): UUID
+          + {static} newCompactId(): String
+      }
+    }
+  }
+}
+
+CarrierProfile --|> AuditableEntity
+CarrierProfile "0..*" --> "1" User : userId
+Driver --|> AuditableEntity
+Driver "0..*" --> "1" CarrierProfile : carrierProfileId
+Driver "1" --> "1" DriverSex : sex
+IdentityVerification "0..*" --> "1" User : userId
+IdentityVerification "1" --> "1" VerificationStatus : status
+MerchantProfile --|> AuditableEntity
+MerchantProfile "0..*" --> "1" User : userId
+PersonIdentity --|> AuditableEntity
+PersonIdentity "0..*" --> "1" User : userId
+PersonIdentity "1" --> "1" KycStatus : kycStatus
+RefreshToken "0..*" --> "1" User : userId
+SavedAddress "0..*" --> "1" User : userId
+SavedAddress "1" --> "1" GeoLocation : location
+User --|> AuditableEntity
+User "1" *-- "0..*" UserRole : roles
+UserRole "1" --> "1" UserRoleType : role
+Vehicle --|> AuditableEntity
+Vehicle "0..*" --> "1" CarrierProfile : carrierProfileId
+FleetCommandService ..> Vehicle : returns
+FleetCommandService ..> Driver : returns
+FleetCommandService ..> SavedAddress : returns
+FleetQueryService ..> Vehicle : returns
+FleetQueryService ..> Driver : returns
+FleetQueryService ..> SavedAddress : returns
+UserCommandService ..> IdentityVerification : returns
+UserQueryService ..> IdentityVerification : returns
+CarrierProfileRepository ..> CarrierProfile : manages
+DriverRepository ..> Driver : manages
+IdentityVerificationRepository ..> IdentityVerification : manages
+MerchantProfileRepository ..> MerchantProfile : manages
+PersonIdentityRepository ..> PersonIdentity : manages
+RefreshTokenRepository ..> RefreshToken : manages
+SavedAddressRepository ..> SavedAddress : manages
+UserRepository ..> User : manages
+VehicleRepository ..> Vehicle : manages
+AuthenticationController "1" --> "1" UserCommandService : userCommandService
+DriversController "1" --> "1" FleetCommandService : fleetCommandService
+DriversController "1" --> "1" FleetQueryService : fleetQueryService
+SavedAddressesController "1" --> "1" FleetCommandService : fleetCommandService
+SavedAddressesController "1" --> "1" FleetQueryService : fleetQueryService
+UsersController "1" --> "1" UserCommandService : userCommandService
+UsersController "1" --> "1" UserQueryService : userQueryService
+VehiclesController "1" --> "1" FleetCommandService : fleetCommandService
+VehiclesController "1" --> "1" FleetQueryService : fleetQueryService
+MatchProposal --|> AuditableEntity
+MatchProposal "0..*" --> "1" ShipmentRequest : shipmentRequestId
+MatchProposal "0..*" --> "1" ReturnRoute : returnRouteId
+MatchProposal "1" --> "1" MatchProposalStatus : status
+Message "0..*" --> "1" MatchProposal : matchProposalId
+ReturnRoute --|> AuditableEntity
+ReturnRoute "0..*" --> "1" CarrierProfile : carrierProfileId
+ReturnRoute "0..*" --> "1" Vehicle : vehicleId
+ReturnRoute "0..*" --> "1" Driver : driverId
+ReturnRoute "1" --> "1" GeoLocation : origin
+ReturnRoute "1" --> "1" GeoLocation : destination
+ReturnRoute "1" --> "1" ReturnRouteStatus : status
+ShipmentRequest --|> AuditableEntity
+ShipmentRequest "0..*" --> "1" MerchantProfile : merchantProfileId
+ShipmentRequest "1" --> "1" GeoLocation : pickup
+ShipmentRequest "1" --> "1" GeoLocation : delivery
+ShipmentRequest "1" --> "1" ShipmentRequestStatus : status
+MatchProposalRepository ..> MatchProposal : manages
+MessageRepository ..> Message : manages
+ReturnRouteRepository ..> ReturnRoute : manages
+ShipmentRequestRepository ..> ShipmentRequest : manages
+MatchProposalsController "1" --> "1" MatchProposalCommandService : commandService
+MatchProposalsController "1" --> "1" MatchmakingQueryService : queryService
+ReturnRoutesController "1" --> "1" ReturnRouteCommandService : commandService
+ReturnRoutesController "1" --> "1" MatchmakingQueryService : queryService
+ShipmentRequestsController "1" --> "1" ShipmentRequestCommandService : commandService
+ShipmentRequestsController "1" --> "1" MatchmakingQueryService : queryService
+DeviationAlert "0..*" --> "1" Trip : tripId
+DeviationAlert "1" --> "1" GeoLocation : location
+Incident "0..*" --> "1" Trip : tripId
+Incident "1" --> "1" IncidentType : type
+Incident "1" --> "1" IncidentStatus : status
+Incident "1" *-- "0..*" IncidentEvidence : evidences
+IotDevice "1" --> "1" IotDeviceStatus : status
+TrackingPoint "0..*" --> "1" Trip : tripId
+TrackingPoint "1" --> "1" GeoLocation : location
+TrackingPoint "1" --> "1" TrackingSource : source
+Trip --|> AuditableEntity
+Trip "0..*" --> "1" MatchProposal : matchProposalId
+Trip "0..*" --> "1" Driver : driverId
+Trip "1" --> "1" TripStatus : status
+Trip "1" *-- "0..*" TripStatusChange : history
+ExecutionQueryService ..> TripStatusChange : returns
+ExecutionQueryService ..> TrackingPoint : returns
+ExecutionQueryService ..> DeviationAlert : returns
+ExecutionQueryService ..> Incident : returns
+IncidentCommandService ..> Incident : returns
+DeviationAlertRepository ..> DeviationAlert : manages
+IncidentRepository ..> Incident : manages
+IotDeviceRepository ..> IotDevice : manages
+TrackingPointRepository ..> TrackingPoint : manages
+TripRepository ..> Trip : manages
+IotDevicesController "1" --> "1" ExecutionQueryService : queryService
+TripsController "1" --> "1" TripCommandService : tripCommandService
+TripsController "1" --> "1" TrackingCommandService : trackingCommandService
+TripsController "1" --> "1" IncidentCommandService : incidentCommandService
+TripsController "1" --> "1" ExecutionQueryService : queryService
+LoyaltyPointEntry "0..*" --> "1" User : userId
+LoyaltyPointEntry "0..*" --> "1" Trip : tripId
+LoyaltyPointEntry "1" --> "1" LoyaltyReason : reason
+Rating "0..*" --> "1" Trip : tripId
+LoyaltyPointEntryRepository ..> LoyaltyPointEntry : manages
+RatingRepository ..> Rating : manages
+LoyaltyController "1" --> "1" ReputationCommandService : commandService
+LoyaltyController "1" --> "1" ReputationQueryService : queryService
+RatingsController "1" --> "1" ReputationCommandService : commandService
+RatingsController "1" --> "1" ReputationQueryService : queryService
+CancellationCompensation "0..*" --> "1" Trip : tripId
+CancellationCompensation "1" --> "1" CompensationStatus : status
+FreightSettlement "0..*" --> "1" Trip : tripId
+Plan "1" --> "1" MonitoringType : monitoringType
+Plan "1" --> "1" PricingUnit : pricingUnit
+Plan "1" --> "1" BillingPeriod : billingPeriod
+Subscription "0..*" --> "1" User : userId
+Subscription "1" --> "1" SubscriptionStatus : status
+Subscription "1" *-- "0..*" SubscriptionVehicle : vehicles
+SubscriptionPayment "0..*" --> "1" Subscription : subscriptionId
+SubscriptionPayment "1" --> "1" PaymentStatus : status
+SubscriptionVehicle "0..*" --> "1" Vehicle : vehicleId
+BillingQueryService ..> Plan : returns
+CancellationCompensationRepository ..> CancellationCompensation : manages
+FreightSettlementRepository ..> FreightSettlement : manages
+PlanRepository ..> Plan : manages
+SubscriptionPaymentRepository ..> SubscriptionPayment : manages
+SubscriptionRepository ..> Subscription : manages
+CancellationCompensationsController "1" --> "1" SettlementCommandService : commandService
+CancellationCompensationsController "1" --> "1" BillingQueryService : queryService
+FreightSettlementsController "1" --> "1" SettlementCommandService : commandService
+FreightSettlementsController "1" --> "1" BillingQueryService : queryService
+PlansController "1" --> "1" BillingQueryService : queryService
+SubscriptionsController "1" --> "1" SubscriptionCommandService : commandService
+SubscriptionsController "1" --> "1" BillingQueryService : queryService
+
+@enduml

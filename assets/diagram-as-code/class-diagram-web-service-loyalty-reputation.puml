@@ -1,0 +1,112 @@
+@startuml
+title Trazza - Class Diagram (Web Service, Loyalty & Reputation)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "Loyalty & Reputation Bounded Context" as bc1 {
+  package "Domain" as bc1_Domain {
+    package "Aggregates" as bc1_Domain_Aggregates {
+      class LoyaltyPointEntry <<aggregate root>> {
+          - id: Long
+          - userId: Long
+          - tripId: Long
+          - points: int
+          - reason: LoyaltyReason
+          - createdAt: Instant
+
+          # LoyaltyPointEntry()
+          + LoyaltyPointEntry(userId: Long, tripId: Long, points: int, reason: LoyaltyReason, now: Instant)
+      }
+      class Rating <<aggregate root>> {
+          - id: Long
+          - tripId: Long
+          - raterUserId: Long
+          - ratedUserId: Long
+          - score: int
+          - comment: String
+          - createdAt: Instant
+
+          # Rating()
+          + Rating(tripId: Long, raterUserId: Long, ratedUserId: Long, score: int, comment: String, now: Instant)
+      }
+    }
+    package "Value Objects" as bc1_Domain_ValueObjects {
+      enum LoyaltyReason {
+          TRIP_COMPLETED
+          RATING_GIVEN
+          REDEMPTION
+          ADJUSTMENT
+      }
+    }
+    package "Services" as bc1_Domain_Services {
+      class LoyaltyAccount <<read model>> {
+          + balance: int
+          + entries: List<LoyaltyPointEntry>
+      }
+      class RatingView <<read model>> {
+          + rating: Rating
+          + tripPublicId: UUID
+          + counterpartPublicId: UUID
+          + counterpartName: String
+      }
+      interface ReputationCommandService <<service>> {
+          + handle(command: RateTripCommand): Result<RatingView>
+          + handle(command: RedeemPointsCommand): Result<LoyaltyAccount>
+      }
+      interface ReputationQueryService <<service>> {
+          + listReceived(userId: Long): List<RatingView>
+          + listGiven(userId: Long): List<RatingView>
+          + getSummary(userPublicId: UUID): Result<ReputationSummary>
+          + getLoyaltyAccount(userId: Long): LoyaltyAccount
+      }
+      class ReputationSummary <<read model>> {
+          + userPublicId: UUID
+          + name: String
+          + averageScore: Double
+          + ratingsCount: int
+      }
+    }
+  }
+  package "Infrastructure" as bc1_Infrastructure {
+    package "Repositories" as bc1_Infrastructure_Repositories {
+      interface LoyaltyPointEntryRepository <<repository>> {
+          + findByUserIdOrderByCreatedAtDescIdDesc(userId: Long): List<LoyaltyPointEntry>
+          + sumPoints(userId: Long): long
+          + existsByUserIdAndTripIdAndReason(userId: Long, tripId: Long, reason: LoyaltyReason): boolean
+      }
+      interface RatingRepository <<repository>> {
+          + existsByTripIdAndRaterUserId(tripId: Long, raterUserId: Long): boolean
+          + findByRatedUserIdOrderByCreatedAtDesc(ratedUserId: Long): List<Rating>
+          + findByRaterUserIdOrderByCreatedAtDesc(raterUserId: Long): List<Rating>
+      }
+    }
+  }
+  package "Interfaces" as bc1_Interfaces {
+    package "Controllers" as bc1_Interfaces_Controllers {
+      class LoyaltyController <<controller>> {
+          + LoyaltyController(commandService: ReputationCommandService, queryService: ReputationQueryService, results: RestResults)
+          + points(user: AuthenticatedUser): ResponseEntity<Object>
+          + redeem(user: AuthenticatedUser, resource: RedeemPointsResource): ResponseEntity<Object>
+      }
+      class RatingsController <<controller>> {
+          + RatingsController(commandService: ReputationCommandService, queryService: ReputationQueryService, results: RestResults)
+          + rate(user: AuthenticatedUser, resource: RateTripResource): ResponseEntity<Object>
+          + received(user: AuthenticatedUser): ResponseEntity<Object>
+          + given(user: AuthenticatedUser): ResponseEntity<Object>
+          + summary(userId: UUID): ResponseEntity<Object>
+      }
+    }
+  }
+}
+
+LoyaltyPointEntry "1" --> "1" LoyaltyReason : reason
+LoyaltyPointEntryRepository ..> LoyaltyPointEntry : manages
+RatingRepository ..> Rating : manages
+LoyaltyController "1" --> "1" ReputationCommandService : commandService
+LoyaltyController "1" --> "1" ReputationQueryService : queryService
+RatingsController "1" --> "1" ReputationCommandService : commandService
+RatingsController "1" --> "1" ReputationQueryService : queryService
+
+@enduml

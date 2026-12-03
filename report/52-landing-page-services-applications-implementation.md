@@ -34,7 +34,7 @@ Los aspectos del Sprint 1 son la implementación del Landing Page, el diseño de
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | L |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | C | L | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
  
 #### 5.2.1.3. Sprint Backlog 1
@@ -81,7 +81,7 @@ Al cierre del Sprint 1, el Landing Page quedó publicado en una URL pública. Pr
   <img src="../assets/images/landingimplementada3.jpeg" alt="Landing Page v1 - Testimonials and footer" width="800">
 </div>
 
-**Video de navegación del Sprint 1:** [upc-pre-202620-1asi0730-8084-StackRoot-productnavigation-sprint-1.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQAHwNmBh-BrSIywebxTh1XRAXSQ67CxwXjsw4F17WnJ3nQ?e=dc5eL3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+**Video de navegación del Sprint 1:** [upc-pre-202620-1asi0729-16692-NexusLibre-productnavigation-sprint-1.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQAHwNmBh-BrSIywebxTh1XRAXSQ67CxwXjsw4F17WnJ3nQ?e=dc5eL3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
  
 #### 5.2.1.6. Services Documentation Evidence for Sprint Review
  
@@ -105,11 +105,11 @@ Los gráficos de Contributors muestran las contribuciones semanales de cada inte
 <div align="center">
   <img src="../assets/images/chapter5/insights-landing-contributors.png" alt="GitHub Insights - Trazza-landingPage contributors" width="800">
   <br><br>
-  <img src="../assets/images/chapter5/insights-report-contributors.png" alt="GitHub Insights - Trazza-report contributors" width="800">
+  <img src="../assets/images/chapter5/insights-report-contributors.png" alt="GitHub Insights - upc-pre-202620-1asi0729-16692-NexusLibre-report contributors" width="800">
   <br><br>
   <img src="../assets/images/chapter5/sprint1-commits-landing.png" alt="Trazza-landingPage commits during Sprint 1" width="800">
   <br><br>
-  <img src="../assets/images/chapter5/sprint1-commits-report.png" alt="Trazza-report commits during Sprint 1" width="800">
+  <img src="../assets/images/chapter5/sprint1-commits-report.png" alt="upc-pre-202620-1asi0729-16692-NexusLibre-report commits during Sprint 1" width="800">
 </div>
 
 ### 5.2.2. Sprint 2
@@ -144,7 +144,7 @@ En esta sección se presentan los líderes y colaboradores responsables de los p
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | L | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | C | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | C | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
 
 #### 5.2.2.3. Sprint Backlog 2
@@ -171,11 +171,16 @@ En esta sección se presentan las evidencias de desarrollo correspondientes al S
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | main | 8a1f2c3 | feat: init angular project structure | - | 2026-10-02 |
-| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | develop | 3b9c8d1 | feat: implement register and login forms | - | 2026-10-03 |
-| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | develop | d4e7a5b | feat: create base dashboard components | - | 2026-10-04 |
-| NexusLibre-1ASI0729-2620-16692/Trazza-report | feature/cap5-sprint2 | c710b44 | docs: add part of sprint 2 documentation | - | 2026-10-05 |
-| NexusLibre-1ASI0729-2620-16692/Trazza-report | develop | fde8d18 | Merge branch 'feature/chepter4-Diagramsv2' into develop | - | 2026-10-05 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/matchmaking-routing | 5c634ea | feat(matchmaking): add offer list view | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/matchmaking-routing | b284b81 | feat(matchmaking): add matchmaking routes | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/loyalty-reputation | e5149cf | feat(reputation): add rating dialog | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/service-execution-monitoring | 1bfcf78 | feat(execution): validate active shipment actions | - | 2026-10-08 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | develop | 7775dc6 | feat(billing): add BillingApi HTTP service | - | 2026-10-08 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/iam-profiles | 3b4605d | feat(iam): add vehicle list, card and form components | - | 2026-10-08 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-landingPage | feature/hero-section | 6faf336 | feat(hero): add call-to-action buttons and trust chips | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-landingPage | develop | d5a92ef | feat: redirect all auth actions to external web application and fix asset paths | - | 2026-10-08 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-report | feature/51-software-configuration-management | 01472c6 | docs(chapter 5): updating software configuration management | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-report | develop | 16e4ea0 | doc: update deployment urls for web app and landing page | - | 2026-10-08 |
 
 #### 5.2.2.5. Execution Evidence for Sprint Review
 
@@ -213,6 +218,7 @@ En esta sección se presentan las evidencias relacionadas con el despliegue del 
 | :--- | :--- | :--- | :--- | :--- |
 | Frontend Web App | AWS Amplify | Trazza-webApp / main | https://main.d11tospvoprjej.amplifyapp.com | Active |
 | Landing Page v2 | AWS Amplify | Trazza-landingPage / main | https://main.dop9j8vefsnfj.amplifyapp.com | Active |
+| Fake API (json-server) | AWS EC2 | Trazza-webApp / main (carpeta `server`) | https://trazza-api2.duckdns.org/api/v1 | Active |
 
 **URL de despliegue (Web App):** https://main.d11tospvoprjej.amplifyapp.com
 
@@ -229,7 +235,7 @@ En esta sección se presentan las evidencias de colaboración del equipo durante
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | Trazza-webApp / Trazza-report | 8 | 2 | Desarrollo del registro de Emprendedor y documentación. |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | Trazza-webApp / Trazza-report | 7 | 2 | Interfaz del Dashboard de Transportista y diseño UI. |
 | Pezo Castilla, Maria Jose | Grini913 | Trazza-webApp / Trazza-report | 10 | 3 | Despliegue, estructura base, y Registro de Transportista. |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | Trazza-webApp / Trazza-report | 12 | 3 | Login, ruteo de la aplicación, y resolución de conflictos. |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | Trazza-webApp / Trazza-report | 12 | 3 | Login, ruteo de la aplicación, y resolución de conflictos. |
 | Vite Celis, Rodrigo Matias | rodriznnn | Trazza-webApp / Trazza-report | 7 | 2 | Interfaz del Dashboard de Emprendedor (solicitud de carga). |
 
 Los gráficos de Contributors muestran las contribuciones realizadas por cada integrante durante el Sprint 2.
@@ -255,7 +261,7 @@ En el Sprint Planning 3 el equipo revisó lo alcanzado en el Sprint 2, definió 
 | **Sprint Planning Background** | |
 | Date | 14/11/2026 |
 | Time | 05:00 p.m. |
-| Location | |
+| Location | Modalidad Remota a través de la plataforma Discord |
 | Prepared By | Peñaranda Caldas, Gabriel Augusto |
 | Attendees (to planning meeting) | Checalla Apaza, Emanuel Renato / Lozano Quispe, Fabricio Jofred / Pezo Castilla, Maria Jose / Peñaranda Caldas, Gabriel Augusto / Vite Celis, Rodrigo Matias |
 | Sprint 2 Review Summary | En el Sprint 2 se publicó en AWS Amplify la primera versión funcional del frontend de Trazza, con las vistas de registro, inicio de sesión y los dashboards del transportista y del emprendedor. La aplicación consumía datos de un servidor simulado (json-server), por lo que los flujos aún no se conectaban con un backend real ni persistían información. Como mejora, se acordó implementar los Web Services y conectar la aplicación a ellos para cubrir el flujo completo de un envío. |
@@ -272,9 +278,9 @@ En el Sprint 3 los aspectos corresponden a los bounded contexts de la solución,
 | Team Member (Last Name, First Name) | GitHub Username | IAM (L/C) | Matchmaking (L/C) | Execution (L/C) | Billing (L/C) | Reputation (L/C) | AWS Deployment (L/C) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Checalla Apaza, Emanuel Renato | Emanuelca135 / Petalia-Cosmetica | C | C | C | C | C | C |
-| Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C | L | C | C |
+| Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | C | C | L | C | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | C | C | L | C | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | C | C | C | C | L |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | L | C | C | C | L |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C | C | L | C |
 
 #### 5.2.3.3. Sprint Backlog 3
@@ -287,34 +293,38 @@ El objetivo del Sprint 3 fue contar con una plataforma funcional de punta a punt
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **User Story** | | **Work-Item / Task** | | | | | |
 | **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-| US01 | Registro de Transportista | | | | | | |
-| US02 | Registro de Emprendedor | | | | | | |
-| US03 | Inicio de Sesión de Usuario | | | | | | |
-| US06 | Autenticación de Usuarios vía API (RESTful API) | | | | | | |
-| US07 | Registro de Usuarios vía API (RESTful API) | | | | | | |
-| US26 | Validación de Identidad (KYC) | | | | | | |
-| US23 | Registro de Nuevo Vehículo | | | | | | |
-| US08 | Publicación de Ruta de Retorno | | | | | | |
-| US09 | Solicitud de Envío de Mercadería | | | | | | |
-| US10 | Sugerencias Automáticas de Carga | | | | | | |
-| US11 | Búsqueda Manual de Transportistas | | | | | | |
-| US12 | Aceptar Solicitud de Carga | | | | | | |
-| US13 | Negociación y Propuesta de Tarifa | | | | | | |
-| US14 | Consulta de Rutas Disponibles vía API (RESTful API) | | | | | | |
-| US27 | Cancelación Temprana de Solicitud | | | | | | |
-| US29 | Mensajería Integrada (Chat) | | | | | | |
-| US15 | Visualización de Ubicación en Vivo | | | | | | |
-| US16 | Confirmación de Recojo de Mercadería | | | | | | |
-| US17 | Confirmación de Entrega | | | | | | |
-| US18 | Registro de Ubicación GPS vía API (RESTful API) | | | | | | |
-| US21 | Reportar Problemas con la Carga | | | | | | |
-| US24 | Historial de Envíos | | | | | | |
-| US30 | Alerta de Desvío en Ruta | | | | | | |
-| US28 | Gestión de Compensación (Lucro Cesante) | | | | | | |
-| US31 | Confirmación de Recepción y Pago | | | | | | |
-| US19 | Calificación del Transportista | | | | | | |
-| US20 | Calificación del Cliente | | | | | | |
-| US22 | Registro de Calificaciones vía API (RESTful API) | | | | | | |
+| US01 | Registro de Transportista | T14 | Endpoint de registro de transportista | Implementar `SignUpCommand` con rol Carrier, la validación del DNI y el endpoint `POST /api/v1/authentication/sign-up`. | 6 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US02 | Registro de Emprendedor | T15 | Endpoint de registro de emprendedor | Extender el registro con los datos del negocio (RUC, razón social y tipo) para el rol Merchant. | 4 | Checalla Apaza, Emanuel Renato | Done |
+| US03 | Inicio de Sesión de Usuario | T16 | Integración del inicio de sesión | Conectar la vista de inicio de sesión de la Web Application con `sign-in` y guardar el access token y el refresh token. | 4 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US06 | Autenticación de Usuarios vía API (RESTful API) | T17 | Tokens JWT y refresh token | Implementar el servicio de tokens JWT, el refresh token y la autorización de las peticiones. | 8 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US07 | Registro de Usuarios vía API (RESTful API) | T18 | Controladores REST de autenticación | Implementar los controladores de autenticación y usuarios con sus resources y assemblers. | 5 | Checalla Apaza, Emanuel Renato | Done |
+| US26 | Validación de Identidad (KYC) | T19 | Proveedor RENIEC simulado | Implementar la verificación de identidad con un proveedor RENIEC simulado y la protección de datos personales. | 6 | Checalla Apaza, Emanuel Renato | Done |
+| US23 | Registro de Nuevo Vehículo | T20 | Gestión de flota | Implementar los endpoints de vehículos y conductores y su integración con la vista de flota. | 6 | Checalla Apaza, Emanuel Renato | Done |
+| US08 | Publicación de Ruta de Retorno | T21 | Aggregate ReturnRoute | Implementar el aggregate `ReturnRoute`, su command service y `POST /api/v1/return-routes`. | 6 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US09 | Solicitud de Envío de Mercadería | T22 | Aggregate ShipmentRequest | Implementar el aggregate `ShipmentRequest` y `POST /api/v1/shipment-requests`. | 6 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US10 | Sugerencias Automáticas de Carga | T23 | Consulta de envíos compatibles | Implementar la sugerencia de envíos por corredor, fecha y capacidad libre del camión. | 8 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US11 | Búsqueda Manual de Transportistas | T24 | Consulta de rutas compatibles | Implementar `GET /api/v1/shipment-requests/{shipmentId}/suggested-routes` y su vista en la Web Application. | 5 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US12 | Aceptar Solicitud de Carga | T25 | Aceptación de propuestas | Implementar `AcceptMatchProposalCommand` y la creación del viaje mediante la fachada de Execution. | 5 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US13 | Negociación y Propuesta de Tarifa | T26 | Aggregate MatchProposal | Implementar las propuestas de tarifa, su rechazo y su cancelación. | 6 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US14 | Consulta de Rutas Disponibles vía API (RESTful API) | T27 | Endpoints de consulta de rutas | Implementar las consultas de rutas y envíos de Matchmaking documentadas con OpenAPI. | 4 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US27 | Cancelación Temprana de Solicitud | T28 | Cancelación de solicitudes | Implementar `CancelShipmentRequestCommand` y la liberación de las propuestas asociadas. | 3 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US29 | Mensajería Integrada (Chat) | T29 | Chat de la propuesta | Implementar el aggregate `Message` y el envío y listado de mensajes de una propuesta. | 4 | Peñaranda Caldas, Gabriel Augusto | Done |
+| US15 | Visualización de Ubicación en Vivo | T30 | Puntos de seguimiento | Implementar el aggregate `TrackingPoint` y la consulta de puntos de un viaje. | 6 | Pezo Castilla, Maria Jose | Done |
+| US16 | Confirmación de Recojo de Mercadería | T31 | Recojo del viaje | Implementar `PickUpTripCommand` y el historial de estados del viaje. | 4 | Pezo Castilla, Maria Jose | Done |
+| US17 | Confirmación de Entrega | T32 | Entrega del viaje | Implementar `DeliverTripCommand` y la notificación a Matchmaking y Billing. | 4 | Pezo Castilla, Maria Jose | Done |
+| US18 | Registro de Ubicación GPS vía API (RESTful API) | T33 | Endpoint de tracking | Implementar `POST /api/v1/trips/{tripId}/tracking-points` con origen PHONE o IOT. | 5 | Pezo Castilla, Maria Jose | Done |
+| US21 | Reportar Problemas con la Carga | T34 | Incidentes | Implementar el reporte de incidentes, sus evidencias y su resolución. | 5 | Pezo Castilla, Maria Jose | Done |
+| US24 | Historial de Envíos | T35 | Listado de viajes | Implementar la consulta de viajes del usuario y sus pruebas unitarias (`TripTest`). | 4 | Pezo Castilla, Maria Jose | Done |
+| US30 | Alerta de Desvío en Ruta | T36 | Alertas de desvío | Implementar el aggregate `DeviationAlert` y su reconocimiento por el usuario. | 5 | Pezo Castilla, Maria Jose | Done |
+| US28 | Gestión de Compensación (Lucro Cesante) | T37 | Compensaciones por cancelación | Implementar `CancellationCompensation` y su controlador. | 5 | Lozano Quispe, Fabricio Jofred | Done |
+| US31 | Confirmación de Recepción y Pago | T38 | Liquidación del flete | Implementar `FreightSettlement`, el marcado de pago y la confirmación de recepción. | 5 | Lozano Quispe, Fabricio Jofred | Done |
+| US19 | Calificación del Transportista | T39 | Calificación del transportista | Implementar `RateTripCommand` para que el emprendedor califique al transportista. | 4 | Vite Celis, Rodrigo Matias | Done |
+| US20 | Calificación del Cliente | T40 | Calificación del emprendedor | Permitir que el transportista califique al emprendedor y mostrar el resumen de reputación. | 3 | Vite Celis, Rodrigo Matias | Done |
+| US22 | Registro de Calificaciones vía API (RESTful API) | T41 | Controladores de reputación | Implementar `RatingsController` y `LoyaltyController` con sus resources. | 4 | Vite Celis, Rodrigo Matias | Done |
+| — | Tarea general | T42 | Módulo shared | Implementar el módulo `shared`: configuración OpenAPI, manejo de errores y convertidor de identificadores públicos. | 5 | Peñaranda Caldas, Gabriel Augusto | Done |
+| — | Tarea general | T43 | Planes y suscripciones | Implementar `Plan`, `Subscription` y sus controladores en el bounded context Billing. | 8 | Lozano Quispe, Fabricio Jofred | Done |
+| — | Tarea general | T44 | Integración de la Web Application | Apuntar la Web Application a la nueva API, ajustar los servicios por bounded context y las traducciones EN / ES. | 8 | Peñaranda Caldas, Gabriel Augusto | Done |
+| — | Tarea general | T45 | Despliegue en AWS | Crear la base de datos en RDS, desplegar la API en EC2 con CloudFront y publicar la Web Application y el Landing Page en Amplify. | 8 | Peñaranda Caldas, Gabriel Augusto | Done |
 
 #### 5.2.3.4. Development Evidence for Sprint Review
 
@@ -437,7 +447,7 @@ En el Sprint 3 el equipo trabajó en los repositorios `webservice` y `Trazza-web
 | Checalla Apaza, Emanuel Renato | Emanuelca135 / Petalia-Cosmetica | webservice | 14 | Controladores REST de autenticación y gestión de flota del bounded context IAM. |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | webservice / Trazza-webApp | 53 | Bounded context Billing (suscripciones y planes) y traducciones del módulo de pagos en la Web Application. |
 | Pezo Castilla, Maria Jose | MariaJosePezo | webservice | 64 | Bounded context Execution (viajes, seguimiento e incidentes) y sus pruebas unitarias. |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | webservice / Trazza-webApp | 130 | Bounded contexts IAM y Matchmaking, módulo `shared`, documentación OpenAPI, integración de la Web Application con la API, releases y despliegue en AWS. |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | webservice / Trazza-webApp | 130 | Bounded contexts IAM y Matchmaking, módulo `shared`, documentación OpenAPI, integración de la Web Application con la API, releases y despliegue en AWS. |
 | Vite Celis, Rodrigo Matias | rodriznnn | webservice / Trazza-webApp | 26 | Bounded context Reputation (calificaciones y puntos de lealtad) y su opción en el menú de la Web Application. |
 
 Las siguientes capturas muestran el resumen de actividad, el gráfico de ramas y las contribuciones de cada integrante en el repositorio `webservice`. Los commits de Checalla Apaza, Emanuel Renato aparecen repartidos entre sus cuentas `Petalia-Cosmetica` y `Emanuelca135`.

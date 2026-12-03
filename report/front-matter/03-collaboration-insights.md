@@ -1,6 +1,6 @@
 ## Project Report Collaboration Insights
 
-**URL del repositorio para el reporte del proyecto:** https://github.com/NexusLibre-1ASI0729-2620-16692/Trazza-report.git
+**URL del repositorio para el reporte del proyecto:** https://github.com/NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report
 
 GitHub Collaboration Insights proporciona un cronograma que muestra las principales ramas y los procesos de fusión que han ocurrido. Todas las ramas se han generado siguiendo los principios de GitFlow, lo que garantiza una organización efectiva al utilizar un sistema de control de versiones.
 
