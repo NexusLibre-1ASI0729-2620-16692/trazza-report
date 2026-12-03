@@ -125,6 +125,19 @@ En esta sección se registran las entrevistas de validación realizadas con usua
 
 *Resumen de entrevista 2 (Segmento 2), Evelyn Caldas:* Evelyn completó el flujo completo: indicó qué necesitaba enviar y en qué rango de horario, el transportista llegó, confirmó la entrega y siguió el recorrido en el mapa, lo que la sorprendió gratamente. Consideró la aplicación sencilla, amigable y fácil de aprender en poco tiempo. Valoró especialmente la seguridad: saber quién recoge el producto evita el miedo a ser estafada. Indicó que el rastreo de un vehículo cubre su necesidad actual y que el monitoreo de varios vehículos le convendría si su negocio creciera. Dijo que recomendaría Trazza a otras personas que envían mercancía, que no tiene observaciones y que seguirá usándola.
 
+**Resultados por flujo**
+
+| Segmento | Flujo | Resultado | Principales observaciones | Cambio propuesto |
+| :--- | :--- | :--- | :--- | :--- |
+| Carrier | Landing Page y propuesta de valor | Luis explicó con sus propias palabras para quién es Trazza y qué ofrece. | Atrae la ausencia de comisión por flete y las cargas compatibles con la ruta. | Mantener el mensaje de "sin comisión" en el hero. |
+| Carrier | Publicar ruta de retorno | Luis encontró claros los campos de la ruta de retorno. | Se sugiere autocompletado de direcciones y horarios flexibles. | Autocompletado de zonas de Lima y ventanas de horario. |
+| Carrier | Cargas sugeridas y oferta | Información suficiente para decidir, con sugerencias. | Ver peso o volumen, desvío real, fotos y ganancia neta estimada; filtros por tipo de camión, peso y zona. | Filtros de cargas y estimación de ganancia frente a combustible y peajes. |
+| Carrier | Viaje: recojo y entrega | Compartir la ubicación fue aceptable para Luis si ocurre solo durante el viaje. | Preferencia por compartir la ubicación únicamente mientras dura el viaje. | Indicar claramente cuándo se comparte la ubicación. |
+| Merchant | Landing Page y propuesta de valor | Las 2 entrevistadas entendieron la propuesta desde la primera página. | Diseño amigable y moderno. | Ninguno. |
+| Merchant | Solicitar flete | Completado sin dificultad. | Marcar el punto exacto en el mapa evita confusiones. | Ninguno. |
+| Merchant | Elegir transportista y confirmar match | Completado. | Se decide por tarifa, reputación y experiencia del transportista. | Destacar la reputación en la tarjeta de la oferta. |
+| Merchant | Seguimiento y confirmación de entrega | Completado; ambas valoraron el seguimiento en el mapa. | El seguimiento genera seguridad y permite coordinar con el cliente final. | Tutorial de bienvenida paso a paso para nuevos usuarios. |
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 Esta sección presenta la evaluación de la experiencia de usuario de **Trazza** según heurísticas de usabilidad (Nielsen), principios de Inclusive Design y criterios de Arquitectura de Información (Morville), siguiendo la estructura del Anexo D.
