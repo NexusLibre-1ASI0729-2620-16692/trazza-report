@@ -1,0 +1,15 @@
+# Metadatos comunes del informe (PDF y DOCX)
+lang: es-PE
+toc-title: "Contenido"
+toc-depth: 3
+
+# Diseño (lo usa config/filters/report.lua).
+anchos-imagen:
+  default: "85%"        # imágenes solas en un párrafo
+  logo: "80px"          # imágenes de la portada
+  html-referencia: 700  # en <img width="N">, N px equivale al ancho por defecto
+  reglas:               # primera regla cuyo patrón Lua coincide con la ruta
+    - patron: "mobile"
+      ancho: "38%"
+salto-antes-de:         # patrones Lua de títulos que empiezan en página nueva
+  - "^Anexo %u%."
