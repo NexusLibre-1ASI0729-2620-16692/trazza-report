@@ -82,4 +82,4 @@ Esta organización mantiene una separación lógica entre los distintos dominios
 
 ![Diagrama Entidad-Relación - Trazza](../assets/images/chapter4/database-design/trazza-er-diagram.png)
 
-> *Fuente: Elaboración propia con PlantUML. Ver **Anexo C – Diagrama de Base de Datos Completo** para el diagrama en tamaño completo.*
+> *Fuente: Elaboración propia con PlantUML. Ver **Anexo G – Diagrama de Base de Datos Completo** para el diagrama en tamaño completo.*

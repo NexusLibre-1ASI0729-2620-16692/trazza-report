@@ -25,7 +25,7 @@ El Design-Level Event Storming parte del Big Picture Event Storming (sección 2.
 ![Design-Level Event Storming 3](../assets/images/chapter4/domain-drive-architecture/design-level-event-storming-3.png)
 <p align="center"><em>Figura 4.6.1.3. Bounded Contexts de Trazza. Fuente: elaboración propia.</em></p>
 
-> *Fuente: Elaboración propia. Ver **Anexo B – Event Storming Completo** para el tablero interactivo completo en Figma.*
+> *Fuente: Elaboración propia. Ver **Anexo F – Event Storming Completo** para el tablero interactivo completo en Figma.*
 
 Como resultado se obtuvieron los siguientes Bounded Contexts, que corresponden a los módulos implementados en los Web Services (Java y Spring Boot) y en la Web Application (Angular):
 
