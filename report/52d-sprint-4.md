@@ -148,12 +148,17 @@ Al 2026-11-26 se agregaron pruebas unitarias a la Web Application y documentaci�
 | src/app/shared/domain/model/money.value-object.spec.ts | 4 |
 | src/app/shared/presentation/services/feedback.service.spec.ts | 10 |
 
-| Evidencia | Archivo esperado | Estado |
-| :--- | :--- | :--- |
-| Resultado de `npm test` de la Web Application | chapter5/sprint4-webapp-tests.png | Pendiente |
-| Resultado de `./mvnw test` de los Web Services | chapter5/sprint4-webservice-tests.png | Pendiente |
+Al 2026-12-02 se volvieron a ejecutar las pruebas sobre la rama `develop` de cada repositorio. En la Web Application (versión 1.3.1), `npm test` ejecuta **109 pruebas en 23 archivos** con Karma y Jasmine, y todas pasan. En los Web Services (versión 1.1.1), `./mvnw test` ejecuta **30 pruebas en 11 clases** con JUnit 5 y termina con `BUILD SUCCESS`; la prueba `contextLoads` levanta el contexto de Spring Boot contra la base de datos MySQL local.
 
-**Video de navegación del Sprint 4:** Pendiente.
+<div align="center">
+  <img src="../assets/images/chapter5/sprint4-webapp-tests.png" alt="Resultado de npm test de la Web Application en el Sprint 4" width="800">
+  <p align="center"><em>Resultado de `npm test -- --watch=false` en trazza-webapp 1.3.1: 109 de 109 pruebas exitosas en Chrome. Se omite la tabla de archivos del build.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-webservice-tests.png" alt="Resultado de ./mvnw test de los Web Services en el Sprint 4" width="800">
+  <p align="center"><em>Resultado de `./mvnw test` en trazza-webservice 1.1.1: 30 pruebas en 11 clases, sin fallos ni errores, y `BUILD SUCCESS`. Se omite el log de arranque de Spring Boot.</em></p>
+</div>
+
+**Video de navegación del Sprint 4:** [upc-pre-202620-1asi0729-16692-NexusLibre-productnavigation-sprint-4.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBQlBi51yLjRLQ9Yh_SyMtTATJDltv5aRoi4yyKS8PzS90?e=wuTrPM&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
