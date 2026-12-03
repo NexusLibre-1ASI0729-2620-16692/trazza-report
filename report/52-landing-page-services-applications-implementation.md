@@ -112,12 +112,16 @@ Los gráficos de Contributors muestran las contribuciones semanales de cada inte
   <img src="../assets/images/chapter5/sprint1-commits-report.png" alt="upc-pre-202620-1asi0729-16692-NexusLibre-report commits during Sprint 1" width="800">
   <br><br>
   <img src="../assets/images/chapter5/sprint1-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 1" width="800">
+  <p align="center"><em>Contributors de trazza-report en `develop`: 48 commits sin merge durante el Sprint 1. Fabricio Lozano (17), Gabriel Peñaranda (15), Maria Jose Pezo (10), Rodrigo Vite (5) y una cuenta adicional de Gabriel (1).</em></p>
   <br><br>
   <img src="../assets/images/chapter5/sprint1-insights-report-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 1" width="800">
+  <p align="center"><em>Network Graph de trazza-report: cada sección del informe se trabajó en su rama `feature/*` y se integró a `develop` mediante Pull Request.</em></p>
   <br><br>
   <img src="../assets/images/chapter5/sprint1-insights-website-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 1" width="800">
+  <p align="center"><em>Contributors de trazza-website en `main`: 48 commits sin merge. Fabricio Lozano (16), Rodrigo Vite (16), Emanuel Checalla (8), Maria Jose Pezo (6) y Gabriel Peñaranda (2).</em></p>
   <br><br>
   <img src="../assets/images/chapter5/sprint1-insights-website-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-website durante el Sprint 1" width="800">
+  <p align="center"><em>Network Graph de trazza-website: ramas `feature/*` por sección de la landing page (configuración, estilos, footer, segmentos, CTA y hero), integradas a `main` y liberadas en `release/v1.0.0`.</em></p>
 </div>
 
 ### 5.2.2. Sprint 2
