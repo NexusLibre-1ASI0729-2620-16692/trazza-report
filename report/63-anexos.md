@@ -27,6 +27,7 @@ A continuación, se listan progresivamente los enlaces a las exposiciones corres
 | **AV2** | Exposición Sprint Review AV2 | Pendiente |
 | **TB2** | Exposición Release Review TB2 | Pendiente |
 | **Sprint 1** | Video de navegación del Sprint 1 | [upc-pre-202620-1asi0729-16692-NexusLibre-productnavigation-sprint-1.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQAHwNmBh-BrSIywebxTh1XRAXSQ67CxwXjsw4F17WnJ3nQ?e=dc5eL3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Sprint 4** | Video de navegación del Sprint 4 | [upc-pre-202620-1asi0729-16692-NexusLibre-productnavigation-sprint-4.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBQlBi51yLjRLQ9Yh_SyMtTATJDltv5aRoi4yyKS8PzS90?e=wuTrPM&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 
 <!-- Salto de Pagina -->
 <div style="page-break-after: always;"></div>
