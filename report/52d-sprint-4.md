@@ -158,7 +158,7 @@ Al 2026-12-02 se volvieron a ejecutar las pruebas sobre la rama `develop` de cad
   <p align="center"><em>Resultado de `./mvnw test` en trazza-webservice 1.1.1: 30 pruebas en 11 clases, sin fallos ni errores, y `BUILD SUCCESS`. Se omite el log de arranque de Spring Boot.</em></p>
 </div>
 
-**Video de navegación del Sprint 4:** Pendiente.
+**Video de navegación del Sprint 4:** [upc-pre-202620-1asi0729-16692-NexusLibre-productnavigation-sprint-4.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQBQlBi51yLjRLQ9Yh_SyMtTATJDltv5aRoi4yyKS8PzS90?e=wuTrPM&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
