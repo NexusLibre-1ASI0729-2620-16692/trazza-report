@@ -46,7 +46,13 @@ El Sprint Backlog 4 contiene las ocho Technical Stories, definidas en la secció
 | TS07 | Despliegue final y release | 5 |
 | TS08 | Informe final | 3 |
 
-**URL público del Board:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+**URL público del Board:** [https://trello.com/b/Vup3HstZ/nexuslibretablero](https://trello.com/b/Vup3HstZ/nexuslibretablero)
+
+**Product Backlog en Jira:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+
+<div align="center">
+  <img src="../assets/images/chapter5/trello/sprint-backlog-4.png" alt="Sprint Backlog 4 en Trello" width="800">
+</div>
 
 | Sprint # | Sprint 4 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
