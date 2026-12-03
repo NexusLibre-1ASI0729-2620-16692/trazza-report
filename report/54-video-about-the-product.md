@@ -23,3 +23,8 @@ En esta sección se presenta el Video About-the-Product de Trazza, dirigido a lo
 | 0:59 | 1:06 | Web Application: Ofertas | Oferta de tarifa S/ 150.00 de un transportista para el envío publicado. |
 | 1:06 | 1:22 | Landing Page: planes | Propuesta de valor y planes Free y Pro, sin comisión por viaje. |
 | 1:22 | 1:33 | Cierre | Logo de Trazza y el lema «Viaja lleno, envía seguro». |
+
+
+**Cuadro representativo del video:**
+
+![Cuadro representativo del video About-the-Product](../assets/images/chapter5/about-the-product-frame.png)
