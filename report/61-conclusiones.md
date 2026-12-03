@@ -38,7 +38,7 @@ Para el roadmap de los productos digitales de Trazza se recomienda:
 
 ## Video About-the-Team
 
-En esta sección se presenta el Video About-the-Team de NexusLibre, que muestra a los integrantes del equipo y el trabajo realizado durante el desarrollo de Trazza. El video abre con la reunión del equipo completo, sigue con la presentación de cada integrante y cierra con un recorrido por la Web Application de Trazza narrado por el equipo.
+En esta sección se presenta el Video About-the-Team de NexusLibre, que muestra a los integrantes del equipo y el trabajo realizado durante el desarrollo de Trazza. El video abre con el equipo completo, que presenta a NexusLibre y el propósito de Trazza: conectar el espacio libre de los camiones en su viaje de retorno con los envíos de las micro y pequeñas empresas de Lima. Luego cada integrante cuenta qué lideró, cuál fue su mayor reto y qué aprendió, y el video cierra con un recorrido por la Web Application de Trazza mientras una voz en off resume el proceso que siguió el equipo, desde las entrevistas hasta el despliegue en AWS.
 
 **Nombre del archivo:** `upc-pre-202620-1asi0729-16692-NexusLibre-about-the-team-sprint-4.mp4`
 
@@ -53,12 +53,12 @@ En esta sección se presenta el Video About-the-Team de NexusLibre, que muestra 
 | Inicio | Parte | Qué se presenta |
 | :--- | :--- | :--- |
 | 00:00:00 | Portada | Logo de Trazza, nombre de la startup NexusLibre y del curso. |
-| 00:00:05 | Equipo completo | Reunión de los cinco integrantes, que presentan a NexusLibre y el propósito de Trazza. |
-| 00:00:51 | Peñaranda Caldas, Gabriel Augusto | Presentación del integrante y de su aporte al proyecto. |
-| 00:02:51 | Pezo Castilla, Maria Jose | Presentación de la integrante y de su aporte al proyecto. |
-| 00:04:09 | Lozano Quispe, Fabricio Jofred | Presentación del integrante y de su aporte al proyecto. |
-| 00:05:07 | Vite Celis, Rodrigo Matias | Presentación del integrante y de su aporte al proyecto. |
-| 00:06:09 | El trabajo del equipo | Recorrido narrado por la Web Application: vehículos, envíos, rutas de retorno, ofertas, viajes con su historial de estados y liquidaciones. |
+| 00:00:05 | Equipo completo | Los cinco integrantes presentan a NexusLibre, su propósito de transformar la logística con soluciones digitales y cómo nació Trazza. |
+| 00:00:51 | Peñaranda Caldas, Gabriel Augusto | Team Leader. Lideró la arquitectura con el C4 Model, el Product Backlog y la coordinación de los Sprints 3 y 4; implementó el Bounded Context Matchmaking & Routing, el módulo shared y la documentación OpenAPI, y desplegó los productos en AWS. Su mayor reto fue integrar los módulos de todos con GitFlow y pull requests. |
+| 00:02:51 | Pezo Castilla, Maria Jose | Lideró el Bounded Context Execution (viajes, seguimiento GPS, confirmación de recojo y entrega, alertas de desvío e IoT) con sus pruebas unitarias, sus vistas en la Web Application y la documentación del Landing Page. Estructuró el capítulo 5 del informe. Su mayor reto fue mantener el informe al día con el código. |
+| 00:04:09 | Lozano Quispe, Fabricio Jofred | Lideró los flujos de diseño en Figma y desarrolló el Bounded Context Billing (planes, suscripciones, liquidación del flete y compensación por lucro cesante), vistas del flujo de matchmaking y el hero del Landing Page. Su mayor reto fue que la Web Application y los Web Services calzaran. |
+| 00:05:07 | Vite Celis, Rodrigo Matias | Redactó el capítulo 3, desarrolló el Landing Page con su internacionalización, diseñó los user flows y mockups en Figma, e implementó el Bounded Context Reputation en los Web Services y la Web Application. Su mayor reto fue integrar su módulo con los demás. |
+| 00:06:09 | El trabajo del equipo | Recorrido por la Web Application con voz en off sobre el proceso: Lean UX y entrevistas, Event Storming y Bounded Contexts, user stories y Product Backlog, diseño, arquitectura con C4 Model, stack tecnológico (HTML, CSS y JavaScript; Angular y TypeScript; Java y Spring Boot; MySQL), GitFlow, validación y despliegue en AWS (EC2, Amplify, RDS y CloudFront). |
 | 00:09:00 | Cierre | Foto del equipo con los nombres de los cinco integrantes. |
 
 **Captura del video:**
