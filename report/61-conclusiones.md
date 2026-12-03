@@ -35,3 +35,32 @@ Para el roadmap de los productos digitales de Trazza se recomienda:
 * **Ayuda y onboarding:** agregar una guía inicial para usuarios con bajo nivel de digitalización, que la evaluación heurística identificó como pendiente.
 * **Aplicación móvil:** dado que ambos segmentos son móviles primero, evaluar una aplicación móvil para el transportista que envíe la ubicación en segundo plano durante el viaje.
 * **Expansión de rutas:** extender el emparejamiento a rutas interprovinciales manteniendo la separación por bounded contexts para escalar sin acoplamiento.
+
+## Video About-the-Team
+
+En esta sección se presenta el Video About-the-Team de NexusLibre, que muestra a los integrantes del equipo y el trabajo realizado durante el desarrollo de Trazza. El video abre con la reunión del equipo completo, sigue con la presentación de cada integrante y cierra con un recorrido por la Web Application de Trazza narrado por el equipo.
+
+**Nombre del archivo:** `upc-pre-202620-1asi0729-16692-NexusLibre-about-the-team-sprint-4.mp4`
+
+**URL del video en Microsoft Stream:** Pendiente.
+
+**URL del video en YouTube:** Pendiente.
+
+**Duración:** 9 minutos con 8 segundos (00:09:08).
+
+**Tiempos de inicio de cada parte**
+
+| Inicio | Parte | Qué se presenta |
+| :--- | :--- | :--- |
+| 00:00:00 | Portada | Logo de Trazza, nombre de la startup NexusLibre y del curso. |
+| 00:00:05 | Equipo completo | Reunión de los cinco integrantes, que presentan a NexusLibre y el propósito de Trazza. |
+| 00:00:51 | Peñaranda Caldas, Gabriel Augusto | Presentación del integrante y de su aporte al proyecto. |
+| 00:02:51 | Pezo Castilla, Maria Jose | Presentación de la integrante y de su aporte al proyecto. |
+| 00:04:09 | Lozano Quispe, Fabricio Jofred | Presentación del integrante y de su aporte al proyecto. |
+| 00:05:07 | Vite Celis, Rodrigo Matias | Presentación del integrante y de su aporte al proyecto. |
+| 00:06:09 | El trabajo del equipo | Recorrido narrado por la Web Application: vehículos, envíos, rutas de retorno, ofertas, viajes con su historial de estados y liquidaciones. |
+| 00:09:00 | Cierre | Foto del equipo con los nombres de los cinco integrantes. |
+
+**Captura del video:**
+
+![Captura del Video About-the-Team](../assets/images/chapter5/about-the-team-frame.png)
