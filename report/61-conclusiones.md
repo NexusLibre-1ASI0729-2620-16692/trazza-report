@@ -44,7 +44,7 @@ En esta sección se presenta el Video About-the-Team de NexusLibre, que muestra 
 
 **URL del video en Microsoft Stream:** [Video About-the-Team de NexusLibre](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202210836_upc_edu_pe/IQB1KCqu1e8hQ4U2nOva1DUjAYtE_-PotDFinOxgeyqsjts?e=uZheEK&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-**URL del video en YouTube:** Pendiente.
+**URL del video en YouTube:** [https://youtu.be/4PCD9YlNI2Q](https://youtu.be/4PCD9YlNI2Q)
 
 **Duración:** 9 minutos con 8 segundos (00:09:08).
 
