@@ -9,409 +9,350 @@ package "IAM & Profiles Bounded Context" as bc1 {
   package "Domain" as bc1_Domain {
     package "Aggregates" as bc1_Domain_Aggregates {
       class CarrierProfile <<aggregate root>> {
-          + Id: ulong
-          + UserId: ulong
-          + CreatedAt: DateTime
-          + UpdatedAt: DateTime
+          - id: Long
+          - userId: Long
 
           # CarrierProfile()
-          + CarrierProfile(userId: ulong)
+          + CarrierProfile(userId: Long)
       }
-
       class Driver <<aggregate root>> {
-          + Id: ulong
-          + CarrierProfileId: ulong
-          + FullName: string
-          + Sex: DriverSex?
-          + ExperienceStars: byte
-          + IsActive: bool
-          + CreatedAt: DateTime
-          + UpdatedAt: DateTime
+          - id: Long
+          - carrierProfileId: Long
+          - fullName: String
+          - sex: DriverSex
+          - experienceStars: int
+          - active: boolean
 
           # Driver()
-          + Driver(carrierProfileId: ulong, fullName: string, sex: DriverSex?, experienceStars: byte)
-          + Update(fullName: string, sex: DriverSex?, experienceStars: byte, isActive: bool): void
-          + Deactivate(): void
+          + Driver(carrierProfileId: Long, fullName: String, sex: DriverSex, experienceStars: int)
+          + update(fullName: String, sex: DriverSex, experienceStars: int, active: boolean): void
+          + deactivate(): void
       }
-
       class IdentityVerification <<aggregate root>> {
-          + {static} SimulatedProvider: string
-          + Id: ulong
-          + UserId: ulong
-          + Provider: string
-          + Status: VerificationStatus
-          + ExternalReference: string?
-          + RejectionReason: string?
-          + DocumentFrontS3Key: string?
-          + DocumentBackS3Key: string?
-          + SubmittedAt: DateTime
-          + ReviewedAt: DateTime?
+          - id: Long
+          - userId: Long
+          - provider: String
+          - status: VerificationStatus
+          - externalReference: String
+          - rejectionReason: String
+          - documentFrontS3Key: String
+          - documentBackS3Key: String
+          - submittedAt: Instant
+          - reviewedAt: Instant
 
           # IdentityVerification()
-          + IdentityVerification(userId: ulong, documentFrontS3Key: string?, documentBackS3Key: string?, now: DateTime)
-          + Validate(externalReference: string, now: DateTime): void
-          + Reject(reason: string, now: DateTime): void
+          + IdentityVerification(userId: Long, documentFrontS3Key: String, documentBackS3Key: String, now: Instant)
+          + validate(externalReference: String, now: Instant): void
+          + reject(reason: String, now: Instant): void
       }
-
       class MerchantProfile <<aggregate root>> {
-          + Id: ulong
-          + UserId: ulong
-          + BusinessName: string
-          + Ruc: string
-          + BusinessType: string
-          + CreatedAt: DateTime
-          + UpdatedAt: DateTime
+          - id: Long
+          - userId: Long
+          - businessName: String
+          - ruc: String
+          - businessType: String
 
           # MerchantProfile()
-          + MerchantProfile(userId: ulong, businessName: string, ruc: string, businessType: string)
-          + Update(businessName: string, businessType: string): void
+          + MerchantProfile(userId: Long, businessName: String, ruc: String, businessType: String)
+          + update(businessName: String, businessType: String): void
       }
-
       class PersonIdentity <<aggregate root>> {
-          + UserId: ulong
-          + FullName: string
-          + DniEncrypted: byte[]
-          + DniHash: byte[]
-          + DniLast3: string
-          + PhoneEncrypted: byte[]
-          + KycStatus: KycStatus
-          + CreatedAt: DateTime
-          + UpdatedAt: DateTime
+          - userId: Long
+          - fullName: String
+          - dniEncrypted: byte[]
+          - dniHash: byte[]
+          - dniLast3: String
+          - phoneEncrypted: byte[]
+          - kycStatus: KycStatus
 
           # PersonIdentity()
-          + PersonIdentity(userId: ulong, fullName: string, dniEncrypted: byte[], dniHash: byte[], dniLast3: string, phoneEncrypted: byte[])
-          + UpdateContact(fullName: string, phoneEncrypted: byte[]): void
-          + SetKycStatus(status: KycStatus): void
+          + PersonIdentity(userId: Long, fullName: String, dniEncrypted: byte[], dniHash: byte[], dniLast3: String, phoneEncrypted: byte[])
+          + updateContact(fullName: String, phoneEncrypted: byte[]): void
+          + setKycStatus(status: KycStatus): void
       }
-
       class RefreshToken <<aggregate root>> {
-          + Id: ulong
-          + UserId: ulong
-          + TokenHash: byte[]
-          + ExpiresAt: DateTime
-          + RevokedAt: DateTime?
-          + CreatedAt: DateTime
+          - id: Long
+          - userId: Long
+          - tokenHash: byte[]
+          - expiresAt: Instant
+          - revokedAt: Instant
+          - createdAt: Instant
 
           # RefreshToken()
-          + RefreshToken(userId: ulong, tokenHash: byte[], expiresAt: DateTime, now: DateTime)
-          + IsActive(now: DateTime): bool
-          + Revoke(now: DateTime): void
+          + RefreshToken(userId: Long, tokenHash: byte[], expiresAt: Instant, now: Instant)
+          + isActive(now: Instant): boolean
+          + revoke(now: Instant): void
       }
-
       class SavedAddress <<aggregate root>> {
-          + Id: ulong
-          + UserId: ulong
-          + Label: string
-          + Address: string
-          + District: string?
-          + Latitude: double
-          + Longitude: double
-          + CreatedAt: DateTime
-      }
+          - id: Long
+          - userId: Long
+          - label: String
+          - address: String
+          - district: String
+          - location: GeoLocation
+          - createdAt: Instant
 
+          # SavedAddress()
+          + SavedAddress(userId: Long, label: String, address: String, district: String, location: GeoLocation, now: Instant)
+      }
       class User <<aggregate root>> {
-          + {static} MaxFailedLogins: int
-          + {static} LockoutDuration: TimeSpan
-          - _roles: List<UserRole>
-          + Id: ulong
-          + PublicId: Guid
-          + Email: string
-          + PasswordHash: string
-          + IsActive: bool
-          + FailedLoginCount: ushort
-          + LockedUntil: DateTime?
-          + LastLoginAt: DateTime?
-          + CreatedAt: DateTime
-          + UpdatedAt: DateTime
-          + DeletedAt: DateTime?
-          + Roles: IReadOnlyCollection<UserRole>
-          + CanSignIn: bool
+          - id: Long
+          - publicId: UUID
+          - email: String
+          - passwordHash: String
+          - active: boolean
+          - failedLoginCount: int
+          - lockedUntil: Instant
+          - lastLoginAt: Instant
+          - deletedAt: Instant
+          - roles: List<UserRole>
 
           # User()
-          + User(email: string, passwordHash: string)
-          + HasRole(role: UserRoleType): bool
-          + GrantRole(role: UserRoleType, now: DateTime): bool
-          + IsLocked(now: DateTime): bool
-          + RegisterFailedLogin(now: DateTime): void
-          + RegisterSuccessfulLogin(now: DateTime): void
+          + User(email: String, passwordHash: String)
+          + getRoles(): List<UserRole>
+          + roleTypes(): List<UserRoleType>
+          + hasRole(role: UserRoleType): boolean
+          + grantRole(role: UserRoleType, now: Instant): boolean
+          + canSignIn(): boolean
+          + isLocked(now: Instant): boolean
+          + registerFailedLogin(now: Instant): void
+          + registerSuccessfulLogin(now: Instant): void
       }
-
-      class UserRole <<entity>> {
-          + UserId: ulong
-          + Role: UserRoleType
-          + GrantedAt: DateTime
+      class UserRole <<aggregate root>> {
+          - role: UserRoleType
+          - grantedAt: Instant
 
           # UserRole()
-          + UserRole(role: UserRoleType, grantedAt: DateTime)
+          + UserRole(role: UserRoleType, grantedAt: Instant)
       }
-
       class Vehicle <<aggregate root>> {
-          + Id: ulong
-          + PublicId: Guid
-          + CarrierProfileId: ulong
-          + Plate: string
-          + Model: string
-          + MaxLoadKg: decimal
-          + CargoLengthM: decimal
-          + CargoWidthM: decimal
-          + CargoHeightM: decimal
-          + CargoVolumeM3: decimal
-          + PhotoS3Key: string?
-          + IsActive: bool
-          + CreatedAt: DateTime
-          + UpdatedAt: DateTime
+          - id: Long
+          - publicId: UUID
+          - carrierProfileId: Long
+          - plate: String
+          - model: String
+          - maxLoadKg: BigDecimal
+          - cargoLengthM: BigDecimal
+          - cargoWidthM: BigDecimal
+          - cargoHeightM: BigDecimal
+          - cargoVolumeM3: BigDecimal
+          - photoS3Key: String
+          - active: boolean
 
           # Vehicle()
-          + Vehicle(carrierProfileId: ulong, plate: string, model: string, maxLoadKg: decimal, cargoLengthM: decimal, cargoWidthM: decimal, cargoHeightM: decimal, cargoVolumeM3: decimal, photoS3Key: string?)
-          + Update(plate: string, model: string, maxLoadKg: decimal, cargoLengthM: decimal, cargoWidthM: decimal, cargoHeightM: decimal, cargoVolumeM3: decimal, photoS3Key: string?, isActive: bool): void
-          + Deactivate(): void
+          + Vehicle(carrierProfileId: Long, plate: String, model: String, maxLoadKg: BigDecimal, cargoLengthM: BigDecimal, cargoWidthM: BigDecimal, cargoHeightM: BigDecimal, cargoVolumeM3: BigDecimal, photoS3Key: String)
+          + update(plate: String, model: String, maxLoadKg: BigDecimal, cargoLengthM: BigDecimal, cargoWidthM: BigDecimal, cargoHeightM: BigDecimal, cargoVolumeM3: BigDecimal, photoS3Key: String, active: boolean): void
+          + deactivate(): void
       }
-
-    }
-    package "Repositories" as bc1_Domain_Repositories {
-      interface ICarrierProfileRepository <<repository>> {
-          + FindByUserIdAsync(userId: ulong, cancellationToken: CancellationToken): Task<CarrierProfile?>
-      }
-
-      interface IDriverRepository <<repository>> {
-          + ListByCarrierAsync(carrierProfileId: ulong, cancellationToken: CancellationToken): Task<List<Driver>>
-      }
-
-      interface IIdentityVerificationRepository <<repository>> {
-          + ListByUserAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<IdentityVerification>>
-      }
-
-      interface IMerchantProfileRepository <<repository>> {
-          + FindByUserIdAsync(userId: ulong, cancellationToken: CancellationToken): Task<MerchantProfile?>
-          + ExistsByRucAsync(ruc: string, cancellationToken: CancellationToken): Task<bool>
-      }
-
-      interface IPersonIdentityRepository <<repository>> {
-          + FindByUserIdAsync(userId: ulong, cancellationToken: CancellationToken): Task<PersonIdentity?>
-          + ExistsByDniHashAsync(dniHash: byte[], cancellationToken: CancellationToken): Task<bool>
-      }
-
-      interface IRefreshTokenRepository <<repository>> {
-          + FindByHashAsync(tokenHash: byte[], cancellationToken: CancellationToken): Task<RefreshToken?>
-      }
-
-      interface ISavedAddressRepository <<repository>> {
-          + AddAsync(address: SavedAddress, cancellationToken: CancellationToken): Task<SavedAddress>
-          + ListByUserAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<SavedAddress>>
-          + DeleteAsync(id: ulong, userId: ulong, cancellationToken: CancellationToken): Task<bool>
-      }
-
-      interface IUserRepository <<repository>> {
-          + FindByEmailAsync(email: string, cancellationToken: CancellationToken): Task<User?>
-          + FindByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<User?>
-          + FindWithRolesAsync(id: ulong, cancellationToken: CancellationToken): Task<User?>
-          + ExistsByEmailAsync(email: string, cancellationToken: CancellationToken): Task<bool>
-      }
-
-      interface IVehicleRepository <<repository>> {
-          + ListByCarrierAsync(carrierProfileId: ulong, cancellationToken: CancellationToken): Task<List<Vehicle>>
-          + ListByIdsAsync(ids: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<Vehicle>>
-          + FindByPublicIdAsync(publicId: Guid, cancellationToken: CancellationToken): Task<Vehicle?>
-          + ExistsByPlateAsync(plate: string, exceptVehicleId: ulong?, cancellationToken: CancellationToken): Task<bool>
-      }
-
-    }
-    package "Services" as bc1_Domain_Services {
-      interface IFleetCommandService <<command service>> {
-          + Handle(command: CreateVehicleCommand, ct: CancellationToken): Task<Result<Vehicle, CommandError>>
-          + Handle(command: UpdateVehicleCommand, ct: CancellationToken): Task<Result<Vehicle, CommandError>>
-          + Handle(command: DeactivateVehicleCommand, ct: CancellationToken): Task<Result<Vehicle, CommandError>>
-          + Handle(command: CreateDriverCommand, ct: CancellationToken): Task<Result<Driver, CommandError>>
-          + Handle(command: UpdateDriverCommand, ct: CancellationToken): Task<Result<Driver, CommandError>>
-          + Handle(command: DeactivateDriverCommand, ct: CancellationToken): Task<Result<Driver, CommandError>>
-          + Handle(command: CreateSavedAddressCommand, ct: CancellationToken): Task<Result<SavedAddress, CommandError>>
-          + Handle(command: DeleteSavedAddressCommand, ct: CancellationToken): Task<Result<bool, CommandError>>
-      }
-
-      interface IFleetQueryService <<query service>> {
-          + ListVehiclesAsync(userId: ulong, ct: CancellationToken): Task<List<Vehicle>>
-          + ListDriversAsync(userId: ulong, ct: CancellationToken): Task<List<Driver>>
-          + ListSavedAddressesAsync(userId: ulong, ct: CancellationToken): Task<List<SavedAddress>>
-      }
-
-      interface IUserCommandService <<command service>> {
-          + Handle(command: SignUpCommand, ct: CancellationToken): Task<Result<AuthenticatedSession, CommandError>>
-          + Handle(command: SignInCommand, ct: CancellationToken): Task<Result<AuthenticatedSession, CommandError>>
-          + Handle(command: RefreshSessionCommand, ct: CancellationToken): Task<Result<AuthenticatedSession, CommandError>>
-          + Handle(command: SignOutCommand, ct: CancellationToken): Task<Result<bool, CommandError>>
-          + Handle(command: UpdateIdentityCommand, ct: CancellationToken): Task<Result<UserAccount, CommandError>>
-          + Handle(command: AddRoleCommand, ct: CancellationToken): Task<Result<UserAccount, CommandError>>
-          + Handle(command: UpdateMerchantProfileCommand, ct: CancellationToken): Task<Result<UserAccount, CommandError>>
-          + Handle(command: SubmitIdentityVerificationCommand, ct: CancellationToken): Task<Result<IdentityVerification, CommandError>>
-      }
-
-      interface IUserQueryService <<query service>> {
-          + GetAccountAsync(userId: ulong, ct: CancellationToken): Task<UserAccount?>
-          + ListVerificationsAsync(userId: ulong, ct: CancellationToken): Task<List<IdentityVerification>>
-      }
-
     }
     package "Value Objects" as bc1_Domain_ValueObjects {
       class Dni <<value object>> {
-          + Value: string
-          + LastThree: string
+          + value: String
 
-          + {static} Create(value: string?): Result<Dni, CommandError>
-          - {static} Pattern(): Regex
+          + {static} create(value: String): Result<Dni>
+          + lastThree(): String
       }
-
       enum DriverSex {
           F
           M
           X
       }
-
       class EmailAddress <<value object>> {
-          + Value: string
+          + value: String
 
-          + {static} Create(value: string?): Result<EmailAddress, CommandError>
-          - {static} Pattern(): Regex
+          + {static} create(value: String): Result<EmailAddress>
       }
-
       enum KycStatus {
-          Pending
-          Validated
-          Rejected
+          PENDING
+          VALIDATED
+          REJECTED
       }
-
       class LicensePlate <<value object>> {
-          + Value: string
+          + value: String
 
-          + {static} Create(value: string?): Result<LicensePlate, CommandError>
-          - {static} NonAlphanumeric(): Regex
+          + {static} create(value: String): Result<LicensePlate>
       }
-
       class Roles <<value object>> {
-          + {static} Carrier: string
-          + {static} Merchant: string
       }
-
       class Ruc <<value object>> {
-          + Value: string
+          + value: String
 
-          + {static} Create(value: string?): Result<Ruc, CommandError>
-          - {static} Pattern(): Regex
+          + {static} create(value: String): Result<Ruc>
       }
-
       enum UserRoleType {
-          Carrier
-          Merchant
+          CARRIER
+          MERCHANT
       }
-
       enum VerificationStatus {
-          Submitted
-          Validated
-          Rejected
+          SUBMITTED
+          VALIDATED
+          REJECTED
       }
-
+    }
+    package "Services" as bc1_Domain_Services {
+      class AuthenticatedSession <<read model>> {
+          + account: UserAccount
+          + accessToken: String
+          + accessTokenExpiresAt: Instant
+          + refreshToken: String
+          + refreshTokenExpiresAt: Instant
+      }
+      interface FleetCommandService <<service>> {
+          + handle(command: CreateVehicleCommand): Result<Vehicle>
+          + handle(command: UpdateVehicleCommand): Result<Vehicle>
+          + handle(command: DeactivateVehicleCommand): Result<Vehicle>
+          + handle(command: CreateDriverCommand): Result<Driver>
+          + handle(command: UpdateDriverCommand): Result<Driver>
+          + handle(command: DeactivateDriverCommand): Result<Driver>
+          + handle(command: CreateSavedAddressCommand): Result<SavedAddress>
+          + handle(command: DeleteSavedAddressCommand): Result<Boolean>
+      }
+      interface FleetQueryService <<service>> {
+          + listVehicles(userId: Long): List<Vehicle>
+          + listDrivers(userId: Long): List<Driver>
+          + listSavedAddresses(userId: Long): List<SavedAddress>
+      }
+      class UserAccount <<read model>> {
+          + user: User
+          + identity: PersonIdentity
+          + phone: String
+          + carrierProfile: CarrierProfile
+          + merchantProfile: MerchantProfile
+      }
+      interface UserCommandService <<service>> {
+          + handle(command: SignUpCommand): Result<AuthenticatedSession>
+          + handle(command: SignInCommand): Result<AuthenticatedSession>
+          + handle(command: RefreshSessionCommand): Result<AuthenticatedSession>
+          + handle(command: SignOutCommand): Result<Boolean>
+          + handle(command: UpdateIdentityCommand): Result<UserAccount>
+          + handle(command: AddRoleCommand): Result<UserAccount>
+          + handle(command: UpdateMerchantProfileCommand): Result<UserAccount>
+          + handle(command: SubmitIdentityVerificationCommand): Result<IdentityVerification>
+      }
+      interface UserQueryService <<service>> {
+          + getAccount(userId: Long): Optional<UserAccount>
+          + listVerifications(userId: Long): List<IdentityVerification>
+      }
+    }
+  }
+  package "Infrastructure" as bc1_Infrastructure {
+    package "Repositories" as bc1_Infrastructure_Repositories {
+      interface CarrierProfileRepository <<repository>> {
+          + findByUserId(userId: Long): Optional<CarrierProfile>
+      }
+      interface DriverRepository <<repository>> {
+          + findByCarrierProfileIdOrderByFullName(carrierProfileId: Long): List<Driver>
+      }
+      interface IdentityVerificationRepository <<repository>> {
+          + findByUserIdOrderBySubmittedAtDesc(userId: Long): List<IdentityVerification>
+      }
+      interface MerchantProfileRepository <<repository>> {
+          + findByUserId(userId: Long): Optional<MerchantProfile>
+          + existsByRuc(ruc: String): boolean
+      }
+      interface PersonIdentityRepository <<repository>> {
+          + existsByDniHash(dniHash: byte[]): boolean
+      }
+      interface RefreshTokenRepository <<repository>> {
+          + findByTokenHash(tokenHash: byte[]): Optional<RefreshToken>
+      }
+      interface SavedAddressRepository <<repository>> {
+          + findByUserIdOrderByLabel(userId: Long): List<SavedAddress>
+          + deleteByIdAndUserId(id: Long, userId: Long): long
+      }
+      interface UserRepository <<repository>> {
+          + findByEmail(email: String): Optional<User>
+          + findByPublicId(publicId: UUID): Optional<User>
+          + existsByEmail(email: String): boolean
+      }
+      interface VehicleRepository <<repository>> {
+          + findByCarrierProfileIdOrderByPlate(carrierProfileId: Long): List<Vehicle>
+          + findByPublicId(publicId: UUID): Optional<Vehicle>
+          + existsByPlate(plate: String): boolean
+          + existsByPlateAndIdNot(plate: String, id: Long): boolean
+      }
     }
   }
   package "Interfaces" as bc1_Interfaces {
     package "Controllers" as bc1_Interfaces_Controllers {
       class AuthenticationController <<controller>> {
-          - userCommandService: IUserCommandService
-          - localizer: IStringLocalizer<SharedResource>
-
-          + SignUp(resource: SignUpResource, ct: CancellationToken): Task<IActionResult>
-          + SignIn(resource: SignInResource, ct: CancellationToken): Task<IActionResult>
-          + Refresh(resource: RefreshSessionResource, ct: CancellationToken): Task<IActionResult>
-          + SignOut(resource: RefreshSessionResource, ct: CancellationToken): Task<IActionResult>
+          + AuthenticationController(userCommandService: UserCommandService, results: RestResults)
+          + signUp(resource: SignUpResource): ResponseEntity<Object>
+          + signIn(resource: SignInResource): ResponseEntity<Object>
+          + refresh(resource: RefreshSessionResource): ResponseEntity<Object>
+          + signOut(user: AuthenticatedUser, resource: RefreshSessionResource): ResponseEntity<Object>
       }
-
       class DriversController <<controller>> {
-          - fleetCommandService: IFleetCommandService
-          - fleetQueryService: IFleetQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + List(ct: CancellationToken): Task<IActionResult>
-          + Create(resource: SaveDriverResource, ct: CancellationToken): Task<IActionResult>
-          + Update(driverId: ulong, resource: SaveDriverResource, ct: CancellationToken): Task<IActionResult>
-          + Deactivate(driverId: ulong, ct: CancellationToken): Task<IActionResult>
+          + DriversController(fleetCommandService: FleetCommandService, fleetQueryService: FleetQueryService, results: RestResults)
+          + list(user: AuthenticatedUser): ResponseEntity<Object>
+          + create(user: AuthenticatedUser, resource: SaveDriverResource): ResponseEntity<Object>
+          + update(user: AuthenticatedUser, driverId: Long, resource: SaveDriverResource): ResponseEntity<Object>
+          + deactivate(user: AuthenticatedUser, driverId: Long): ResponseEntity<Object>
       }
-
       class SavedAddressesController <<controller>> {
-          - fleetCommandService: IFleetCommandService
-          - fleetQueryService: IFleetQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + List(ct: CancellationToken): Task<IActionResult>
-          + Create(resource: CreateSavedAddressResource, ct: CancellationToken): Task<IActionResult>
-          + Delete(savedAddressId: ulong, ct: CancellationToken): Task<IActionResult>
+          + SavedAddressesController(fleetCommandService: FleetCommandService, fleetQueryService: FleetQueryService, results: RestResults)
+          + list(user: AuthenticatedUser): ResponseEntity<Object>
+          + create(user: AuthenticatedUser, resource: CreateSavedAddressResource): ResponseEntity<Object>
+          + delete(user: AuthenticatedUser, savedAddressId: Long): ResponseEntity<Object>
       }
-
       class UsersController <<controller>> {
-          - userCommandService: IUserCommandService
-          - userQueryService: IUserQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + GetMe(ct: CancellationToken): Task<IActionResult>
-          + UpdateIdentity(resource: UpdateIdentityResource, ct: CancellationToken): Task<IActionResult>
-          + AddRole(resource: AddRoleResource, ct: CancellationToken): Task<IActionResult>
-          + UpdateMerchantProfile(resource: UpdateMerchantProfileResource, ct: CancellationToken): Task<IActionResult>
-          + ListIdentityVerifications(ct: CancellationToken): Task<IActionResult>
-          + SubmitIdentityVerification(resource: SubmitIdentityVerificationResource, ct: CancellationToken): Task<IActionResult>
+          + UsersController(userCommandService: UserCommandService, userQueryService: UserQueryService, results: RestResults)
+          + getMe(user: AuthenticatedUser): ResponseEntity<Object>
+          + updateIdentity(user: AuthenticatedUser, resource: UpdateIdentityResource): ResponseEntity<Object>
+          + addRole(user: AuthenticatedUser, resource: AddRoleResource): ResponseEntity<Object>
+          + updateMerchantProfile(user: AuthenticatedUser, resource: UpdateMerchantProfileResource): ResponseEntity<Object>
+          + listIdentityVerifications(user: AuthenticatedUser): ResponseEntity<Object>
+          + submitIdentityVerification(user: AuthenticatedUser, resource: SubmitIdentityVerificationResource): ResponseEntity<Object>
       }
-
       class VehiclesController <<controller>> {
-          - fleetCommandService: IFleetCommandService
-          - fleetQueryService: IFleetQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + List(ct: CancellationToken): Task<IActionResult>
-          + Create(resource: SaveVehicleResource, ct: CancellationToken): Task<IActionResult>
-          + Update(vehicleId: Guid, resource: SaveVehicleResource, ct: CancellationToken): Task<IActionResult>
-          + Deactivate(vehicleId: Guid, ct: CancellationToken): Task<IActionResult>
+          + VehiclesController(fleetCommandService: FleetCommandService, fleetQueryService: FleetQueryService, results: RestResults)
+          + list(user: AuthenticatedUser): ResponseEntity<Object>
+          + create(user: AuthenticatedUser, resource: SaveVehicleResource): ResponseEntity<Object>
+          + update(user: AuthenticatedUser, vehicleId: UUID, resource: SaveVehicleResource): ResponseEntity<Object>
+          + deactivate(user: AuthenticatedUser, vehicleId: UUID): ResponseEntity<Object>
       }
-
     }
   }
 }
 
-Driver "1" --> "0..1" DriverSex : sex
+CarrierProfile "0..*" --> "1" User : userId
+Driver "0..*" --> "1" CarrierProfile : carrierProfileId
+Driver "1" --> "1" DriverSex : sex
+IdentityVerification "0..*" --> "1" User : userId
 IdentityVerification "1" --> "1" VerificationStatus : status
+MerchantProfile "0..*" --> "1" User : userId
+PersonIdentity "0..*" --> "1" User : userId
 PersonIdentity "1" --> "1" KycStatus : kycStatus
+RefreshToken "0..*" --> "1" User : userId
+SavedAddress "0..*" --> "1" User : userId
 User "1" *-- "0..*" UserRole : roles
 UserRole "1" --> "1" UserRoleType : role
-AuthenticationController "1" --> "1" IUserCommandService : userCommandService
-VehiclesController "1" --> "1" IFleetCommandService : fleetCommandService
-VehiclesController "1" --> "1" IFleetQueryService : fleetQueryService
-DriversController "1" --> "1" IFleetCommandService : fleetCommandService
-DriversController "1" --> "1" IFleetQueryService : fleetQueryService
-SavedAddressesController "1" --> "1" IFleetCommandService : fleetCommandService
-SavedAddressesController "1" --> "1" IFleetQueryService : fleetQueryService
-UsersController "1" --> "1" IUserCommandService : userCommandService
-UsersController "1" --> "1" IUserQueryService : userQueryService
-IUserRepository ..> User : manages
-IPersonIdentityRepository ..> PersonIdentity : manages
-IIdentityVerificationRepository ..> IdentityVerification : manages
-IRefreshTokenRepository ..> RefreshToken : manages
-ICarrierProfileRepository ..> CarrierProfile : manages
-IMerchantProfileRepository ..> MerchantProfile : manages
-IDriverRepository ..> Driver : manages
-IVehicleRepository ..> Vehicle : manages
-ISavedAddressRepository ..> SavedAddress : uses / manages
-IUserCommandService ..> IdentityVerification : returns
-IUserQueryService ..> IdentityVerification : returns
-IFleetCommandService ..> Vehicle : returns
-IFleetCommandService ..> Driver : returns
-IFleetCommandService ..> SavedAddress : returns
-IFleetQueryService ..> Vehicle : returns
-IFleetQueryService ..> Driver : returns
-IFleetQueryService ..> SavedAddress : returns
-CarrierProfile "0..1" --> "1" User : userId
-MerchantProfile "0..1" --> "1" User : userId
 Vehicle "0..*" --> "1" CarrierProfile : carrierProfileId
-Driver "0..*" --> "1" CarrierProfile : carrierProfileId
-IdentityVerification "0..*" --> "1" User : userId
-PersonIdentity "0..1" --> "1" User : userId
-RefreshToken "0..*" --> "1" User : userId
+FleetCommandService ..> Vehicle : returns
+FleetCommandService ..> Driver : returns
+FleetCommandService ..> SavedAddress : returns
+FleetQueryService ..> Vehicle : returns
+FleetQueryService ..> Driver : returns
+FleetQueryService ..> SavedAddress : returns
+UserCommandService ..> IdentityVerification : returns
+UserQueryService ..> IdentityVerification : returns
+CarrierProfileRepository ..> CarrierProfile : manages
+DriverRepository ..> Driver : manages
+IdentityVerificationRepository ..> IdentityVerification : manages
+MerchantProfileRepository ..> MerchantProfile : manages
+PersonIdentityRepository ..> PersonIdentity : manages
+RefreshTokenRepository ..> RefreshToken : manages
+SavedAddressRepository ..> SavedAddress : manages
+UserRepository ..> User : manages
+VehicleRepository ..> Vehicle : manages
+AuthenticationController "1" --> "1" UserCommandService : userCommandService
+DriversController "1" --> "1" FleetCommandService : fleetCommandService
+DriversController "1" --> "1" FleetQueryService : fleetQueryService
+SavedAddressesController "1" --> "1" FleetCommandService : fleetCommandService
+SavedAddressesController "1" --> "1" FleetQueryService : fleetQueryService
+UsersController "1" --> "1" UserCommandService : userCommandService
+UsersController "1" --> "1" UserQueryService : userQueryService
+VehiclesController "1" --> "1" FleetCommandService : fleetCommandService
+VehiclesController "1" --> "1" FleetQueryService : fleetQueryService
+
 @enduml
