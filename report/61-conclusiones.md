@@ -38,28 +38,29 @@ Para el roadmap de los productos digitales de Trazza se recomienda:
 
 ## Video About-the-Team
 
-En esta sección se presenta el Video About-the-Team de Trazza, dirigido al docente y a los evaluadores del curso. El video presenta al equipo NexusLibre: quiénes son los cinco integrantes y qué bounded context lidera cada uno, cómo trabajaron durante los cuatro Sprints (herramientas, reuniones y flujo de ramas con GitFlow), qué aportó cada integrante al producto y qué aprendió, y cómo se comunicó el equipo según el Student Outcome 3 de ABET (comunicarse efectivamente con un rango de audiencias).
-
-**Estado al 2026-12-02.** El video se encuentra en preparación; los datos marcados como pendientes se completan cuando se publique.
+En esta sección se presenta el Video About-the-Team de NexusLibre, que muestra a los integrantes del equipo y el trabajo realizado durante el desarrollo de Trazza. El video abre con la reunión del equipo completo, sigue con la presentación de cada integrante y cierra con un recorrido por la Web Application de Trazza narrado por el equipo.
 
 **Nombre del archivo:** `upc-pre-202620-1asi0729-16692-NexusLibre-about-the-team-sprint-4.mp4`
 
-**URL del video en Microsoft Stream:** Pendiente
+**URL del video en Microsoft Stream:** Pendiente.
 
-**URL del video en YouTube:** Pendiente
+**URL del video en YouTube:** Pendiente.
 
-**Duración:** Pendiente
+**Duración:** 9 minutos con 8 segundos (00:09:08).
 
-**Pauta de secuencias de contenido**
+**Tiempos de inicio de cada parte**
 
-| Inicio | Sección | Quién presenta | Qué se presenta |
-| :--- | :--- | :--- | :--- |
-| Pendiente | Presentación del equipo | Gabriel Peñaranda | Los cinco integrantes y el bounded context que lidera cada uno. |
-| Pendiente | Cómo trabajamos | Emanuel Checalla | Reuniones remotas, herramientas del equipo y cambios de flujo tras la retrospectiva del Sprint 2. |
-| Pendiente | Recorrido y obstáculos | Rodrigo Vite y Fabricio Lozano | Los cuatro Sprints y los obstáculos que el equipo resolvió. |
-| Pendiente | Aporte por integrante | Los cinco integrantes | Aporte al producto, aprendizaje y siguientes mejoras de cada bounded context. |
-| Pendiente | Experiencia personal | Los cinco integrantes | Lo que cada integrante se lleva del curso y del equipo. |
-| Pendiente | Comunicación efectiva (Student Outcome 3) | Rodrigo Vite y Maria Jose Pezo | Comunicación oral y escrita, y observaciones del equipo. |
-| Pendiente | Cierre | Fabricio Lozano | Agradecimiento y cierre. |
+| Inicio | Parte | Qué se presenta |
+| :--- | :--- | :--- |
+| 00:00:00 | Portada | Logo de Trazza, nombre de la startup NexusLibre y del curso. |
+| 00:00:05 | Equipo completo | Reunión de los cinco integrantes, que presentan a NexusLibre y el propósito de Trazza. |
+| 00:00:51 | Peñaranda Caldas, Gabriel Augusto | Presentación del integrante y de su aporte al proyecto. |
+| 00:02:51 | Pezo Castilla, Maria Jose | Presentación de la integrante y de su aporte al proyecto. |
+| 00:04:09 | Lozano Quispe, Fabricio Jofred | Presentación del integrante y de su aporte al proyecto. |
+| 00:05:07 | Vite Celis, Rodrigo Matias | Presentación del integrante y de su aporte al proyecto. |
+| 00:06:09 | El trabajo del equipo | Recorrido narrado por la Web Application: vehículos, envíos, rutas de retorno, ofertas, viajes con su historial de estados y liquidaciones. |
+| 00:09:00 | Cierre | Foto del equipo con los nombres de los cinco integrantes. |
 
-**Cuadro representativo del video:** Pendiente
+**Captura del video:**
+
+![Captura del Video About-the-Team](../assets/images/chapter5/about-the-team-frame.png)

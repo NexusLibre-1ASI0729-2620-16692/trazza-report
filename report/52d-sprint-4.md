@@ -46,7 +46,13 @@ El Sprint Backlog 4 contiene las ocho Technical Stories, definidas en la secció
 | TS07 | Despliegue final y release | 5 |
 | TS08 | Informe final | 3 |
 
-**URL público del Board:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+**URL público del Board:** [https://trello.com/b/Vup3HstZ/nexuslibretablero](https://trello.com/b/Vup3HstZ/nexuslibretablero)
+
+**Product Backlog en Jira:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+
+<div align="center">
+  <img src="../assets/images/chapter5/trello/sprint-backlog-4.png" alt="Sprint Backlog 4 en Trello" width="800">
+</div>
 
 | Sprint # | Sprint 4 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -177,13 +183,27 @@ La siguiente tabla cuenta los commits sin merge entre el 2026-11-16 y el 2026-11
 | **Total** |  | **5** | **0** | **17** | **0** | **22** |
 
 <div align="center">
-  <img src="../assets/images/chapter5/sprint4-insights-webservice-contributors.png" alt="GitHub Insights, contribuidores de trazza-webservice durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 4" width="800">
+  <p align="center"><em>Contributors de trazza-report en `develop`: 227 commits sin merge. Maria Jose Pezo (96), Gabriel Peñaranda (85), Rodrigo Vite (24), Emanuel Checalla (13) y Fabricio Lozano (9).</em></p>
   <br><br>
-  <img src="../assets/images/chapter5/sprint4-insights-webapp-contributors.png" alt="GitHub Insights, contribuidores de trazza-webapp durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-report-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 4" width="800">
+  <p align="center"><em>Network Graph de trazza-report: ramas `feature/report-corrections-and-cleanup`, `feature/validation-interviews-register` y `feature/about-the-product-testimonials`, integradas a `develop` y liberadas en `release/4.0`.</em></p>
   <br><br>
-  <img src="../assets/images/chapter5/sprint4-insights-webapp-network.png" alt="GitHub Insights, grafo de ramas de trazza-webapp durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-webapp-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-webapp durante el Sprint 4" width="800">
+  <p align="center"><em>Contributors de trazza-webapp en `develop` (últimos 3 meses): Gabriel Peñaranda (91 commits), Maria Jose Pezo (52), Fabricio Lozano (44), Rodrigo Vite (31) y Emanuel Checalla (19).</em></p>
   <br><br>
-  <img src="../assets/images/chapter5/sprint4-insights-website-contributors.png" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-webapp-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-webapp durante el Sprint 4" width="800">
+  <p align="center"><em>Network Graph de trazza-webapp: ramas de documentación, localización regional, mapas y geocodificación, simulador GPS y changelog, con `release/1.3.0` y `hotfix/1.3.1` hacia `main`.</em></p>
   <br><br>
-  <img src="../assets/images/chapter5/sprint4-insights-report-contributors.png" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-webservice-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-webservice durante el Sprint 4" width="800">
+  <p align="center"><em>Contributors de trazza-webservice en `main`: Gabriel Peñaranda (143 commits), Maria Jose Pezo (64), Fabricio Lozano (53), Rodrigo Vite (26), Petalia-Cosmetica (13) y Emanuel Checalla (1).</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-insights-webservice-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-webservice durante el Sprint 4" width="800">
+  <p align="center"><em>Network Graph de trazza-webservice: ramas `feature/*` por funcionalidad (IAM, dispositivos IoT, salud de plataforma, consultas de matchmaking, localización y simulador GPS), con `hotfix/1.0.1`, `release/1.1.0` y `hotfix/1.1.1`.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-insights-website-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 4" width="800">
+  <p align="center"><em>Contributors de trazza-website en `main`: Maria Jose Pezo (18 commits), Fabricio Lozano (16), Rodrigo Vite (16), Emanuel Checalla (8) y Gabriel Peñaranda (6).</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-insights-website-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-website durante el Sprint 4" width="800">
+  <p align="center"><em>Network Graph de trazza-website: ramas de navegación del header, CTA hacia la web app, documentación y localización regional, liberadas en `release/1.1.0`.</em></p>
 </div>

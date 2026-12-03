@@ -64,14 +64,14 @@ Las 48 User Stories anteriores suman 198 Story Points y se implementaron en los 
 
 | Id | Título | Descripción | Story Points |
 | :--- | :--- | :--- | :---: |
-| TS01 | Pruebas unitarias de los Web Services | 8 | Como Developer quiero pruebas unitarias del dominio y de los servicios de aplicación de los cinco bounded contexts para detectar regresiones antes de cada release. |
-| TS02 | Pruebas de integración y aceptación de los Web Services | 8 | Como Developer quiero pruebas de integración de los controladores REST y escenarios de aceptación para verificar los contratos de la API. |
-| TS03 | Pruebas unitarias de la Web Application | 5 | Como Developer quiero pruebas unitarias por bounded context para proteger las reglas de dominio y las vistas de la aplicación. |
-| TS04 | Entrevistas de validación | 5 | Como equipo quiero entrevistar a transportistas y comerciantes MYPE sobre el Landing Page y la aplicación para validar la propuesta con usuarios reales. |
-| TS05 | Evaluación heurística y mejoras | 5 | Como equipo quiero evaluar la experiencia con las heurísticas de Nielsen y corregir los hallazgos para mejorar la usabilidad antes del release final. |
-| TS06 | Videos About-the-Product y About-the-Team | 5 | Como equipo quiero publicar los videos About-the-Product y About-the-Team para presentar el producto y el proceso de trabajo. |
-| TS07 | Despliegue final y release | 5 | Como equipo quiero desplegar la versión final del Landing Page, la Web Application y los Web Services con releases etiquetados para entregar los productos funcionando. |
-| TS08 | Informe final | 3 | Como equipo quiero completar los seis capítulos del informe con sus evidencias para la entrega TB2. |
+| TS01 | Pruebas unitarias de los Web Services | Como Developer quiero pruebas unitarias del dominio y de los servicios de aplicación de los cinco bounded contexts para detectar regresiones antes de cada release. | 8 |
+| TS02 | Pruebas de integración y aceptación de los Web Services | Como Developer quiero pruebas de integración de los controladores REST y escenarios de aceptación para verificar los contratos de la API. | 8 |
+| TS03 | Pruebas unitarias de la Web Application | Como Developer quiero pruebas unitarias por bounded context para proteger las reglas de dominio y las vistas de la aplicación. | 5 |
+| TS04 | Entrevistas de validación | Como equipo quiero entrevistar a transportistas y comerciantes MYPE sobre el Landing Page y la aplicación para validar la propuesta con usuarios reales. | 5 |
+| TS05 | Evaluación heurística y mejoras | Como equipo quiero evaluar la experiencia con las heurísticas de Nielsen y corregir los hallazgos para mejorar la usabilidad antes del release final. | 5 |
+| TS06 | Videos About-the-Product y About-the-Team | Como equipo quiero publicar los videos About-the-Product y About-the-Team para presentar el producto y el proceso de trabajo. | 5 |
+| TS07 | Despliegue final y release | Como equipo quiero desplegar la versión final del Landing Page, la Web Application y los Web Services con releases etiquetados para entregar los productos funcionando. | 5 |
+| TS08 | Informe final | Como equipo quiero completar los seis capítulos del informe con sus evidencias para la entrega TB2. | 3 |
 
 Las Technical Stories suman **44 Story Points** y el Product Backlog completo, **242 Story Points**.
 

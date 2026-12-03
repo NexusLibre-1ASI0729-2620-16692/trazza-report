@@ -42,7 +42,13 @@ Los aspectos del Sprint 1 son la implementación del Landing Page, el diseño de
 El objetivo del Sprint 1 fue publicar la primera versión del Landing Page. Las User Stories se descompusieron en tareas de 4 a 8 horas.
  
  
-**URL público del Board:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+**URL público del Board:** [https://trello.com/b/jpAyaxkv/nexuslibre-sprint-backlog-1](https://trello.com/b/jpAyaxkv/nexuslibre-sprint-backlog-1)
+
+**Product Backlog en Jira:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+
+<div align="center">
+  <img src="../assets/images/chapter5/trello/sprint-backlog-1.png" alt="Sprint Backlog 1 en Trello" width="800">
+</div>
  
 | Sprint # | Sprint 1 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -110,6 +116,18 @@ Los gráficos de Contributors muestran las contribuciones semanales de cada inte
   <img src="../assets/images/chapter5/sprint1-commits-landing.png" alt="Trazza-landingPage commits during Sprint 1" width="800">
   <br><br>
   <img src="../assets/images/chapter5/sprint1-commits-report.png" alt="upc-pre-202620-1asi0729-16692-NexusLibre-report commits during Sprint 1" width="800">
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 1" width="800">
+  <p align="center"><em>Contributors de trazza-report en `develop`: 48 commits sin merge durante el Sprint 1. Fabricio Lozano (17), Gabriel Peñaranda (15), Maria Jose Pezo (10), Rodrigo Vite (5) y una cuenta adicional de Gabriel (1).</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-report-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 1" width="800">
+  <p align="center"><em>Network Graph de trazza-report: cada sección del informe se trabajó en su rama `feature/*` y se integró a `develop` mediante Pull Request.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-website-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 1" width="800">
+  <p align="center"><em>Contributors de trazza-website en `main`: 48 commits sin merge. Fabricio Lozano (16), Rodrigo Vite (16), Emanuel Checalla (8), Maria Jose Pezo (6) y Gabriel Peñaranda (2).</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-website-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-website durante el Sprint 1" width="800">
+  <p align="center"><em>Network Graph de trazza-website: ramas `feature/*` por sección de la landing page (configuración, estilos, footer, segmentos, CTA y hero), integradas a `main` y liberadas en `release/v1.0.0`.</em></p>
 </div>
 
 ### 5.2.2. Sprint 2
@@ -151,7 +169,13 @@ En esta sección se presentan los líderes y colaboradores responsables de los p
 
 En esta sección se detallan las User Stories y las tareas seleccionadas para el Sprint 2, cuyo foco fue desplegar la primera versión funcional de la Web Application (Frontend) e implementar las vistas principales de registro, inicio de sesión y gestión de solicitudes básicas.
 
-**URL público del Board:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiODY4YWQ1NTBiM2VkNGYzOTkwZmMxMjY1MWE1MGEwYTciLCJwIjoiaiJ9](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiODY4YWQ1NTBiM2VkNGYzOTkwZmMxMjY1MWE1MGEwYTciLCJwIjoiaiJ9)
+**URL público del Board:** [https://trello.com/b/ImsF3Joq/nexuslibre-sprint-backlog-2](https://trello.com/b/ImsF3Joq/nexuslibre-sprint-backlog-2)
+
+**Product Backlog en Jira:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiODY4YWQ1NTBiM2VkNGYzOTkwZmMxMjY1MWE1MGEwYTciLCJwIjoiaiJ9](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiODY4YWQ1NTBiM2VkNGYzOTkwZmMxMjY1MWE1MGEwYTciLCJwIjoiaiJ9)
+
+<div align="center">
+  <img src="../assets/images/chapter5/trello/sprint-backlog-2.png" alt="Sprint Backlog 2 en Trello" width="800">
+</div>
 
 | Sprint # | Sprint 2 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -228,24 +252,22 @@ En esta sección se presentan las evidencias relacionadas con el despliegue del 
 
 #### 5.2.2.8. Team Collaboration Insights during Sprint
 
-En esta sección se presentan las evidencias de colaboración del equipo durante el Sprint 2, considerando las contribuciones realizadas por cada integrante en los repositorios del proyecto.
+En el Sprint 2 el equipo trabajó en los repositorios `Trazza-webApp` y `Trazza-report`. En `Trazza-webApp` cada vista de la Web Application se trabajó en su rama `feature/*` por bounded context y se integró a `develop`. En `Trazza-report` las secciones del informe se integraron a `develop`. Los commits se cuentan sin merges.
 
-| Team Member | GitHub Username | Repository | Commits | Pull Requests | Main Contribution |
-| :--- | :--- | :--- | :---: | :---: | :--- |
-| Checalla Apaza, Emanuel Renato | Emanuelca135 | Trazza-webApp / Trazza-report | 8 | 2 | Desarrollo del registro de Emprendedor y documentación. |
-| Lozano Quispe, Fabricio Jofred | FabricioZz15 | Trazza-webApp / Trazza-report | 7 | 2 | Interfaz del Dashboard de Transportista y diseño UI. |
-| Pezo Castilla, Maria Jose | Grini913 | Trazza-webApp / Trazza-report | 10 | 3 | Despliegue, estructura base, y Registro de Transportista. |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | Trazza-webApp / Trazza-report | 12 | 3 | Login, ruteo de la aplicación, y resolución de conflictos. |
-| Vite Celis, Rodrigo Matias | rodriznnn | Trazza-webApp / Trazza-report | 7 | 2 | Interfaz del Dashboard de Emprendedor (solicitud de carga). |
-
-Los gráficos de Contributors muestran las contribuciones realizadas por cada integrante durante el Sprint 2.
+Los gráficos de Contributors muestran las contribuciones semanales de cada integrante. Las barras de las semanas del 5 de octubre al 9 de noviembre corresponden al Sprint 2.
 
 <div align="center">
-  <img src="../assets/images/chapter5/github-sprint2-1.jpeg" alt="GitHub Collaboration Sprint 2 - Insights 1" width="800">
+  <img src="../assets/images/chapter5/sprint2-report-contributors.png" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 2" width="800">
+  <p align="center"><em>Contributors de trazza-report en `develop`: 29 commits sin merge durante el Sprint 2. Fabricio Lozano (12), Gabriel Peñaranda (9), Maria Jose Pezo (6) y Rodrigo Vite (2).</em></p>
   <br><br>
-  <img src="../assets/images/chapter5/github-sprint2-2.jpeg" alt="GitHub Collaboration Sprint 2 - Insights 2" width="800">
+  <img src="../assets/images/chapter5/sprint2-report-network-graph.png" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 2" width="800">
+  <p align="center"><em>Network Graph de trazza-report: las secciones del informe se trabajaron en ramas `feature/*` y se integraron a `develop`.</em></p>
   <br><br>
-  <img src="../assets/images/chapter5/github-sprint2-3.jpeg" alt="GitHub Collaboration Sprint 2 - Insights 3" width="800">
+  <img src="../assets/images/chapter5/sprint2-webapp-contributors.png" alt="GitHub Insights, contribuidores de trazza-webapp durante el Sprint 2" width="800">
+  <p align="center"><em>Contributors de trazza-webapp en `develop`: 175 commits sin merge entre el 3 de octubre y el 9 de noviembre. Gabriel Peñaranda (73), Fabricio Lozano (44), Rodrigo Vite (31), Emanuel Checalla (19) y Maria Jose Pezo (8).</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint2-webapp-network-graph.png" alt="GitHub Insights, grafo de ramas de trazza-webapp durante el Sprint 2" width="800">
+  <p align="center"><em>Network Graph de trazza-webapp: ramas `feature/*` por bounded context (IAM, Matchmaking, Execution, Billing y Reputation), integradas a `develop`.</em></p>
 </div>
 
 ### 5.2.3. Sprint 3
@@ -287,7 +309,13 @@ En el Sprint 3 los aspectos corresponden a los bounded contexts de la solución,
 
 El objetivo del Sprint 3 fue contar con una plataforma funcional de punta a punta: Web Services en Java desplegados en AWS y una Web Application en Angular integrada con ellos. Las User Stories del Sprint se agrupan por bounded context.
 
-**URL público del Board:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+**URL público del Board:** [https://trello.com/b/AWYse14w/nexuslibre-sprint-backlog-3](https://trello.com/b/AWYse14w/nexuslibre-sprint-backlog-3)
+
+**Product Backlog en Jira:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+
+<div align="center">
+  <img src="../assets/images/chapter5/trello/sprint-backlog-3.png" alt="Sprint Backlog 3 en Trello" width="800">
+</div>
 
 | Sprint # | Sprint 3 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
