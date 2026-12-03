@@ -115,6 +115,12 @@ En esta sección se registran las entrevistas de validación realizadas con usua
 
 [![Entrevista de validación con Evelyn Caldas](../assets/images/chapter5/validation-interviews/entrevista-5.jpg)](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J)
 
+**Resúmenes de Entrevistas**
+
+*Resumen de entrevista 1 (Segmento 1), Bruno Villena:* Bruno consigue sus servicios publicando en Marketplace, lo que no siempre le genera trabajo. Al elegir un cliente valora por igual el precio y que la persona sea confiable. Calificó la facilidad de uso de Trazza con 5 de 5: la información le pareció muy bien organizada y destacó el mapa con los puntos de recojo y entrega; estimó que en una o dos horas dominaría toda la aplicación. Recomendó agregar filtros de cargas por tipo de camión, peso y zona, y mostrar cuánto ganaría frente al gasto estimado en combustible y peajes. Afirmó que la aplicación le gustó bastante, que la recomendaría a otros transportistas y que empezaría con el plan de monitoreo de 50 USD para luego evaluar un plan mayor.
+
+*Resumen de entrevista 2 (Segmento 1), Luis Jordan López Calle:* Luis explicó con sus propias palabras que Trazza conecta a transportistas que regresan vacíos con emprendedores que necesitan enviar carga en Lima, sin cobrar comisión por flete, lo que confirma que la propuesta de valor del Landing Page se entiende. Lo que más le llamó la atención fue la ausencia de comisión y las cargas compatibles con su ruta. Encontró claros los campos de la ruta de retorno y sugirió autocompletado de direcciones y ventanas de horario flexibles. Para decidir sobre una carga pidió ver distancia o desvío real, peso o volumen, horario, monto, fotos de la carga y la calificación del emprendedor. Le pareció aceptable compartir su ubicación solo durante el viaje y afirmó que usaría Trazza para llenar sus retornos, valorando que centralice el mapa, el seguimiento y el historial en lugar de depender de grupos o contactos.
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 Esta sección presenta la evaluación de la experiencia de usuario de **Trazza** según heurísticas de usabilidad (Nielsen), principios de Inclusive Design y criterios de Arquitectura de Información (Morville), siguiendo la estructura del Anexo D.
