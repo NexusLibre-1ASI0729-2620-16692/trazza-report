@@ -116,6 +116,18 @@ Los gráficos de Contributors muestran las contribuciones semanales de cada inte
   <img src="../assets/images/chapter5/sprint1-commits-landing.png" alt="Trazza-landingPage commits during Sprint 1" width="800">
   <br><br>
   <img src="../assets/images/chapter5/sprint1-commits-report.png" alt="upc-pre-202620-1asi0729-16692-NexusLibre-report commits during Sprint 1" width="800">
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 1" width="800">
+  <p align="center"><em>Contributors de trazza-report en `develop`: 48 commits sin merge durante el Sprint 1. Fabricio Lozano (17), Gabriel Peñaranda (15), Maria Jose Pezo (10), Rodrigo Vite (5) y una cuenta adicional de Gabriel (1).</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-report-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 1" width="800">
+  <p align="center"><em>Network Graph de trazza-report: cada sección del informe se trabajó en su rama `feature/*` y se integró a `develop` mediante Pull Request.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-website-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 1" width="800">
+  <p align="center"><em>Contributors de trazza-website en `main`: 48 commits sin merge. Fabricio Lozano (16), Rodrigo Vite (16), Emanuel Checalla (8), Maria Jose Pezo (6) y Gabriel Peñaranda (2).</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-website-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-website durante el Sprint 1" width="800">
+  <p align="center"><em>Network Graph de trazza-website: ramas `feature/*` por sección de la landing page (configuración, estilos, footer, segmentos, CTA y hero), integradas a `main` y liberadas en `release/v1.0.0`.</em></p>
 </div>
 
 ### 5.2.2. Sprint 2
@@ -240,24 +252,22 @@ En esta sección se presentan las evidencias relacionadas con el despliegue del 
 
 #### 5.2.2.8. Team Collaboration Insights during Sprint
 
-En esta sección se presentan las evidencias de colaboración del equipo durante el Sprint 2, considerando las contribuciones realizadas por cada integrante en los repositorios del proyecto.
+En el Sprint 2 el equipo trabajó en los repositorios `Trazza-webApp` y `Trazza-report`. En `Trazza-webApp` cada vista de la Web Application se trabajó en su rama `feature/*` por bounded context y se integró a `develop`. En `Trazza-report` las secciones del informe se integraron a `develop`. Los commits se cuentan sin merges.
 
-| Team Member | GitHub Username | Repository | Commits | Pull Requests | Main Contribution |
-| :--- | :--- | :--- | :---: | :---: | :--- |
-| Checalla Apaza, Emanuel Renato | Emanuelca135 | Trazza-webApp / Trazza-report | 8 | 2 | Desarrollo del registro de Emprendedor y documentación. |
-| Lozano Quispe, Fabricio Jofred | FabricioZz15 | Trazza-webApp / Trazza-report | 7 | 2 | Interfaz del Dashboard de Transportista y diseño UI. |
-| Pezo Castilla, Maria Jose | Grini913 | Trazza-webApp / Trazza-report | 10 | 3 | Despliegue, estructura base, y Registro de Transportista. |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | Trazza-webApp / Trazza-report | 12 | 3 | Login, ruteo de la aplicación, y resolución de conflictos. |
-| Vite Celis, Rodrigo Matias | rodriznnn | Trazza-webApp / Trazza-report | 7 | 2 | Interfaz del Dashboard de Emprendedor (solicitud de carga). |
-
-Los gráficos de Contributors muestran las contribuciones realizadas por cada integrante durante el Sprint 2.
+Los gráficos de Contributors muestran las contribuciones semanales de cada integrante. Las barras de las semanas del 5 de octubre al 9 de noviembre corresponden al Sprint 2.
 
 <div align="center">
-  <img src="../assets/images/chapter5/github-sprint2-1.jpeg" alt="GitHub Collaboration Sprint 2 - Insights 1" width="800">
+  <img src="../assets/images/chapter5/sprint2-report-contributors.png" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 2" width="800">
+  <p align="center"><em>Contributors de trazza-report en `develop`: 29 commits sin merge durante el Sprint 2. Fabricio Lozano (12), Gabriel Peñaranda (9), Maria Jose Pezo (6) y Rodrigo Vite (2).</em></p>
   <br><br>
-  <img src="../assets/images/chapter5/github-sprint2-2.jpeg" alt="GitHub Collaboration Sprint 2 - Insights 2" width="800">
+  <img src="../assets/images/chapter5/sprint2-report-network-graph.png" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 2" width="800">
+  <p align="center"><em>Network Graph de trazza-report: las secciones del informe se trabajaron en ramas `feature/*` y se integraron a `develop`.</em></p>
   <br><br>
-  <img src="../assets/images/chapter5/github-sprint2-3.jpeg" alt="GitHub Collaboration Sprint 2 - Insights 3" width="800">
+  <img src="../assets/images/chapter5/sprint2-webapp-contributors.png" alt="GitHub Insights, contribuidores de trazza-webapp durante el Sprint 2" width="800">
+  <p align="center"><em>Contributors de trazza-webapp en `develop`: 175 commits sin merge entre el 3 de octubre y el 9 de noviembre. Gabriel Peñaranda (73), Fabricio Lozano (44), Rodrigo Vite (31), Emanuel Checalla (19) y Maria Jose Pezo (8).</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint2-webapp-network-graph.png" alt="GitHub Insights, grafo de ramas de trazza-webapp durante el Sprint 2" width="800">
+  <p align="center"><em>Network Graph de trazza-webapp: ramas `feature/*` por bounded context (IAM, Matchmaking, Execution, Billing y Reputation), integradas a `develop`.</em></p>
 </div>
 
 ### 5.2.3. Sprint 3
@@ -273,7 +283,7 @@ En el Sprint Planning 3 el equipo revisó lo alcanzado en el Sprint 2, definió 
 | **Sprint Planning Background** | |
 | Date | 14/11/2026 |
 | Time | 05:00 p.m. |
-| Location | |
+| Location | Modalidad Remota a través de la plataforma Discord |
 | Prepared By | Peñaranda Caldas, Gabriel Augusto |
 | Attendees (to planning meeting) | Checalla Apaza, Emanuel Renato / Lozano Quispe, Fabricio Jofred / Pezo Castilla, Maria Jose / Peñaranda Caldas, Gabriel Augusto / Vite Celis, Rodrigo Matias |
 | Sprint 2 Review Summary | En el Sprint 2 se publicó en AWS Amplify la primera versión funcional del frontend de Trazza, con las vistas de registro, inicio de sesión y los dashboards del transportista y del emprendedor. La aplicación consumía datos de un servidor simulado (json-server), por lo que los flujos aún no se conectaban con un backend real ni persistían información. Como mejora, se acordó implementar los Web Services y conectar la aplicación a ellos para cubrir el flujo completo de un envío. |
