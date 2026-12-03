@@ -12,7 +12,7 @@ Los diagramas se elaboraron con PlantUML (diagram-as-code) para los dos producto
 
 #### Web Application
 
-Desarrollada con Vue 3 y organizada en las capas Domain, Infrastructure, Application y Presentation.
+Desarrollada con Angular 22 y TypeScript, y organizada en las capas Domain, Infrastructure, Application y Presentation. En la capa Application, cada bounded context tiene stores que manejan el estado con signals de Angular.
 
 **Diagrama general**
 
@@ -62,7 +62,7 @@ Modela Plan, Subscription, FreightSettlement y CancellationCompensation. Billing
 
 #### Web Service
 
-Desarrollado con ASP.NET Core. Los diagramas muestran las clases e interfaces principales de las capas Domain, Application e Interfaces: agregados, entidades, objetos de valor, enumeraciones, repositorios, servicios y controllers. Por legibilidad no se incluyen DTOs, comandos, consultas, eventos ni clases de infraestructura.
+Desarrollado con Java 21 y Spring Boot. Los diagramas muestran las clases e interfaces principales de las capas Domain, Infrastructure e Interfaces: agregados, entidades, objetos de valor, enumeraciones, servicios de dominio, repositorios JPA y controllers REST. Por legibilidad no se incluyen recursos, comandos, consultas, assemblers ni clases de configuración.
 
 **Diagrama general**
 
