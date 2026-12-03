@@ -5,7 +5,7 @@
 En esta sección se define, por cada segmento objetivo, cómo se realizarán las entrevistas de validación de **Trazza**: qué elementos se muestran al entrevistado (Landing Page y aplicación web), qué user flows se recorren y qué preguntas se formulan. Las entrevistas buscan comprobar si la propuesta resuelve el problema de los fletes de retorno vacíos en Lima y si el diseño es comprensible, útil y confiable para cada segmento.
 
 #### Estructura de cada sesión
- 
+
 | Bloque | Tiempo | Contenido |
 |---|---|---|
 | 1. Introducción | 3 min | Presentación, objetivo y consentimiento. Se aclara que se evalúa el producto, no a la persona. |
@@ -14,30 +14,30 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
 | 4. Cierre | 3 a 5 min | Preguntas finales y agradecimiento. |
  
 ---
- 
+
 #### Segmento 1: Transportistas de carga terrestre (Carrier)
- 
+
 **Persona de referencia:** Juan David Ramos.
 **Perfil del entrevistado:** transportista independiente o dueño de una flota pequeña que opera en Lima y regresa con el vehículo vacío tras una entrega.
- 
+
 ##### Elementos a validar
- 
+
 | Elemento | Qué se muestra | Qué se quiere comprobar |
 |---|---|---|
 | **Landing Page** | Inicio, Cómo funciona, Beneficios, Testimonios y el CTA "Soy transportista" | Que entienda en pocos segundos qué es Trazza, qué gana y que no se cobra comisión por flete. |
 | **Web Application (Carrier)** | Sign up e inicio de sesión, Dashboard, Publish return route, Load Suggestions, Load Detail and Offer, Active Trip, Rate Merchant, Trip History, My Vehicles | Que pueda completar los flujos sin ayuda, entienda los términos y confíe en la información mostrada. |
- 
+
 ##### User flows a validar
- 
+
 | Flujo | User Goal | Recorrido que debe realizar el entrevistado |
 |---|---|---|
 | **UF-C1. Acceder a la plataforma** | UG0 | Landing Page → "Soy transportista" → registro con DNI → Dashboard. |
 | **UF-C2. Publicar una ruta de retorno y asegurar una carga** | UG1 | Dashboard → Publish return route → completar origen, destino, horario, vehículo y capacidad → ver cargas sugeridas → abrir una carga → aceptar o contraofertar. |
 | **UF-C3. Ejecutar un viaje** | UG2 | Active Trip → Confirm pickup → viaje en tránsito → Confirm delivery → calificar al emprendedor. |
 | **UF-C4. Registrar un vehículo** | UG5 | My Vehicles → registrar vehículo con placa y capacidad. |
- 
+
 ##### Guion de preguntas (8)
- 
+
 | # | Bloque | Pregunta | Qué valida |
 |---|---|---|---|
 | 1 | Landing Page | Después de ver esta página, ¿con sus palabras qué hace Trazza y para quién es? | Claridad de la propuesta de valor. |
@@ -50,19 +50,19 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
 | 8 | Valor y adopción | Si estuviera disponible hoy, ¿la usaría para sus viajes de retorno? ¿En qué se parece o se diferencia de cómo consigue carga actualmente? | Intención de uso frente a la alternativa actual (contactos y WhatsApp). |
 
 #### Segmento 2: Pequeños y medianos emprendedores (Merchant)
- 
+
 **Persona de referencia:** Valeria Torres.
 **Perfil del entrevistado:** dueño o encargado de una MYPE en Lima que envía mercadería a clientes y hoy coordina el transporte de forma manual.
- 
+
 ##### Elementos a validar
- 
+
 | Elemento | Qué se muestra | Qué se quiere comprobar |
 |---|---|---|
 | **Landing Page** | Inicio, Cómo funciona, Beneficios, Tabla comparativa, Testimonios y el CTA "Soy comerciante" | Que entienda cómo encontrar transporte económico y seguro, y por qué Trazza es distinto a lo que usa hoy. |
 | **Web Application (Merchant)** | Sign up e inicio de sesión, Dashboard, New freight request, Find Carriers, Offers, Shipment Tracking, Confirm Delivery, Report Incident, Rate Carrier, Plan & Billing | Que pueda solicitar un flete, elegir un transportista, seguir el envío y confirmar la entrega sin ayuda. |
- 
+
 ##### User flows a validar
- 
+
 | Flujo | User Goal | Recorrido que debe realizar el entrevistado |
 |---|---|---|
 | **UF-M1. Acceder a la plataforma** | UG0 | Landing Page → "Soy comerciante" → registro con RUC → Dashboard. |
@@ -70,9 +70,9 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
 | **UF-M3. Seguir un envío y confirmar la entrega** | UG4 | Shipment Tracking → revisar ubicación y alerta de desvío → confirmar entrega → calificar al transportista. |
 | **UF-M4. Reportar una incidencia** | UG4 | Confirm Delivery → "No, report an incident" → completar tipo, descripción y fotos. |
 | **UF-M5. Revisar el plan de suscripción** | UG5 | Plan & Billing → revisar plan actual y opción de mejorar a Pro. |
- 
+
 ##### Guion de preguntas (8)
- 
+
 | # | Bloque | Pregunta | Qué valida |
 |---|---|---|---|
 | 1 | Landing Page | Después de ver esta página, ¿con sus palabras qué le ofrece Trazza a su negocio? | Claridad de la propuesta de valor. |
@@ -83,9 +83,11 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
 | 6 | Ofertas | ¿Le resultó claro el estado de cada oferta (aceptada, contraoferta, pendiente) y cómo confirmar al elegido? ¿Qué pasaría en su negocio si se cierra el acuerdo por la plataforma, pero el pago se hace por fuera? | Claridad de la negociación y aceptación de un modelo sin pagos dentro de Trazza (UF-M2). |
 | 7 | Seguimiento | Viendo el seguimiento del envío, ¿entiende dónde está su mercadería y qué significa la alerta de desvío? ¿Qué haría si algo sale mal? | Visibilidad del estado, alertas e incidencias (UF-M3 y UF-M4). |
 | 8 | Valor y adopción | Si estuviera disponible hoy, ¿la usaría para sus envíos? ¿Pagaría una suscripción mensual por esto? | Intención de uso y disposición a pagar el plan (UF-M5). |
- 
+
 
 ### 5.3.2. Registro de Entrevistas
+
+En esta sección se registran las entrevistas de validación realizadas con usuarios de cada segmento objetivo, siguiendo el guion de la sección 5.3.1. Las sesiones las realizó el mismo equipo sobre el mismo producto Trazza, con los mismos segmentos, user flows y guion de preguntas, y se utilizan aquí como evidencia de validación. Cada entrevistado revisó el Landing Page y la Web Application desplegada al momento de la sesión y luego respondió las preguntas del guion. Las sesiones se encuentran en un único video publicado en Microsoft Stream; las columnas Inicio y Duración indican el tramo de cada entrevista dentro de ese video.
 
 ### 5.3.3. Evaluaciones según heurísticas
 
