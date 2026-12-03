@@ -28,3 +28,10 @@ En esta sección se presenta el Video About-the-Product de Trazza, dirigido a lo
 **Cuadro representativo del video:**
 
 ![Cuadro representativo del video About-the-Product](../assets/images/chapter5/about-the-product-frame.png)
+
+**Testimonios de usuarios entrevistados**
+
+Estas son opiniones positivas de dos personas que participaron en las entrevistas de validación de la sección 5.3.2, una por cada segmento objetivo. Los videos de esas entrevistas están en el video de validación publicado en Microsoft Stream.
+
+- **Segmento Merchant: Evelyn Caldas (48 años, Ate).** Evelyn, emprendedora que comercializa joyas, bisutería y cremas, completó todo el flujo en Trazza y dijo que le sorprendió gratamente poder seguir el recorrido del vehículo en el mapa. Valoró especialmente la seguridad: saber quién recoge su producto le quita el miedo a ser estafada. Afirmó que la aplicación es sencilla y amigable, que la recomendaría a otras personas que envían mercadería y que seguirá usándola. Entrevista completa (inicio 18:39, duración 05:05): https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J
+- **Segmento Carrier: Bruno Villena (24 años, Ate).** Bruno, transportista independiente, calificó la facilidad de uso de Trazza con 5 de 5 y destacó la información bien organizada y el mapa con los puntos de recojo y entrega. Dijo que la aplicación le gustó bastante, que la recomendaría a otros transportistas y que empezaría con el plan de monitoreo. Entrevista completa (inicio 00:00, duración 05:00): https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J
