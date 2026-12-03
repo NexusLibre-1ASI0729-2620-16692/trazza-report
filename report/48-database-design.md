@@ -1,6 +1,6 @@
 ## 4.8. Database Design
 
-El diseño de base de datos de Trazza define la estructura utilizada para almacenar y relacionar la información generada por los principales procesos de la plataforma. La base de datos se encuentra organizada de acuerdo con los Bounded Contexts identificados mediante Domain-Driven Design (DDD), permitiendo mantener una separación lógica entre las responsabilidades de cada dominio.
+El diseño de base de datos de Trazza define la estructura utilizada para almacenar y relacionar la información generada por los principales procesos de la plataforma. La base de datos se organiza de acuerdo con los Bounded Contexts identificados mediante Domain-Driven Design (DDD), lo que permite mantener una separación lógica entre las responsabilidades de cada dominio.
 
 Para la persistencia de la información se utiliza MySQL 8. El modelo considera las entidades que requieren almacenamiento permanente, sus claves primarias y foráneas, restricciones de unicidad e índices necesarios para mantener la integridad y facilitar la consulta de los datos. Las ubicaciones geográficas (rutas, solicitudes, seguimiento y direcciones guardadas) se almacenan en columnas espaciales de tipo `POINT` con SRID 4326, mientras que los datos personales sensibles, como el DNI y el teléfono, se guardan cifrados.
 
@@ -30,7 +30,7 @@ Dependiendo del rol, un usuario dispone de un registro en `carrier_profiles` o e
 
 **2. Matchmaking & Routing**
 
-El Bounded Context **Matchmaking & Routing** almacena la información relacionada con la publicación de rutas de retorno, las solicitudes de envío y el proceso de negociación entre transportistas y emprendedores.
+El Bounded Context **Matchmaking & Routing** almacena la publicación de rutas de retorno, las solicitudes de envío y la negociación entre transportistas y emprendedores. La tabla `return_routes` registra las rutas que publica un transportista, con el vehículo y el conductor asignados, el origen, el destino, la fecha de salida y la cantidad máxima de envíos. La tabla `shipment_requests` guarda las solicitudes de transporte de los emprendedores, con la carga (peso y volumen), los puntos de recojo y entrega, y la ventana horaria de recojo.
 
 La tabla `return_routes` registra las rutas publicadas por los transportistas, con su origen, destino, fecha de salida y cantidad máxima de envíos, junto con el vehículo y, opcionalmente, el conductor asignado. Por su parte, `shipment_requests` almacena las solicitudes de transporte realizadas por los emprendedores, incluyendo la descripción, el peso y el volumen de la carga, los puntos de recojo y entrega, la ventana de recojo y, de ser el caso, el motivo de cancelación.
 
@@ -40,7 +40,7 @@ La relación entre una solicitud de envío y una ruta disponible se representa m
 
 **3. Service Execution & Monitoring**
 
-El Bounded Context **Service Execution & Monitoring** almacena la información correspondiente a la ejecución y seguimiento de los servicios logísticos que han sido acordados entre los usuarios.
+El Bounded Context **Service Execution & Monitoring** almacena la ejecución y el seguimiento de los servicios acordados. La tabla `trips` representa el viaje generado a partir de una propuesta aceptada: guarda la tarifa acordada, el estado, el conductor asignado y los momentos de recojo, entrega, confirmación o cancelación. Cada cambio de estado se registra en `trip_status_history`.
 
 La tabla `trips` representa el viaje logístico generado a partir de una propuesta aceptada, por lo que mantiene una relación uno a uno con `match_proposals`. Cada viaje registra la tarifa acordada, su estado, el conductor asignado, los momentos de recojo, entrega y confirmación, la distancia total recorrida y, en caso de cancelación, quién la realizó y el motivo. Los cambios de estado quedan registrados en `trip_status_history`.
 
@@ -52,7 +52,7 @@ Durante la ejecución del servicio, `tracking_points` almacena los puntos de geo
 
 El Bounded Context **Loyalty & Reputation** gestiona la información utilizada para construir la reputación de los usuarios y el programa de lealtad dentro de Trazza.
 
-La tabla `ratings` registra las calificaciones realizadas después de un viaje, identificando el servicio asociado, el usuario que realiza la calificación y el usuario evaluado. También almacena la puntuación, el comentario y la fecha en que fue registrada.
+La tabla `loyalty_point_entries` registra los puntos de fidelidad de cada usuario, con su motivo (viaje completado, calificación realizada, canje o ajuste) y, cuando corresponde, el viaje asociado. El promedio de calificaciones, la cantidad de evaluaciones y el saldo de puntos se calculan a partir de estos registros, sin duplicarlos en tablas adicionales.
 
 Cada usuario puede realizar como máximo una calificación por viaje, lo cual se garantiza mediante una restricción de unicidad sobre (`trip_id`, `rater_user_id`). Los valores correspondientes al promedio de calificaciones y a la cantidad de evaluaciones son calculados a partir de los registros existentes en `ratings`, permitiendo construir el `ReputationSummary` utilizado por la aplicación sin duplicar esta información en una tabla independiente.
 

@@ -63,11 +63,11 @@ En el Sprint 1 se creó el repositorio del Landing Page y se implementó su prim
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | NexusLibre-1ASI0729-2620-16692/Trazza-landingPage | main | f5ef775 | first commit | - | 2026-09-11 |
 | NexusLibre-1ASI0729-2620-16692/Trazza-landingPage | main | 27773c4 | feat: creando nuevo repositorio debido a los errores del anterior | - | 2026-09-18 |
-| NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report | feature/43-landing-page-ui-design | 11323a7 | docs(landing): add landing wireframes images | - | 2026-09-18 |
-| NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report | feature/43-landing-page-ui-design | be862b6 | docs(landing): add landing mock ups desk images | - | 2026-09-18 |
-| NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report | feature/43-landing-page-ui-design | a05df02 | docs(chapter4): add landing page ui design desktop wireframes and mockups descriptions | - | 2026-09-18 |
-| NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report | feature/51-software-configuration-management | 78675b9 | doc(5.1): add complete content for software configuration management | - | 2026-09-18 |
-| NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report | feature/52-landing-page-services-applications-implementation | 84eb2d8 | doc(5.2): populate sprint 1 implementation and evidence sections | - | 2026-09-18 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-report | feature/43-landing-page-ui-design | 11323a7 | docs(landing): add landing wireframes images | - | 2026-09-18 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-report | feature/43-landing-page-ui-design | be862b6 | docs(landing): add landing mock ups desk images | - | 2026-09-18 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-report | feature/43-landing-page-ui-design | a05df02 | docs(chapter4): add landing page ui design desktop wireframes and mockups descriptions | - | 2026-09-18 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-report | feature/51-software-configuration-management | 78675b9 | doc(5.1): add complete content for software configuration management | - | 2026-09-18 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-report | feature/52-landing-page-services-applications-implementation | 84eb2d8 | doc(5.2): populate sprint 1 implementation and evidence sections | - | 2026-09-18 |
  
 #### 5.2.1.5. Execution Evidence for Sprint Review
  
@@ -81,7 +81,7 @@ Al cierre del Sprint 1, el Landing Page quedó publicado en una URL pública. Pr
   <img src="../assets/images/landingimplementada3.jpeg" alt="Landing Page v1 - Testimonials and footer" width="800">
 </div>
 
-**Video de navegación del Sprint 1:** [upc-pre-202620-1asi0730-8084-StackRoot-productnavigation-sprint-1.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQAHwNmBh-BrSIywebxTh1XRAXSQ67CxwXjsw4F17WnJ3nQ?e=dc5eL3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+**Video de navegación del Sprint 1:** [upc-pre-202620-1asi0729-16692-NexusLibre-productnavigation-sprint-1.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQAHwNmBh-BrSIywebxTh1XRAXSQ67CxwXjsw4F17WnJ3nQ?e=dc5eL3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
  
 #### 5.2.1.6. Services Documentation Evidence for Sprint Review
  
@@ -98,7 +98,7 @@ En el Sprint 1 se creó la aplicación en AWS Amplify Hosting y se conectó con 
 </div>
 #### 5.2.1.8. Team Collaboration Insights during Sprint
  
-En el Sprint 1 el equipo trabajó en dos repositorios. En `Trazza-landingPage` se registraron 2 commits: Pezo Castilla, Maria Jose (estructura inicial) y Peñaranda Caldas, Gabriel Augusto (primera versión completa), ambos directamente en `main`. En `upc-pre-202620-1asi0729-16692-NexusLibre-report` cada sección del informe se trabajó en su rama `feature/*` y se integró a `develop` mediante Pull Requests, con commits de los cinco integrantes.
+En el Sprint 1 el equipo trabajó en dos repositorios. En `Trazza-landingPage` se registraron 2 commits: Pezo Castilla, Maria Jose (estructura inicial) y Peñaranda Caldas, Gabriel Augusto (primera versión completa), ambos directamente en `main`. En `Trazza-report` cada sección del informe se trabajó en su rama `feature/*` y se integró a `develop` mediante Pull Requests, con commits de los cinco integrantes.
  
 Los gráficos de Contributors muestran las contribuciones semanales de cada integrante. Las barras de las semanas del 7 y 14 de septiembre corresponden al Sprint 1.
  
@@ -171,11 +171,16 @@ En esta sección se presentan las evidencias de desarrollo correspondientes al S
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | main | 8a1f2c3 | feat: init angular project structure | - | 2026-10-02 |
-| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | develop | 3b9c8d1 | feat: implement register and login forms | - | 2026-10-03 |
-| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | develop | d4e7a5b | feat: create base dashboard components | - | 2026-10-04 |
-| NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report | feature/cap5-sprint2 | c710b44 | docs: add part of sprint 2 documentation | - | 2026-10-05 |
-| NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report | develop | fde8d18 | Merge branch 'feature/chepter4-Diagramsv2' into develop | - | 2026-10-05 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/matchmaking-routing | 5c634ea | feat(matchmaking): add offer list view | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/matchmaking-routing | b284b81 | feat(matchmaking): add matchmaking routes | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/loyalty-reputation | e5149cf | feat(reputation): add rating dialog | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/service-execution-monitoring | 1bfcf78 | feat(execution): validate active shipment actions | - | 2026-10-08 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | develop | 7775dc6 | feat(billing): add BillingApi HTTP service | - | 2026-10-08 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-webApp | feature/iam-profiles | 3b4605d | feat(iam): add vehicle list, card and form components | - | 2026-10-08 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-landingPage | feature/hero-section | 6faf336 | feat(hero): add call-to-action buttons and trust chips | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-landingPage | develop | d5a92ef | feat: redirect all auth actions to external web application and fix asset paths | - | 2026-10-08 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-report | feature/51-software-configuration-management | 01472c6 | docs(chapter 5): updating software configuration management | - | 2026-10-07 |
+| NexusLibre-1ASI0729-2620-16692/Trazza-report | develop | 16e4ea0 | doc: update deployment urls for web app and landing page | - | 2026-10-08 |
 
 #### 5.2.2.5. Execution Evidence for Sprint Review
 
@@ -213,6 +218,7 @@ En esta sección se presentan las evidencias relacionadas con el despliegue del 
 | :--- | :--- | :--- | :--- | :--- |
 | Frontend Web App | AWS Amplify | Trazza-webApp / main | https://main.d11tospvoprjej.amplifyapp.com | Active |
 | Landing Page v2 | AWS Amplify | Trazza-landingPage / main | https://main.dop9j8vefsnfj.amplifyapp.com | Active |
+| Fake API (json-server) | AWS EC2 | Trazza-webApp / main (carpeta `server`) | https://trazza-api2.duckdns.org/api/v1 | Active |
 
 **URL de despliegue (Web App):** https://main.d11tospvoprjej.amplifyapp.com
 
@@ -226,11 +232,11 @@ En esta sección se presentan las evidencias de colaboración del equipo durante
 
 | Team Member | GitHub Username | Repository | Commits | Pull Requests | Main Contribution |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| Checalla Apaza, Emanuel Renato | Emanuelca135 | Trazza-webApp / upc-pre-202620-1asi0729-16692-NexusLibre-report | 8 | 2 | Desarrollo del registro de Emprendedor y documentación. |
-| Lozano Quispe, Fabricio Jofred | FabricioZz15 | Trazza-webApp / upc-pre-202620-1asi0729-16692-NexusLibre-report | 7 | 2 | Interfaz del Dashboard de Transportista y diseño UI. |
-| Pezo Castilla, Maria Jose | Grini913 | Trazza-webApp / upc-pre-202620-1asi0729-16692-NexusLibre-report | 10 | 3 | Despliegue, estructura base, y Registro de Transportista. |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | Trazza-webApp / upc-pre-202620-1asi0729-16692-NexusLibre-report | 12 | 3 | Login, ruteo de la aplicación, y resolución de conflictos. |
-| Vite Celis, Rodrigo Matias | rodriznnn | Trazza-webApp / upc-pre-202620-1asi0729-16692-NexusLibre-report | 7 | 2 | Interfaz del Dashboard de Emprendedor (solicitud de carga). |
+| Checalla Apaza, Emanuel Renato | Emanuelca135 | Trazza-webApp / Trazza-report | 8 | 2 | Desarrollo del registro de Emprendedor y documentación. |
+| Lozano Quispe, Fabricio Jofred | FabricioZz15 | Trazza-webApp / Trazza-report | 7 | 2 | Interfaz del Dashboard de Transportista y diseño UI. |
+| Pezo Castilla, Maria Jose | Grini913 | Trazza-webApp / Trazza-report | 10 | 3 | Despliegue, estructura base, y Registro de Transportista. |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | Trazza-webApp / Trazza-report | 12 | 3 | Login, ruteo de la aplicación, y resolución de conflictos. |
+| Vite Celis, Rodrigo Matias | rodriznnn | Trazza-webApp / Trazza-report | 7 | 2 | Interfaz del Dashboard de Emprendedor (solicitud de carga). |
 
 Los gráficos de Contributors muestran las contribuciones realizadas por cada integrante durante el Sprint 2.
 

@@ -64,14 +64,15 @@ A continuación se presentan los productos de software que utiliza el equipo, ag
 | Swagger UI (OpenAPI Specification) | Documentación y prueba manual de los endpoints de la RESTful API, integrada en Spring Boot mediante springdoc-openapi. | Librería | [https://swagger.io/tools/swagger-ui/](https://swagger.io/tools/swagger-ui/) |
 | Chrome DevTools | Pruebas de responsive design (Desktop 1280 px / Mobile 390 px), revisión de atributos ARIA y depuración de llamadas HTTP. | Desktop | [https://developer.chrome.com/docs/devtools](https://developer.chrome.com/docs/devtools) |
 | Lighthouse | Auditoría de accesibilidad, rendimiento y SEO del Landing Page y la Web Application. | Desktop | [https://developer.chrome.com/docs/lighthouse](https://developer.chrome.com/docs/lighthouse) |
-| Jasmine + Karma | Pruebas unitarias de la Frontend Web Application (por ejemplo, `route-matching.service.spec.ts`). | Librería | [https://angular.dev/guide/testing](https://angular.dev/guide/testing) |
-| JUnit 5 | Pruebas unitarias y de integración de la RESTful API en Spring Boot. | Librería | [https://junit.org/junit5/](https://junit.org/junit5/) |
+| Jasmine + Karma | Pruebas unitarias de la Frontend Web Application: 94 pruebas en 18 archivos `*.spec.ts`. | Librería | [https://angular.dev/guide/testing](https://angular.dev/guide/testing) |
+| JUnit 5 | Pruebas de los Web Services en Spring Boot (`./mvnw test`). En el Sprint 4 se amplían con pruebas unitarias y de integración. | Librería | [https://junit.org/junit5/](https://junit.org/junit5/) |
 
 #### Software Deployment
 
 | Producto | Propósito en el proyecto | Tipo | Ruta |
 | :--- | :--- | :--- | :--- |
 | AWS Amplify Hosting | Publicación del Landing Page y de la Frontend Web Application mediante despliegue manual del build de cada repositorio. | SaaS (Cloud) | [https://aws.amazon.com/amplify/hosting/](https://aws.amazon.com/amplify/hosting/) |
+| EC2 | Publicación temporal del Fake API (json-server) consumido por la primera versión de la Web Application. | SaaS (Cloud) | [https://aws.amazon.com/ec2/](https://aws.amazon.com/ec2/) |
 | Amazon EC2 + Amazon CloudFront | Ejecución de la RESTful API en Spring Boot y su publicación por HTTPS. | SaaS (Cloud) | [https://aws.amazon.com/ec2/](https://aws.amazon.com/ec2/) |
 | Amazon RDS for MySQL | Base de datos `trazza_java` de los Web Services. | SaaS (Cloud) | [https://aws.amazon.com/rds/mysql/](https://aws.amazon.com/rds/mysql/) |
 | AWS Systems Manager | Administración de la instancia EC2 sin SSH (Session Manager) y almacenamiento cifrado de credenciales (Parameter Store). | SaaS (Cloud) | [https://aws.amazon.com/systems-manager/](https://aws.amazon.com/systems-manager/) |
@@ -110,11 +111,13 @@ El equipo aplica el modelo de ramificación GitFlow propuesto por Vincent Driess
 
 | Tipo | Se crea desde | Se integra en | Convención de nombre | Ejemplos |
 | :--- | :--- | :--- | :--- | :--- |
-| Feature | `develop` | `develop` | `feature/<nombre-del-aspecto>` en kebab-case e inglés: el bounded context en la Web Application o la sección en el Landing Page. | `feature/matchmaking-routing`, `feature/loyalty-reputation`, `feature/hero-section` |
-| Release | `develop` | `main` y `develop` | `release/v<MAJOR>.<MINOR>.<PATCH>` | `release/v1.1.0`, `release/v0.1.0` |
-| Hotfix | `main` | `main` y `develop` | `hotfix/v<MAJOR>.<MINOR>.<PATCH>-<short-description>` | `hotfix/v1.1.1-mobile-menu-overflow` |
+| Feature | `develop` | `develop` | `feature/<nombre-del-aspecto>` en kebab-case e inglés: el bounded context en la Web Application o la sección en el Landing Page. | `feature/matchmaking-routing`, `feature/loyalty-reputation`, `feature/service-execution-monitoring`, `feature/hero-section` |
+| Release | `develop` | `main` y `develop` | `release/v<MAJOR>.<MINOR>.<PATCH>` | `release/v1.1.0` (trazza-website), `release/3.0` (trazza-report) |
+| Hotfix | `main` | `main` y `develop` | `hotfix/v<MAJOR>.<MINOR>.<PATCH>-<short-description>` | `hotfix/1.0.1` (trazza-webservice) |
 
 En el repositorio del informe se aplica la misma estrategia: cada sección del informe se trabaja en una rama `feature/<número-de-sección>-<nombre>` (por ejemplo `feature/44-web-applications-ux-ui-design` o `feature/51-software-configuration-management`) y se integra a `develop` mediante Pull Request.
+
+Todos los cambios se integran en `develop` mediante Pull Requests que se fusionan con un merge commit; `main` solo recibe los releases. Los commits de cada Pull Request quedan visibles en el historial de `develop`, que es la rama por defecto de `trazza-report`, `trazza-website` y `trazza-webapp`.
 
 #### Semantic Versioning
 
@@ -124,7 +127,7 @@ Los releases de cada producto se nombran con Semantic Versioning 2.0.0 (`MAJOR.M
 * **MINOR**: nuevas funcionalidades compatibles con la versión anterior.
 * **PATCH**: corrección de errores que no altera la funcionalidad.
 
-Mientras la Web Application y la RESTful API estén en desarrollo inicial se usa la serie `0.y.z`; la versión `1.0.0` se reserva para el primer release completo con los Web Services integrados.
+La versión `1.0.0` de cada producto marca su primer release completo. La siguiente tabla lista los releases etiquetados en cada repositorio; los releases del Sprint 4 se agregan al cerrar el Sprint.
 
 | Producto | Versión | Entrega | Alcance |
 | :--- | :--- | :--- | :--- |
@@ -157,12 +160,15 @@ Los mensajes de commit siguen la especificación Conventional Commits 1.0.0, con
 | `test` | Creación o modificación de pruebas. |
 | `chore` | Configuración, dependencias o tareas de mantenimiento. |
 
+En la práctica el equipo escribe los commits solo con la línea de asunto: 617 de los 624 commits sin merge de los cuatro repositorios no tienen cuerpo.
+
 Ejemplos tomados del historial del proyecto:
 
-* `feat(matchmaking): add route-matching domain service` (Trazza-webApp)
-* `test(matchmaking): add route-matching service unit tests` (Trazza-webApp)
-* `feat(i18n): add language engine and base translations` (Trazza-landingPage)
-* `style(header): add responsive navigation styles` (Trazza-landingPage)
+* `test(execution): add trip list spec` (trazza-webapp)
+* `feat(execution): validate active shipment actions` (trazza-webapp)
+* `feat(config): add datasource and jpa settings` (trazza-webservice)
+* `feat(hero): add call-to-action buttons and trust chips` (trazza-website)
+* `docs(chapter 5): update software configuration management` (trazza-report)
 
 ### 5.1.3. Source Code Style Guide & Conventions
 
@@ -261,6 +267,13 @@ En los Sprints 1 y 2 la Web Application consumía un Fake API con json-server; d
 | `</^[^.]+$\|\.(?!(css\|gif\|ico\|jpg\|js\|png\|txt\|svg\|woff\|woff2\|ttf\|map\|json\|webp)$)([^.]+$)/>` | `/index.html` | `200 (Rewrite)` |
 
 5. Registrar la URL de Amplify en `CORS_ALLOWED_ORIGINS` de los Web Services para que el navegador permita las llamadas a la API.
+
+#### Fake API (AWS EC2)
+
+1. Aprovisionar una instancia AWS EC2 con Node.js y clonar el repositorio `Trazza-webApp`.
+2. Desde la carpeta `server`, ejecutar `json-server --watch db.json --routes routes.json` (script `start.sh`) en el puerto `3000`. El archivo `routes.json` agrega el prefijo `/api/v1`.
+3. Configurar Nginx como proxy inverso hacia el puerto `3000` y asociar el dominio `trazza-api2.duckdns.org` a la IP pública de la instancia, con certificado HTTPS para que la Web Application desplegada en Amplify pueda consumir el API sin contenido mixto.
+4. Registrar la URL `https://trazza-api2.duckdns.org/api/v1` en la propiedad `platformProviderApiBaseUrl` de `src/environments/environment.ts`.
 
 #### Landing Page (AWS Amplify Hosting)
 

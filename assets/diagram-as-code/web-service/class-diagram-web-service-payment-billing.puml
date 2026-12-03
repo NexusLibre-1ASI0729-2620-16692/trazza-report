@@ -1,0 +1,269 @@
+@startuml
+title Trazza - Class Diagram (Web Service, Payment & Billing)
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "Payment & Billing Bounded Context" as billing {
+  class CancellationCompensation <<aggregate root>> {
+      - tripId: Long
+      - amount: BigDecimal
+      - currency: String
+      - status: CompensationStatus
+      - createdAt: Instant
+      - settledAt: Instant
+      + isOpen(): boolean
+      + confirmPaid(now: Instant): void
+      + waive(now: Instant): void
+      + dispute(): void
+  }
+
+  class FreightSettlement <<aggregate root>> {
+      - tripId: Long
+      - amount: BigDecimal
+      - currency: String
+      - merchantMarkedPaidAt: Instant
+      - carrierConfirmedAt: Instant
+      - externalReference: String
+      + status(): SettlementStatus
+      + markPaid(reference: String, now: Instant): void
+      + confirmReceived(now: Instant): void
+  }
+
+  class Plan <<aggregate root>> {
+      - id: Integer
+      - code: String
+      - name: String
+      - monitoringType: MonitoringType
+      - pricingUnit: PricingUnit
+      - price: BigDecimal
+      - currency: String
+      - billingPeriod: BillingPeriod
+      - minVehicles: int
+      - maxVehicles: Integer
+      - active: boolean
+      + includesIot(): boolean
+      + acceptsVehicleCount(count: int): boolean
+      + priceFor(vehicleCount: int): BigDecimal
+  }
+
+  class Subscription <<aggregate root>> {
+      - id: Long
+      - userId: Long
+      - planId: Integer
+      - status: SubscriptionStatus
+      - currentPeriodStart: Instant
+      - currentPeriodEnd: Instant
+      - gatewaySubscriptionId: String
+      - cancelledAt: Instant
+      - createdAt: Instant
+      - vehicles: List<SubscriptionVehicle>
+      + getVehicles(): List<SubscriptionVehicle>
+      + vehicleIds(): List<Long>
+      + isActive(): boolean
+      + renew(): void
+      + cancel(now: Instant): void
+  }
+
+  class SubscriptionPayment <<aggregate root>> {
+      - id: Long
+      - subscriptionId: Long
+      - amount: BigDecimal
+      - currency: String
+      - status: PaymentStatus
+      - gatewayPaymentId: String
+      - paidAt: Instant
+      - createdAt: Instant
+      + {static} simulated(subscriptionId: Long, amount: BigDecimal, currency: String, now: Instant): SubscriptionPayment
+  }
+
+  class SubscriptionVehicle <<value object>> {
+      - vehicleId: Long
+      - addedAt: Instant
+  }
+
+  enum BillingPeriod {
+      MONTHLY
+  }
+
+  enum CompensationAction {
+      CONFIRM_PAID
+      WAIVE
+      DISPUTE
+  }
+
+  enum CompensationStatus {
+      PENDING
+      PAID_EXTERNALLY
+      WAIVED
+      DISPUTED
+  }
+
+  enum MonitoringType {
+      ROUTE
+      IOT_CARGO
+      FULL
+  }
+
+  enum PaymentStatus {
+      PENDING
+      PAID
+      FAILED
+      REFUNDED
+  }
+
+  enum PricingUnit {
+      PER_VEHICLE
+      PACKAGE
+  }
+
+  enum SettlementStatus {
+      PENDING
+      MARKED_PAID
+      SETTLED
+  }
+
+  enum SubscriptionStatus {
+      ACTIVE
+      PAST_DUE
+      CANCELLED
+  }
+
+  interface BillingQueryService <<query service>> {
+      + listPlans(): List<Plan>
+      + listMySubscriptions(userId: Long): List<SubscriptionView>
+      + listMySettlements(userId: Long): List<FreightSettlementView>
+      + listMyCompensations(userId: Long): List<CompensationView>
+  }
+
+  interface SettlementCommandService <<command service>> {
+      + handle(command: MarkFreightPaidCommand): Result<FreightSettlementView>
+      + handle(command: ConfirmFreightReceivedCommand): Result<FreightSettlementView>
+      + handle(command: UpdateCompensationCommand): Result<CompensationView>
+  }
+
+  interface SubscriptionCommandService <<command service>> {
+      + handle(command: SubscribeCommand): Result<SubscriptionView>
+      + handle(command: RenewSubscriptionCommand): Result<SubscriptionView>
+      + handle(command: CancelSubscriptionCommand): Result<SubscriptionView>
+  }
+
+  class BillingQueryServiceImpl <<application service>> {
+      - planRepository: PlanRepository
+      - subscriptionRepository: SubscriptionRepository
+      - settlementRepository: FreightSettlementRepository
+      - compensationRepository: CancellationCompensationRepository
+      - executionContextFacade: ExecutionContextFacade
+      - viewBuilder: SubscriptionViewBuilder
+  }
+
+  class SettlementCommandServiceImpl <<application service>> {
+      - settlementRepository: FreightSettlementRepository
+      - compensationRepository: CancellationCompensationRepository
+      - executionContextFacade: ExecutionContextFacade
+  }
+
+  class SubscriptionCommandServiceImpl <<application service>> {
+      - planRepository: PlanRepository
+      - subscriptionRepository: SubscriptionRepository
+      - paymentRepository: SubscriptionPaymentRepository
+      - iamContextFacade: IamContextFacade
+      - executionContextFacade: ExecutionContextFacade
+      - viewBuilder: SubscriptionViewBuilder
+  }
+
+  interface BillingContextFacade <<acl facade>> {
+      + createFreightSettlement(tripId: Long, amount: BigDecimal, currency: String): void
+      + createCancellationCompensation(tripId: Long, amount: BigDecimal, currency: String, now: Instant): void
+  }
+
+  class BillingContextFacadeImpl <<acl facade impl>> {
+      - settlementRepository: FreightSettlementRepository
+      - compensationRepository: CancellationCompensationRepository
+  }
+
+  interface CancellationCompensationRepository <<repository>> {
+      + findByTripIdIn(tripIds: Collection<Long>): List<CancellationCompensation>
+  }
+
+  interface FreightSettlementRepository <<repository>> {
+      + findByTripIdIn(tripIds: Collection<Long>): List<FreightSettlement>
+  }
+
+  interface PlanRepository <<repository>> {
+      + findByActiveTrueOrderByPrice(): List<Plan>
+      + findByCode(code: String): Optional<Plan>
+  }
+
+  interface SubscriptionPaymentRepository <<repository>> {
+      + findBySubscriptionIdInOrderByCreatedAtDescIdDesc(subscriptionIds: Collection<Long>): List<SubscriptionPayment>
+  }
+
+  interface SubscriptionRepository <<repository>> {
+      + findByUserIdOrderByCreatedAtDesc(userId: Long): List<Subscription>
+      + findSubscribedVehicleIds(status: SubscriptionStatus, vehicleIds: Collection<Long>): List<Long>
+  }
+
+  class CancellationCompensationsController <<controller>> {
+      - commandService: SettlementCommandService
+      - queryService: BillingQueryService
+      - results: RestResults
+      + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+      + confirmPaid(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+      + waive(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+      + dispute(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+  }
+
+  class FreightSettlementsController <<controller>> {
+      - commandService: SettlementCommandService
+      - queryService: BillingQueryService
+      - results: RestResults
+      + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+      + markPaid(user: AuthenticatedUser, tripId: UUID, resource: MarkFreightPaidResource): ResponseEntity<Object>
+      + confirm(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+  }
+
+  class PlansController <<controller>> {
+      - queryService: BillingQueryService
+      + list(): ResponseEntity<Object>
+  }
+
+  class SubscriptionsController <<controller>> {
+      - commandService: SubscriptionCommandService
+      - queryService: BillingQueryService
+      - results: RestResults
+      + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+      + subscribe(user: AuthenticatedUser, resource: SubscribeResource): ResponseEntity<Object>
+      + renew(user: AuthenticatedUser, subscriptionId: Long): ResponseEntity<Object>
+      + cancel(user: AuthenticatedUser, subscriptionId: Long): ResponseEntity<Object>
+  }
+
+}
+
+BillingContextFacadeImpl ..|> BillingContextFacade
+BillingQueryServiceImpl ..|> BillingQueryService
+CancellationCompensation --> "1" CompensationStatus : status
+CancellationCompensationRepository ..> CancellationCompensation : manages
+CancellationCompensationsController ..> SettlementCommandService
+CancellationCompensationsController ..> BillingQueryService
+FreightSettlementRepository ..> FreightSettlement : manages
+FreightSettlementsController ..> SettlementCommandService
+FreightSettlementsController ..> BillingQueryService
+Plan --> "1" MonitoringType : monitoringType
+Plan --> "1" PricingUnit : pricingUnit
+Plan --> "1" BillingPeriod : billingPeriod
+PlanRepository ..> Plan : manages
+PlansController ..> BillingQueryService
+SettlementCommandServiceImpl ..|> SettlementCommandService
+Subscription "0..*" --> "1" Plan : planId
+Subscription --> "1" SubscriptionStatus : status
+Subscription "1" *-- "0..*" SubscriptionVehicle : vehicles
+SubscriptionCommandServiceImpl ..|> SubscriptionCommandService
+SubscriptionPayment "0..*" --> "1" Subscription : subscriptionId
+SubscriptionPayment --> "1" PaymentStatus : status
+SubscriptionPaymentRepository ..> SubscriptionPayment : manages
+SubscriptionRepository ..> Subscription : manages
+SubscriptionsController ..> SubscriptionCommandService
+SubscriptionsController ..> BillingQueryService
+@enduml
