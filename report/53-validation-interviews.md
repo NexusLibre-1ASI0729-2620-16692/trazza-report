@@ -104,6 +104,13 @@ En esta sección se registran las entrevistas de validación realizadas con usua
 
 [![Entrevista de validación con Luis Jordan López Calle](../assets/images/chapter5/validation-interviews/entrevista-2.jpg)](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J)
 
+**Segmento 2: Pequeños y medianos emprendedores (Merchant)**
+
+| # | Nombres y Apellidos | Edad | Distrito | Perfil | Entrevistador | Inicio | Duración | URL del video en Microsoft Stream |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Almendra Lucía Lavi Cuyubamba | 21 | La Molina | Encargada de operaciones en una empresa de tecnología que envía laptops a sus clientes; participó también en las entrevistas de needfinding. | Peñaranda Caldas, Gabriel Augusto | 10:24 | 08:15 | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J |
+| 2 | Evelyn Caldas | 48 | Ate | Emprendedora que comercializa joyas, bisutería y cremas, con clientes que le piden pedidos de volumen. | Peñaranda Caldas, Gabriel Augusto | 18:39 | 05:05 | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J |
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 Esta sección presenta la evaluación de la experiencia de usuario de **Trazza** según heurísticas de usabilidad (Nielsen), principios de Inclusive Design y criterios de Arquitectura de Información (Morville), siguiendo la estructura del Anexo D.
