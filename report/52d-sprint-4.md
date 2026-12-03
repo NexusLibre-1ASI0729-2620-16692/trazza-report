@@ -196,16 +196,26 @@ La Technical Story TS07 reúne el despliegue final de los tres productos en la c
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
-La siguiente tabla cuenta los commits sin merge entre el 2026-11-16 y el 2026-11-26. Se actualizará al cierre del Sprint.
+En el Sprint 4 el equipo trabajó en los cuatro repositorios siguiendo GitFlow: cada tarea se desarrolló en su rama `feature/*`, se integró a `develop` y se liberó a `main` con los releases `v1.3.0` y `v1.3.1` de la Web Application, `v1.1.0` y `v1.1.1` de los Web Services y las versiones 4.0 a 4.2 del informe. Cada integrante mantuvo el bounded context que tuvo a su cargo desde el Sprint 3 y lideró uno de los aspectos del Sprint.
+
+La siguiente tabla cuenta los commits sin merge entre el 2026-11-16 y el 2026-12-02 en todas las ramas de cada repositorio. Los commits de Emanuel Checalla se registraron con las cuentas `Emanuelca135` y `Repato`, y los de Rodrigo Vite con la cuenta `xyzvitw`.
 
 | Integrante | GitHub Username | trazza-report | trazza-website | trazza-webapp | trazza-webservice | Total |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Checalla Apaza, Emanuel Renato | Emanuelca135 | 0 | 0 | 0 | 0 | 0 |
-| Lozano Quispe, Fabricio Jofred | FabricioZz15 | 0 | 0 | 0 | 0 | 0 |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | 0 | 0 | 0 | 0 | 0 |
-| Pezo Castilla, Maria Jose | MariaJosePezo | 5 | 0 | 17 | 0 | 22 |
-| Vite Celis, Rodrigo Matias | rodriznnn | 0 | 0 | 0 | 0 | 0 |
-| **Total** |  | **5** | **0** | **17** | **0** | **22** |
+| Checalla Apaza, Emanuel Renato | Emanuelca135 | 14 | 0 | 0 | 0 | 14 |
+| Lozano Quispe, Fabricio Jofred | FabricioZz15 | 17 | 0 | 0 | 0 | 17 |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | 118 | 4 | 18 | 17 | 157 |
+| Pezo Castilla, Maria Jose | MariaJosePezo | 114 | 12 | 44 | 0 | 170 |
+| Vite Celis, Rodrigo Matias | rodriznnn | 27 | 0 | 0 | 0 | 27 |
+| **Total** |  | **290** | **16** | **62** | **17** | **385** |
+
+| Integrante | Bounded context a cargo | Aspecto que lideró en el Sprint 4 | Principal contribución en el Sprint 4 |
+| :--- | :--- | :--- | :--- |
+| Checalla Apaza, Emanuel Renato | IAM & Profiles (controladores REST de autenticación y gestión de flota) | Colaborador en todos los aspectos | Reescribió el Big Picture Event Storming (2.4) con sus imágenes, agregó el Design-Level Event Storming (4.6.1) y los enlaces a Figma del Needfinding. |
+| Lozano Quispe, Fabricio Jofred | Payment & Billing (planes, suscripciones y liquidaciones) | Entrevistas y evaluación heurística | Actualizó los diagramas de clases (4.7) y de base de datos (4.8) según el código final, como diagramas como código en PlantUML y DBML, los agregó a los anexos y documentó los analíticos de colaboración del Sprint 2. |
+| Peñaranda Caldas, Gabriel Augusto | IAM & Profiles, Service Matching & Routing y Shared Kernel | Pruebas de los Web Services y despliegue final | En los Web Services agregó el health check, las consultas de rutas, solicitudes y propuestas, los dispositivos IoT simulados, el simulador GPS y las pruebas de Matchmaking y del Shared Kernel (releases `v1.1.0` y `v1.1.1`). En la Web Application integró la búsqueda de direcciones con Nominatim, las rutas por calles con OSRM, el simulador GPS y los locales `en-US` / `es-419` (releases `v1.3.0` y `v1.3.1`). Desplegó los tres productos en AWS y en el informe regeneró los diagramas C4, incorporó Trello, el video About-the-Team y la generación del informe con Pandoc. |
+| Pezo Castilla, Maria Jose | Service Execution & Monitoring (viajes, seguimiento e incidentes) | Pruebas de la Web Application e informe final | Escribió las pruebas unitarias del bounded context Execution en la Web Application, su documentación, el diagrama de secuencia del seguimiento y el ADR-014, y la guía de tema visual. En el Landing Page documentó la arquitectura y la localización, y en el informe reestructuró el capítulo 5 por Sprints y redactó el Sprint 4. |
+| Vite Celis, Rodrigo Matias | Loyalty & Reputation (calificaciones y puntos de lealtad) | Videos | Registró las entrevistas de validación (5.3.2) con sus tablas, capturas, resúmenes y conclusiones, publicó el video About-the-Product (5.4) con su pauta de secuencias y testimonios, y actualizó los analíticos de colaboración de los Sprints 1 y 3. |
 
 <div align="center">
   <img src="../assets/images/chapter5/sprint4-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 4" width="800">
