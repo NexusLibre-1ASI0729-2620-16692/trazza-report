@@ -12,7 +12,6 @@ A continuación, se listan progresivamente los enlaces a las exposiciones corres
 | **TB2** | Exposición Release Review TB2 | Pendiente |
 | **Sprint 1** | Video de navegación del Sprint 1 | [upc-pre-202620-1asi0729-16692-NexusLibre-productnavigation-sprint-1.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQAHwNmBh-BrSIywebxTh1XRAXSQ67CxwXjsw4F17WnJ3nQ?e=dc5eL3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 
-
 <!-- Salto de Pagina -->
 <div style="page-break-after: always;"></div>
 
@@ -30,7 +29,7 @@ Este anexo contiene el tablero completo de Event Storming realizado para el proy
 
 ## Anexo C. Diagrama de Base de Datos Completo (ERD)
 
-Este anexo contiene el diagrama entidad-relación completo de la base de datos de Trazza, organizado según los Bounded Contexts definidos mediante Domain-Driven Design.
+Este anexo contiene el diagrama entidad-relación completo de la base de datos de Trazza, organizado según los Bounded Contexts definidos mediante Domain-Driven Design. Incluye el diagrama completo y un diagrama por cada Bounded Context, tal como se presentan en la sección 4.8. El código DBML de cada diagrama se encuentra en `assets/diagram-as-code/database-diagrams`.
 
 **Fuente del diagrama (PlantUML):** [`assets/diagram-as-code/trazza-er-diagram.puml`](https://github.com/NexusLibre-1ASI0729-2620-16692/upc-pre-202620-1asi0729-16692-NexusLibre-report/blob/develop/assets/diagram-as-code/trazza-er-diagram.puml)
 
