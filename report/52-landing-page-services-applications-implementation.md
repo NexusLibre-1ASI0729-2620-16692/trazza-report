@@ -110,6 +110,14 @@ Los gráficos de Contributors muestran las contribuciones semanales de cada inte
   <img src="../assets/images/chapter5/sprint1-commits-landing.png" alt="Trazza-landingPage commits during Sprint 1" width="800">
   <br><br>
   <img src="../assets/images/chapter5/sprint1-commits-report.png" alt="upc-pre-202620-1asi0729-16692-NexusLibre-report commits during Sprint 1" width="800">
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 1" width="800">
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-report-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 1" width="800">
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-website-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 1" width="800">
+  <br><br>
+  <img src="../assets/images/chapter5/sprint1-insights-website-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-website durante el Sprint 1" width="800">
 </div>
 
 ### 5.2.2. Sprint 2
