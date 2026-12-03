@@ -261,7 +261,7 @@ En el Sprint Planning 3 el equipo revisó lo alcanzado en el Sprint 2, definió 
 | **Sprint Planning Background** | |
 | Date | 14/11/2026 |
 | Time | 05:00 p.m. |
-| Location | |
+| Location | Modalidad Remota a través de la plataforma Discord |
 | Prepared By | Peñaranda Caldas, Gabriel Augusto |
 | Attendees (to planning meeting) | Checalla Apaza, Emanuel Renato / Lozano Quispe, Fabricio Jofred / Pezo Castilla, Maria Jose / Peñaranda Caldas, Gabriel Augusto / Vite Celis, Rodrigo Matias |
 | Sprint 2 Review Summary | En el Sprint 2 se publicó en AWS Amplify la primera versión funcional del frontend de Trazza, con las vistas de registro, inicio de sesión y los dashboards del transportista y del emprendedor. La aplicación consumía datos de un servidor simulado (json-server), por lo que los flujos aún no se conectaban con un backend real ni persistían información. Como mejora, se acordó implementar los Web Services y conectar la aplicación a ellos para cubrir el flujo completo de un envío. |
