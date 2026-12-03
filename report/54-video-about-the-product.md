@@ -4,6 +4,6 @@ En esta sección se presenta el Video About-the-Product de Trazza, dirigido a lo
 
 **URL del video en Microsoft Stream:** [Video About-the-Product de Trazza](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQCRCyZ_8sVsQrWMACyt8ObtAZccEBMbsSxi_FC35PQtiDk?e=X7jC0v)
 
-**URL del video en YouTube:**
+**URL del video en YouTube:** [Video About-the-Product de Trazza](https://youtu.be/kD_dcdKhe8E)
 
 **Duración:**
