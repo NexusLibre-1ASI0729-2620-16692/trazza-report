@@ -177,13 +177,19 @@ La siguiente tabla cuenta los commits sin merge entre el 2026-11-16 y el 2026-11
 | **Total** |  | **5** | **0** | **17** | **0** | **22** |
 
 <div align="center">
-  <img src="../assets/images/chapter5/sprint4-insights-webservice-contributors.png" alt="GitHub Insights, contribuidores de trazza-webservice durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 4" width="800">
   <br><br>
-  <img src="../assets/images/chapter5/sprint4-insights-webapp-contributors.png" alt="GitHub Insights, contribuidores de trazza-webapp durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-report-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 4" width="800">
   <br><br>
-  <img src="../assets/images/chapter5/sprint4-insights-webapp-network.png" alt="GitHub Insights, grafo de ramas de trazza-webapp durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-webapp-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-webapp durante el Sprint 4" width="800">
   <br><br>
-  <img src="../assets/images/chapter5/sprint4-insights-website-contributors.png" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-webapp-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-webapp durante el Sprint 4" width="800">
   <br><br>
-  <img src="../assets/images/chapter5/sprint4-insights-report-contributors.png" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 4" width="800">
+  <img src="../assets/images/chapter5/sprint4-insights-webservice-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-webservice durante el Sprint 4" width="800">
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-insights-webservice-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-webservice durante el Sprint 4" width="800">
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-insights-website-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-website durante el Sprint 4" width="800">
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-insights-website-network.jpg" alt="GitHub Insights, grafo de ramas de trazza-website durante el Sprint 4" width="800">
 </div>
