@@ -5,265 +5,250 @@ skinparam classAttributeIconSize 0
 hide empty members
 left to right direction
 
-package "Payment & Billing Bounded Context" as bc5 {
-  package "Domain" as bc5_Domain {
-    package "Aggregates" as bc5_Domain_Aggregates {
+package "Payment & Billing Bounded Context" as bc1 {
+  package "Domain" as bc1_Domain {
+    package "Aggregates" as bc1_Domain_Aggregates {
       class CancellationCompensation <<aggregate root>> {
-          + TripId: ulong
-          + Amount: decimal
-          + Currency: string
-          + Status: CompensationStatus
-          + CreatedAt: DateTime
-          + SettledAt: DateTime?
-          + IsOpen: bool
+          - tripId: Long
+          - amount: BigDecimal
+          - currency: String
+          - status: CompensationStatus
+          - createdAt: Instant
+          - settledAt: Instant
 
           # CancellationCompensation()
-          + CancellationCompensation(tripId: ulong, amount: decimal, currency: string, now: DateTime)
-          + ConfirmPaid(now: DateTime): void
-          + Waive(now: DateTime): void
-          + Dispute(): void
-          - Settle(status: CompensationStatus, now: DateTime): void
+          + CancellationCompensation(tripId: Long, amount: BigDecimal, currency: String, now: Instant)
+          + isOpen(): boolean
+          + confirmPaid(now: Instant): void
+          + waive(now: Instant): void
+          + dispute(): void
       }
-
       class FreightSettlement <<aggregate root>> {
-          + TripId: ulong
-          + Amount: decimal
-          + Currency: string
-          + MerchantMarkedPaidAt: DateTime?
-          + CarrierConfirmedAt: DateTime?
-          + ExternalReference: string?
-          + Status: SettlementStatus
+          - tripId: Long
+          - amount: BigDecimal
+          - currency: String
+          - merchantMarkedPaidAt: Instant
+          - carrierConfirmedAt: Instant
+          - externalReference: String
 
           # FreightSettlement()
-          + FreightSettlement(tripId: ulong, amount: decimal, currency: string)
-          + MarkPaid(externalReference: string?, now: DateTime): void
-          + ConfirmReceived(now: DateTime): void
+          + FreightSettlement(tripId: Long, amount: BigDecimal, currency: String)
+          + status(): SettlementStatus
+          + markPaid(reference: String, now: Instant): void
+          + confirmReceived(now: Instant): void
       }
-
       class Plan <<aggregate root>> {
-          + Id: ushort
-          + Code: string
-          + Name: string
-          + MonitoringType: MonitoringType
-          + PricingUnit: PricingUnit
-          + Price: decimal
-          + Currency: string
-          + BillingPeriod: BillingPeriod
-          + MinVehicles: byte
-          + MaxVehicles: byte?
-          + IsActive: bool
-          + IncludesIot: bool
+          - id: Integer
+          - code: String
+          - name: String
+          - monitoringType: MonitoringType
+          - pricingUnit: PricingUnit
+          - price: BigDecimal
+          - currency: String
+          - billingPeriod: BillingPeriod
+          - minVehicles: int
+          - maxVehicles: Integer
+          - active: boolean
 
           # Plan()
-          + AcceptsVehicleCount(count: int): bool
-          + PriceFor(vehicleCount: int): decimal
+          + includesIot(): boolean
+          + acceptsVehicleCount(count: int): boolean
+          + priceFor(vehicleCount: int): BigDecimal
       }
-
       class Subscription <<aggregate root>> {
-          - _vehicles: List<SubscriptionVehicle>
-          + Id: ulong
-          + UserId: ulong
-          + PlanId: ushort
-          + Status: SubscriptionStatus
-          + CurrentPeriodStart: DateTime
-          + CurrentPeriodEnd: DateTime
-          + GatewaySubscriptionId: string?
-          + CancelledAt: DateTime?
-          + CreatedAt: DateTime
-          + Vehicles: IReadOnlyCollection<SubscriptionVehicle>
-          + IsActive: bool
+          - id: Long
+          - userId: Long
+          - planId: Integer
+          - status: SubscriptionStatus
+          - currentPeriodStart: Instant
+          - currentPeriodEnd: Instant
+          - gatewaySubscriptionId: String
+          - cancelledAt: Instant
+          - createdAt: Instant
+          - vehicles: List<SubscriptionVehicle>
 
           # Subscription()
-          + Subscription(userId: ulong, planId: ushort, vehicleIds: IEnumerable<ulong>, gatewaySubscriptionId: string, now: DateTime)
-          + Renew(): void
-          + Cancel(now: DateTime): void
+          + Subscription(userId: Long, planId: Integer, vehicleIds: Collection<Long>, gatewaySubscriptionId: String, now: Instant)
+          + getVehicles(): List<SubscriptionVehicle>
+          + vehicleIds(): List<Long>
+          + isActive(): boolean
+          + renew(): void
+          + cancel(now: Instant): void
       }
-
       class SubscriptionPayment <<aggregate root>> {
-          + Id: ulong
-          + SubscriptionId: ulong
-          + Amount: decimal
-          + Currency: string
-          + Status: PaymentStatus
-          + GatewayPaymentId: string?
-          + PaidAt: DateTime?
-          + CreatedAt: DateTime
+          - id: Long
+          - subscriptionId: Long
+          - amount: BigDecimal
+          - currency: String
+          - status: PaymentStatus
+          - gatewayPaymentId: String
+          - paidAt: Instant
+          - createdAt: Instant
 
           # SubscriptionPayment()
-          + {static} Simulated(subscriptionId: ulong, amount: decimal, currency: string, now: DateTime): SubscriptionPayment
+          + {static} simulated(subscriptionId: Long, amount: BigDecimal, currency: String, now: Instant): SubscriptionPayment
       }
-
+    }
+    package "Entities" as bc1_Domain_Entities {
       class SubscriptionVehicle <<entity>> {
-          + SubscriptionId: ulong
-          + VehicleId: ulong
-          + AddedAt: DateTime
+          - vehicleId: Long
+          - addedAt: Instant
 
           # SubscriptionVehicle()
-          + SubscriptionVehicle(vehicleId: ulong, addedAt: DateTime)
+          + SubscriptionVehicle(vehicleId: Long, addedAt: Instant)
       }
-
     }
-    package "Repositories" as bc5_Domain_Repositories {
-      interface ICancellationCompensationRepository <<repository>> {
-          + ListByTripIdsAsync(tripIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<CancellationCompensation>>
-      }
-
-      interface IFreightSettlementRepository <<repository>> {
-          + ListByTripIdsAsync(tripIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<FreightSettlement>>
-      }
-
-      interface IPlanRepository <<repository>> {
-          + ListActiveAsync(cancellationToken: CancellationToken): Task<List<Plan>>
-          + ListAllAsync(cancellationToken: CancellationToken): Task<List<Plan>>
-          + FindByCodeAsync(code: string, cancellationToken: CancellationToken): Task<Plan?>
-      }
-
-      interface ISubscriptionPaymentRepository <<repository>> {
-          + ListBySubscriptionIdsAsync(subscriptionIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<SubscriptionPayment>>
-      }
-
-      interface ISubscriptionRepository <<repository>> {
-          + ListByUserAsync(userId: ulong, cancellationToken: CancellationToken): Task<List<Subscription>>
-          + FindWithVehiclesAsync(id: ulong, cancellationToken: CancellationToken): Task<Subscription?>
-          + ListSubscribedVehicleIdsAsync(vehicleIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<ulong>>
-      }
-
-    }
-    package "Services" as bc5_Domain_Services {
-      interface IBillingQueryService <<query service>> {
-          + ListPlansAsync(ct: CancellationToken): Task<List<Plan>>
-          + ListMySubscriptionsAsync(userId: ulong, ct: CancellationToken): Task<List<SubscriptionView>>
-          + ListMySettlementsAsync(userId: ulong, ct: CancellationToken): Task<List<FreightSettlementView>>
-          + ListMyCompensationsAsync(userId: ulong, ct: CancellationToken): Task<List<CompensationView>>
-      }
-
-      interface ISettlementCommandService <<command service>> {
-          + Handle(command: MarkFreightPaidCommand, ct: CancellationToken): Task<Result<FreightSettlementView, CommandError>>
-          + Handle(command: ConfirmFreightReceivedCommand, ct: CancellationToken): Task<Result<FreightSettlementView, CommandError>>
-          + Handle(command: UpdateCompensationCommand, ct: CancellationToken): Task<Result<CompensationView, CommandError>>
-      }
-
-      interface ISubscriptionCommandService <<command service>> {
-          + Handle(command: SubscribeCommand, ct: CancellationToken): Task<Result<SubscriptionView, CommandError>>
-          + Handle(command: RenewSubscriptionCommand, ct: CancellationToken): Task<Result<SubscriptionView, CommandError>>
-          + Handle(command: CancelSubscriptionCommand, ct: CancellationToken): Task<Result<SubscriptionView, CommandError>>
-      }
-
-    }
-    package "Value Objects" as bc5_Domain_ValueObjects {
+    package "Value Objects" as bc1_Domain_ValueObjects {
       enum BillingPeriod {
-          Monthly
+          MONTHLY
       }
-
+      enum CompensationAction {
+          CONFIRM_PAID
+          WAIVE
+          DISPUTE
+      }
       enum CompensationStatus {
-          Pending
-          PaidExternally
-          Waived
-          Disputed
+          PENDING
+          PAID_EXTERNALLY
+          WAIVED
+          DISPUTED
       }
-
       enum MonitoringType {
-          Route
-          IotCargo
-          Full
+          ROUTE
+          IOT_CARGO
+          FULL
       }
-
       enum PaymentStatus {
-          Pending
-          Paid
-          Failed
-          Refunded
+          PENDING
+          PAID
+          FAILED
+          REFUNDED
       }
-
       enum PricingUnit {
-          PerVehicle
-          Package
+          PER_VEHICLE
+          PACKAGE
       }
-
       enum SettlementStatus {
-          Pending
-          MarkedPaid
-          Settled
+          PENDING
+          MARKED_PAID
+          SETTLED
       }
-
       enum SubscriptionStatus {
-          Active
-          PastDue
-          Cancelled
+          ACTIVE
+          PAST_DUE
+          CANCELLED
       }
-
+    }
+    package "Services" as bc1_Domain_Services {
+      interface BillingQueryService <<service>> {
+          + listPlans(): List<Plan>
+          + listMySubscriptions(userId: Long): List<SubscriptionView>
+          + listMySettlements(userId: Long): List<FreightSettlementView>
+          + listMyCompensations(userId: Long): List<CompensationView>
+      }
+      class CompensationView <<read model>> {
+          + compensation: CancellationCompensation
+          + trip: TripSnapshot
+          + isCarrier: boolean
+      }
+      class FreightSettlementView <<read model>> {
+          + settlement: FreightSettlement
+          + trip: TripSnapshot
+          + isCarrier: boolean
+      }
+      interface SettlementCommandService <<service>> {
+          + handle(command: MarkFreightPaidCommand): Result<FreightSettlementView>
+          + handle(command: ConfirmFreightReceivedCommand): Result<FreightSettlementView>
+          + handle(command: UpdateCompensationCommand): Result<CompensationView>
+      }
+      class SubscribedVehicle <<read model>> {
+          + id: UUID
+          + plate: String
+      }
+      interface SubscriptionCommandService <<service>> {
+          + handle(command: SubscribeCommand): Result<SubscriptionView>
+          + handle(command: RenewSubscriptionCommand): Result<SubscriptionView>
+          + handle(command: CancelSubscriptionCommand): Result<SubscriptionView>
+      }
+      class SubscriptionView <<read model>> {
+          + subscription: Subscription
+          + plan: Plan
+          + vehicles: List<SubscribedVehicle>
+          + payments: List<SubscriptionPayment>
+      }
     }
   }
-  package "Interfaces" as bc5_Interfaces {
-    package "Controllers" as bc5_Interfaces_Controllers {
+  package "Infrastructure" as bc1_Infrastructure {
+    package "Repositories" as bc1_Infrastructure_Repositories {
+      interface CancellationCompensationRepository <<repository>> {
+          + findByTripIdIn(tripIds: Collection<Long>): List<CancellationCompensation>
+      }
+      interface FreightSettlementRepository <<repository>> {
+          + findByTripIdIn(tripIds: Collection<Long>): List<FreightSettlement>
+      }
+      interface PlanRepository <<repository>> {
+          + findByActiveTrueOrderByPrice(): List<Plan>
+          + findByCode(code: String): Optional<Plan>
+      }
+      interface SubscriptionPaymentRepository <<repository>> {
+          + findBySubscriptionIdInOrderByCreatedAtDescIdDesc(subscriptionIds: Collection<Long>): List<SubscriptionPayment>
+      }
+      interface SubscriptionRepository <<repository>> {
+          + findByUserIdOrderByCreatedAtDesc(userId: Long): List<Subscription>
+          + findSubscribedVehicleIds(status: SubscriptionStatus, vehicleIds: Collection<Long>): List<Long>
+      }
+    }
+  }
+  package "Interfaces" as bc1_Interfaces {
+    package "Controllers" as bc1_Interfaces_Controllers {
       class CancellationCompensationsController <<controller>> {
-          - commandService: ISettlementCommandService
-          - queryService: IBillingQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + ListMine(ct: CancellationToken): Task<IActionResult>
-          + ConfirmPaid(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + Waive(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + Dispute(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          - UpdateAsync(tripId: Guid, action: CompensationAction, ct: CancellationToken): Task<IActionResult>
+          + CancellationCompensationsController(commandService: SettlementCommandService, queryService: BillingQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + confirmPaid(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + waive(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + dispute(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
       }
-
       class FreightSettlementsController <<controller>> {
-          - commandService: ISettlementCommandService
-          - queryService: IBillingQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + ListMine(ct: CancellationToken): Task<IActionResult>
-          + MarkPaid(tripId: Guid, resource: MarkFreightPaidResource?, ct: CancellationToken): Task<IActionResult>
-          + Confirm(tripId: Guid, ct: CancellationToken): Task<IActionResult>
+          + FreightSettlementsController(commandService: SettlementCommandService, queryService: BillingQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + markPaid(user: AuthenticatedUser, tripId: UUID, resource: MarkFreightPaidResource): ResponseEntity<Object>
+          + confirm(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
       }
-
       class PlansController <<controller>> {
-          - queryService: IBillingQueryService
-          - localizer: IStringLocalizer<SharedResource>
-
-          + List(ct: CancellationToken): Task<IActionResult>
+          + PlansController(queryService: BillingQueryService)
+          + list(): ResponseEntity<Object>
       }
-
       class SubscriptionsController <<controller>> {
-          - commandService: ISubscriptionCommandService
-          - queryService: IBillingQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + ListMine(ct: CancellationToken): Task<IActionResult>
-          + Subscribe(resource: SubscribeResource, ct: CancellationToken): Task<IActionResult>
-          + Renew(subscriptionId: ulong, ct: CancellationToken): Task<IActionResult>
-          + Cancel(subscriptionId: ulong, ct: CancellationToken): Task<IActionResult>
+          + SubscriptionsController(commandService: SubscriptionCommandService, queryService: BillingQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + subscribe(user: AuthenticatedUser, resource: SubscribeResource): ResponseEntity<Object>
+          + renew(user: AuthenticatedUser, subscriptionId: Long): ResponseEntity<Object>
+          + cancel(user: AuthenticatedUser, subscriptionId: Long): ResponseEntity<Object>
       }
-
     }
   }
 }
 
+CancellationCompensation "1" --> "1" CompensationStatus : status
 Plan "1" --> "1" MonitoringType : monitoringType
 Plan "1" --> "1" PricingUnit : pricingUnit
 Plan "1" --> "1" BillingPeriod : billingPeriod
-FreightSettlement "1" --> "1" SettlementStatus : status
-CancellationCompensation "1" --> "1" CompensationStatus : status
-Subscription "1" *-- "0..*" SubscriptionVehicle : vehicles
 Subscription "1" --> "1" SubscriptionStatus : status
-SubscriptionPayment "1" --> "1" PaymentStatus : status
-PlansController "1" --> "1" IBillingQueryService : queryService
-SubscriptionsController "1" --> "1" ISubscriptionCommandService : commandService
-SubscriptionsController "1" --> "1" IBillingQueryService : queryService
-FreightSettlementsController "1" --> "1" ISettlementCommandService : commandService
-FreightSettlementsController "1" --> "1" IBillingQueryService : queryService
-CancellationCompensationsController "1" --> "1" ISettlementCommandService : commandService
-CancellationCompensationsController "1" --> "1" IBillingQueryService : queryService
-IPlanRepository ..> Plan : manages
-ISubscriptionRepository ..> Subscription : manages
-ISubscriptionPaymentRepository ..> SubscriptionPayment : manages
-IFreightSettlementRepository ..> FreightSettlement : manages
-ICancellationCompensationRepository ..> CancellationCompensation : manages
-IBillingQueryService ..> Plan : returns
-Subscription "0..*" --> "1" Plan : planId
+Subscription "1" *-- "0..*" SubscriptionVehicle : vehicles
 SubscriptionPayment "0..*" --> "1" Subscription : subscriptionId
+SubscriptionPayment "1" --> "1" PaymentStatus : status
+BillingQueryService ..> Plan : returns
+CancellationCompensationRepository ..> CancellationCompensation : manages
+FreightSettlementRepository ..> FreightSettlement : manages
+PlanRepository ..> Plan : manages
+SubscriptionPaymentRepository ..> SubscriptionPayment : manages
+SubscriptionRepository ..> Subscription : manages
+CancellationCompensationsController "1" --> "1" SettlementCommandService : commandService
+CancellationCompensationsController "1" --> "1" BillingQueryService : queryService
+FreightSettlementsController "1" --> "1" SettlementCommandService : commandService
+FreightSettlementsController "1" --> "1" BillingQueryService : queryService
+PlansController "1" --> "1" BillingQueryService : queryService
+SubscriptionsController "1" --> "1" SubscriptionCommandService : commandService
+SubscriptionsController "1" --> "1" BillingQueryService : queryService
+
 @enduml
