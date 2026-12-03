@@ -127,7 +127,7 @@ Los releases de cada producto se nombran con Semantic Versioning 2.0.0 (`MAJOR.M
 * **MINOR**: nuevas funcionalidades compatibles con la versión anterior.
 * **PATCH**: corrección de errores que no altera la funcionalidad.
 
-La versión `1.0.0` de cada producto marca su primer release completo. La siguiente tabla lista los releases etiquetados en cada repositorio; los releases del Sprint 4 se agregan al cerrar el Sprint.
+La versión `1.0.0` de cada producto marca su primer release completo. La siguiente tabla lista los releases etiquetados en cada repositorio; los releases del Sprint 4 corresponden a la versión final de TB2.
 
 | Producto | Versión | Entrega | Alcance |
 | :--- | :--- | :--- | :--- |
@@ -137,6 +137,10 @@ La versión `1.0.0` de cada producto marca su primer release completo. La siguie
 | Frontend Web Application | `v1.2.0` | AV2 – Sprint 3 | Integración con los Web Services en Java y despliegue con la URL de la nueva API. |
 | RESTful API | `v1.0.0` | AV2 – Sprint 3 | Primera versión de los Web Services en Java con los cinco bounded contexts, documentados con OpenAPI. |
 | RESTful API | `v1.0.1` | AV2 – Sprint 3 | Hotfix del mapeo JSON en el bounded context IAM. |
+| Frontend Web Application | `v1.3.0` | TB2 – Sprint 4 | Pruebas unitarias del bounded context Execution, búsqueda de direcciones con Nominatim, rutas por calles con OSRM, simulador GPS y locales `en-US` / `es-419`. |
+| Frontend Web Application | `v1.3.1` | TB2 – Sprint 4 | Enlaces del footer al Landing Page publicado y 84 claves de traducción faltantes. |
+| RESTful API | `v1.1.0` | TB2 – Sprint 4 | Dispositivos IoT simulados, health check, consultas de rutas, solicitudes y propuestas, y simulador GPS. |
+| RESTful API | `v1.1.1` | TB2 – Sprint 4 | Los parámetros de consulta inválidos devuelven `400 Bad Request` en lugar de `500`. |
 
 #### Conventional Commits
 
@@ -230,13 +234,13 @@ Referencia: [Gherkin Conventions for Readable Specifications](https://specflow.o
 
 ### 5.1.4. Software Deployment Configuration
 
-La solución Trazza se compone de tres productos que se despliegan de forma independiente en una cuenta de AWS, en la región `us-east-1`. La siguiente tabla resume la configuración vigente desde el Sprint 3.
+La solución Trazza se compone de tres productos que se despliegan de forma independiente en una cuenta de AWS, en la región `us-east-1`. La siguiente tabla resume la configuración vigente al cierre del Sprint 4.
 
 | Producto | Repositorio / versión | Tecnología | Servicio de despliegue | URL pública |
 | :--- | :--- | :--- | :--- | :--- |
-| Landing Page | `Trazza-landingPage` / `main` | HTML5, CSS3, JavaScript | AWS Amplify Hosting | [https://main.d2soatgf2kprn3.amplifyapp.com](https://main.d2soatgf2kprn3.amplifyapp.com) |
-| Frontend Web Application | `Trazza-webApp` / `v1.2.0` | Angular, Angular Material, TypeScript, ngx-translate | AWS Amplify Hosting | [https://main.d3ay7a8hqjpl0e.amplifyapp.com](https://main.d3ay7a8hqjpl0e.amplifyapp.com) |
-| Web Services (RESTful API) | `webservice` / `v1.0.1` | Java 21, Spring Boot, Spring Data JPA, springdoc-openapi | Amazon EC2 + Amazon CloudFront | [https://d3ffa60zhvxa6z.cloudfront.net/api/v1](https://d3ffa60zhvxa6z.cloudfront.net/api/v1) |
+| Landing Page | `Trazza-landingPage` / `v1.1.0` | HTML5, CSS3, JavaScript | AWS Amplify Hosting | [https://main.d2soatgf2kprn3.amplifyapp.com](https://main.d2soatgf2kprn3.amplifyapp.com) |
+| Frontend Web Application | `Trazza-webApp` / `v1.3.1` | Angular, Angular Material, TypeScript, ngx-translate | AWS Amplify Hosting | [https://main.d3ay7a8hqjpl0e.amplifyapp.com](https://main.d3ay7a8hqjpl0e.amplifyapp.com) |
+| Web Services (RESTful API) | `webservice` / `v1.1.1` | Java 21, Spring Boot, Spring Data JPA, springdoc-openapi | Amazon EC2 + Amazon CloudFront | [https://d3ffa60zhvxa6z.cloudfront.net/api/v1](https://d3ffa60zhvxa6z.cloudfront.net/api/v1) |
 | Base de datos | Script SQL del esquema | MySQL | Amazon RDS for MySQL | Sin acceso público (solo desde la API) |
 
 En los Sprints 1 y 2 la Web Application consumía un Fake API con json-server; desde el Sprint 3 ese servicio fue reemplazado por los Web Services en Java.

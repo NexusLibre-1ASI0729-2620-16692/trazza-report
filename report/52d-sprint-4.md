@@ -162,17 +162,37 @@ Al 2026-12-02 se volvieron a ejecutar las pruebas sobre la rama `develop` de cad
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
-En el Sprint 4 el contrato de los Web Services no cambia: sigue documentado con las 74 operaciones descritas en la sección 5.2.3.6. La Technical Story TS02 agregará pruebas de integración de los controladores y escenarios de aceptación, cuyos resultados se registrarán aquí. La URL de la documentación desplegada se registrará cuando se confirme el despliegue (TS07).
+En el Sprint 4 el contrato de los Web Services no cambia: sigue documentado con las 74 operaciones descritas en la sección 5.2.3.6. La Technical Story TS02 agregará pruebas de integración de los controladores y escenarios de aceptación, cuyos resultados se registrarán aquí. La documentación desplegada está disponible en https://d3ffa60zhvxa6z.cloudfront.net/swagger-ui.html.
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
-La Technical Story TS07 reúne el despliegue final de los tres productos. Al 2026-11-26 los dominios de AWS Amplify del Landing Page y de la Web Application no resuelven en DNS, por lo que ambos se deben volver a publicar, y la plataforma y la URL de los Web Services están por confirmar.
+La Technical Story TS07 reúne el despliegue final de los tres productos en la cuenta de AWS del equipo, en la región `us-east-1`. Al 2026-12-02, a las 11:34 p. m. (hora de Lima), los tres productos están publicados en su versión final y responden en sus URLs:
+
+- **Base de datos:** la instancia de Amazon RDS for MySQL `trazza-mysql` (clase `db.t4g.micro`, zona `us-east-1f`) está disponible y solo acepta conexiones desde la API, sin acceso público.
+- **Web Services:** la instancia de Amazon EC2 `trazza-api` (tipo `t3.small`, rol de IAM `trazza-api-ec2-role` e IMDSv2 obligatorio) ejecuta el `.jar` de Spring Boot. La API se publica por HTTPS mediante Amazon CloudFront; el endpoint `/api/v1/health` responde `healthy` con la base de datos conectada, y la documentación OpenAPI está disponible en Swagger UI.
+- **Web Application:** la versión `v1.3.1` se publicó en AWS Amplify Hosting desde la rama `main` (implementación 4, del 2026-12-02 a las 2:55 p. m.).
+- **Landing Page:** la versión `v1.1.0` se publicó en AWS Amplify Hosting desde la rama `main` (implementación 4, del 2026-12-02 a las 2:43 p. m.).
 
 | Software Component | Deployment Platform | Repository / Branch | Version | URL publicada | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Landing Page | AWS Amplify | trazza-website / main | Pendiente | Pendiente | Pendiente (TS07) |
-| Frontend Web Application | AWS Amplify | trazza-webapp / main | Pendiente | Pendiente | Pendiente (TS07) |
-| Web Services (RESTful API) | Por confirmar | trazza-webservice / main | Pendiente | Pendiente | Pendiente (TS07) |
+| Landing Page | AWS Amplify | Trazza-landingPage / main | `v1.1.0` | https://main.d2soatgf2kprn3.amplifyapp.com | Active |
+| Frontend Web Application | AWS Amplify | Trazza-webApp / main | `v1.3.1` | https://main.d3ay7a8hqjpl0e.amplifyapp.com | Active |
+| Web Services (RESTful API) | Amazon EC2 + Amazon CloudFront | webservice / main | `v1.1.1` | https://d3ffa60zhvxa6z.cloudfront.net/api/v1 | Active |
+| Base de datos | Amazon RDS for MySQL | Script SQL del esquema | MySQL Community | Sin acceso público (solo desde la API) | Active |
+
+<div align="center">
+  <img src="../assets/images/chapter5/sprint4-deploy-ec2.png" alt="Instancia de Amazon EC2 trazza-api en ejecución" width="800">
+  <p align="center"><em>Instancia de Amazon EC2 `trazza-api` en ejecución, con el rol `trazza-api-ec2-role` e IMDSv2 obligatorio.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-deploy-rds.png" alt="Instancia de Amazon RDS for MySQL trazza-mysql disponible" width="800">
+  <p align="center"><em>Instancia de Amazon RDS for MySQL `trazza-mysql` disponible, sin puerta de enlace a Internet.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-deploy-amplify-landing.png" alt="Historial de implementaciones del Landing Page en AWS Amplify" width="800">
+  <p align="center"><em>AWS Amplify, Landing Page: implementación 4 realizada desde la rama `main`.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-deploy-amplify-webapp.png" alt="Historial de implementaciones de la Web Application en AWS Amplify" width="800">
+  <p align="center"><em>AWS Amplify, Web Application: implementación 4 realizada desde la rama `main`.</em></p>
+</div>
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
