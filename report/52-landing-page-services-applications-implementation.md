@@ -42,7 +42,13 @@ Los aspectos del Sprint 1 son la implementación del Landing Page, el diseño de
 El objetivo del Sprint 1 fue publicar la primera versión del Landing Page. Las User Stories se descompusieron en tareas de 4 a 8 horas.
  
  
-**URL público del Board:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+**URL público del Board:** [https://trello.com/b/jpAyaxkv/nexuslibre-sprint-backlog-1](https://trello.com/b/jpAyaxkv/nexuslibre-sprint-backlog-1)
+
+**Product Backlog en Jira:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+
+<div align="center">
+  <img src="../assets/images/chapter5/trello/sprint-backlog-1.png" alt="Sprint Backlog 1 en Trello" width="800">
+</div>
  
 | Sprint # | Sprint 1 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -151,7 +157,13 @@ En esta sección se presentan los líderes y colaboradores responsables de los p
 
 En esta sección se detallan las User Stories y las tareas seleccionadas para el Sprint 2, cuyo foco fue desplegar la primera versión funcional de la Web Application (Frontend) e implementar las vistas principales de registro, inicio de sesión y gestión de solicitudes básicas.
 
-**URL público del Board:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiODY4YWQ1NTBiM2VkNGYzOTkwZmMxMjY1MWE1MGEwYTciLCJwIjoiaiJ9](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiODY4YWQ1NTBiM2VkNGYzOTkwZmMxMjY1MWE1MGEwYTciLCJwIjoiaiJ9)
+**URL público del Board:** [https://trello.com/b/ImsF3Joq/nexuslibre-sprint-backlog-2](https://trello.com/b/ImsF3Joq/nexuslibre-sprint-backlog-2)
+
+**Product Backlog en Jira:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiODY4YWQ1NTBiM2VkNGYzOTkwZmMxMjY1MWE1MGEwYTciLCJwIjoiaiJ9](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiODY4YWQ1NTBiM2VkNGYzOTkwZmMxMjY1MWE1MGEwYTciLCJwIjoiaiJ9)
+
+<div align="center">
+  <img src="../assets/images/chapter5/trello/sprint-backlog-2.png" alt="Sprint Backlog 2 en Trello" width="800">
+</div>
 
 | Sprint # | Sprint 2 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -287,7 +299,13 @@ En el Sprint 3 los aspectos corresponden a los bounded contexts de la solución,
 
 El objetivo del Sprint 3 fue contar con una plataforma funcional de punta a punta: Web Services en Java desplegados en AWS y una Web Application en Angular integrada con ellos. Las User Stories del Sprint se agrupan por bounded context.
 
-**URL público del Board:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+**URL público del Board:** [https://trello.com/b/AWYse14w/nexuslibre-sprint-backlog-3](https://trello.com/b/AWYse14w/nexuslibre-sprint-backlog-3)
+
+**Product Backlog en Jira:** [https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog](https://trazza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+
+<div align="center">
+  <img src="../assets/images/chapter5/trello/sprint-backlog-3.png" alt="Sprint Backlog 3 en Trello" width="800">
+</div>
 
 | Sprint # | Sprint 3 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
