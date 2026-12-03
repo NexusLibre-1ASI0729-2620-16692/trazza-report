@@ -34,7 +34,7 @@ Los aspectos del Sprint 1 son la implementación del Landing Page, el diseño de
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | L |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | C | L | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
  
 #### 5.2.1.3. Sprint Backlog 1
@@ -96,6 +96,7 @@ En el Sprint 1 se creó la aplicación en AWS Amplify Hosting y se conectó con 
 <div align="center">
   <img src="../assets/images/trazzalandingpagedesplegada.jpeg" alt="Landing Page v1 deployed on AWS Amplify" width="800">
 </div>
+
 #### 5.2.1.8. Team Collaboration Insights during Sprint
  
 En el Sprint 1 el equipo trabajó en dos repositorios. En `Trazza-landingPage` se registraron 2 commits: Pezo Castilla, Maria Jose (estructura inicial) y Peñaranda Caldas, Gabriel Augusto (primera versión completa), ambos directamente en `main`. En `Trazza-report` cada sección del informe se trabajó en su rama `feature/*` y se integró a `develop` mediante Pull Requests, con commits de los cinco integrantes.
@@ -103,14 +104,6 @@ En el Sprint 1 el equipo trabajó en dos repositorios. En `Trazza-landingPage` s
 Los gráficos de Contributors muestran las contribuciones semanales de cada integrante. Las barras de las semanas del 7 y 14 de septiembre corresponden al Sprint 1.
  
 <div align="center">
-  <img src="../assets/images/chapter5/insights-landing-contributors.png" alt="GitHub Insights - Trazza-landingPage contributors" width="800">
-  <br><br>
-  <img src="../assets/images/chapter5/insights-report-contributors.png" alt="GitHub Insights - upc-pre-202620-1asi0729-16692-NexusLibre-report contributors" width="800">
-  <br><br>
-  <img src="../assets/images/chapter5/sprint1-commits-landing.png" alt="Trazza-landingPage commits during Sprint 1" width="800">
-  <br><br>
-  <img src="../assets/images/chapter5/sprint1-commits-report.png" alt="upc-pre-202620-1asi0729-16692-NexusLibre-report commits during Sprint 1" width="800">
-  <br><br>
   <img src="../assets/images/chapter5/sprint1-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 1" width="800">
   <p align="center"><em>Contributors de trazza-report en `develop`: 48 commits sin merge durante el Sprint 1. Fabricio Lozano (17), Gabriel Peñaranda (15), Maria Jose Pezo (10), Rodrigo Vite (5) y una cuenta adicional de Gabriel (1).</em></p>
   <br><br>
@@ -156,7 +149,7 @@ En esta sección se presentan los líderes y colaboradores responsables de los p
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | L | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | C | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2124 | C | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
 
 #### 5.2.2.3. Sprint Backlog 2
@@ -290,7 +283,7 @@ En el Sprint 3 los aspectos corresponden a los bounded contexts de la solución,
 | Checalla Apaza, Emanuel Renato | Emanuelca135 / Petalia-Cosmetica | C | C | C | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | C | C | L | C | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | C | C | L | C | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | L | C | C | C | L |
+| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | L | C | C | C | L |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C | C | L | C |
 
 #### 5.2.3.3. Sprint Backlog 3
@@ -457,15 +450,15 @@ En el Sprint 3 el equipo trabajó en los repositorios `webservice` y `Trazza-web
 | Checalla Apaza, Emanuel Renato | Emanuelca135 / Petalia-Cosmetica | webservice | 14 | Controladores REST de autenticación y gestión de flota del bounded context IAM. |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | webservice / Trazza-webApp | 53 | Bounded context Billing (suscripciones y planes) y traducciones del módulo de pagos en la Web Application. |
 | Pezo Castilla, Maria Jose | MariaJosePezo | webservice | 64 | Bounded context Execution (viajes, seguimiento e incidentes) y sus pruebas unitarias. |
-| Peñaranda Caldas, Gabriel Augusto | gapc2024 | webservice / Trazza-webApp | 130 | Bounded contexts IAM y Matchmaking, módulo `shared`, documentación OpenAPI, integración de la Web Application con la API, releases y despliegue en AWS. |
+| Peñaranda Caldas, Gabriel Augusto | gapc2124 | webservice / Trazza-webApp | 130 | Bounded contexts IAM y Matchmaking, módulo `shared`, documentación OpenAPI, integración de la Web Application con la API, releases y despliegue en AWS. |
 | Vite Celis, Rodrigo Matias | rodriznnn | webservice / Trazza-webApp | 26 | Bounded context Reputation (calificaciones y puntos de lealtad) y su opción en el menú de la Web Application. |
 
-Las siguientes capturas muestran el resumen de actividad, el gráfico de ramas y las contribuciones de cada integrante en el repositorio `webservice`. Los commits de Checalla Apaza, Emanuel Renato aparecen repartidos entre sus cuentas `Petalia-Cosmetica` y `Emanuelca135`.
+Los gráficos de Contributors muestran las contribuciones semanales de cada integrante. La barra de la semana del 9 de noviembre corresponde al Sprint 3.
 
 <div align="center">
-  <img src="../assets/images/chapter5/sprint3-insights-overview.png" alt="GitHub Insights - Pulse del repositorio webservice en el Sprint 3" width="800">
+  <img src="../assets/images/chapter5/sprint3-webservice-contributors.png" alt="GitHub Insights, contribuidores de webservice durante el Sprint 3" width="800">
+  <p align="center"><em>Contributors de webservice en `main`, sin contar merges: Gabriel Peñaranda (130), Maria Jose Pezo (64), Fabricio Lozano (53), Rodrigo Vite (26) y Emanuel Checalla (14, repartidos entre `Petalia-Cosmetica` con 13 y `Emanuelca135` con 1).</em></p>
   <br><br>
-  <img src="../assets/images/chapter5/sprint3-network-graph.png" alt="GitHub Insights - Network graph del repositorio webservice" width="800">
-  <br><br>
-  <img src="../assets/images/chapter5/sprint3-insights-contributors.png" alt="GitHub Insights - Contributors del repositorio webservice" width="800">
+  <img src="../assets/images/chapter5/sprint3-webservice-network-graph.png" alt="GitHub Insights, grafo de ramas de webservice durante el Sprint 3" width="800">
+  <p align="center"><em>Network Graph de webservice: cada bounded context se trabajó en su rama `feature/*`, como `feature/shared` y `feature/service-execution-monitoring`, y luego se integró a `develop`.</em></p>
 </div>
