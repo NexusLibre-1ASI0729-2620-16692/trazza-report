@@ -34,7 +34,7 @@ Los aspectos del Sprint 1 son la implementación del Landing Page, el diseño de
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | L |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | C | L | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
  
 #### 5.2.1.3. Sprint Backlog 1
@@ -155,7 +155,7 @@ En esta sección se presentan los líderes y colaboradores responsables de los p
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | L | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | L | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | C | C | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | C | C | C |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C |
 
 #### 5.2.2.3. Sprint Backlog 2
@@ -295,7 +295,7 @@ En el Sprint 3 los aspectos corresponden a los bounded contexts de la solución,
 | Checalla Apaza, Emanuel Renato | Emanuelca135 / Petalia-Cosmetica | C | C | C | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | C | C | L | C | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | C | C | L | C | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | L | C | C | C | L |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | L | C | C | C | L |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C | C | L | C |
 
 #### 5.2.3.3. Sprint Backlog 3
@@ -468,7 +468,7 @@ En el Sprint 3 el equipo trabajó en los repositorios `webservice` y `Trazza-web
 | Checalla Apaza, Emanuel Renato | Emanuelca135 / Petalia-Cosmetica | webservice | 14 | Controladores REST de autenticación y gestión de flota del bounded context IAM. |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | webservice / Trazza-webApp | 53 | Bounded context Billing (suscripciones y planes) y traducciones del módulo de pagos en la Web Application. |
 | Pezo Castilla, Maria Jose | MariaJosePezo | webservice | 64 | Bounded context Execution (viajes, seguimiento e incidentes) y sus pruebas unitarias. |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | webservice / Trazza-webApp | 130 | Bounded contexts IAM y Matchmaking, módulo `shared`, documentación OpenAPI, integración de la Web Application con la API, releases y despliegue en AWS. |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | webservice / Trazza-webApp | 130 | Bounded contexts IAM y Matchmaking, módulo `shared`, documentación OpenAPI, integración de la Web Application con la API, releases y despliegue en AWS. |
 | Vite Celis, Rodrigo Matias | rodriznnn | webservice / Trazza-webApp | 26 | Bounded context Reputation (calificaciones y puntos de lealtad) y su opción en el menú de la Web Application. |
 
 Los gráficos de Contributors muestran las contribuciones semanales de cada integrante. La barra de la semana del 9 de noviembre corresponde al Sprint 3.
