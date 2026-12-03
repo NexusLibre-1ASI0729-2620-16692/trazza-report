@@ -5,280 +5,279 @@ skinparam classAttributeIconSize 0
 hide empty members
 left to right direction
 
-package "Service Execution & Monitoring Bounded Context" as bc3 {
-  package "Domain" as bc3_Domain {
-    package "Aggregates" as bc3_Domain_Aggregates {
+package "Service Execution & Monitoring Bounded Context" as bc1 {
+  package "Domain" as bc1_Domain {
+    package "Aggregates" as bc1_Domain_Aggregates {
       class DeviationAlert <<aggregate root>> {
-          + Id: ulong
-          + TripId: ulong
-          + Latitude: double
-          + Longitude: double
-          + DeviationKm: decimal
-          + DetectedAt: DateTime
-          + NotifiedAt: DateTime?
-          + AcknowledgedAt: DateTime?
-      }
+          - id: Long
+          - tripId: Long
+          - location: GeoLocation
+          - deviationKm: BigDecimal
+          - detectedAt: Instant
+          - notifiedAt: Instant
+          - acknowledgedAt: Instant
 
+          # DeviationAlert()
+          + DeviationAlert(tripId: Long, location: GeoLocation, deviationKm: BigDecimal, now: Instant)
+          + acknowledge(now: Instant): void
+      }
       class Incident <<aggregate root>> {
-          - _evidences: List<IncidentEvidence>
-          + Id: ulong
-          + TripId: ulong
-          + ReportedByUserId: ulong
-          + Type: IncidentType
-          + Description: string
-          + Status: IncidentStatus
-          + Resolution: string?
-          + ReportedAt: DateTime
-          + ResolvedAt: DateTime?
-          + Evidences: IReadOnlyCollection<IncidentEvidence>
+          - id: Long
+          - tripId: Long
+          - reportedByUserId: Long
+          - type: IncidentType
+          - description: String
+          - status: IncidentStatus
+          - resolution: String
+          - reportedAt: Instant
+          - resolvedAt: Instant
+          - evidences: List<IncidentEvidence>
 
           # Incident()
-          + Incident(tripId: ulong, reportedByUserId: ulong, type: IncidentType, description: string, now: DateTime)
-          + AddEvidence(s3Key: string, now: DateTime): IncidentEvidence
-          + Resolve(resolution: string, now: DateTime): void
+          + Incident(tripId: Long, reportedByUserId: Long, type: IncidentType, description: String, now: Instant)
+          + getEvidences(): List<IncidentEvidence>
+          + addEvidence(s3Key: String, now: Instant): IncidentEvidence
+          + resolve(resolutionText: String, now: Instant): void
       }
-
-      class IncidentEvidence <<entity>> {
-          + Id: ulong
-          + IncidentId: ulong
-          + S3Key: string
-          + UploadedAt: DateTime
-
-          # IncidentEvidence()
-          + IncidentEvidence(incidentId: ulong, s3Key: string, uploadedAt: DateTime)
-      }
-
       class IotDevice <<aggregate root>> {
-          + Id: ulong
-          + SerialNumber: string
-          + Status: IotDeviceStatus
-          + AssignedVehicleId: ulong?
-          + LoanedAt: DateTime?
-          + CreatedAt: DateTime
+          - id: Long
+          - serialNumber: String
+          - status: IotDeviceStatus
+          - assignedVehicleId: Long
+          - loanedAt: Instant
+          - createdAt: Instant
 
           # IotDevice()
-          + IotDevice(serialNumber: string)
-          + LoanTo(vehicleId: ulong, now: DateTime): void
-          + Return(): void
+          + IotDevice(id: Long, serialNumber: String)
+          + loanTo(vehicleId: Long, now: Instant): void
+          + returnDevice(): void
       }
-
       class TrackingPoint <<aggregate root>> {
-          + Id: ulong
-          + TripId: ulong
-          + Latitude: double
-          + Longitude: double
-          + SpeedKmh: decimal?
-          + Source: TrackingSource
-          + RecordedAt: DateTime
-      }
+          - id: Long
+          - tripId: Long
+          - location: GeoLocation
+          - speedKmh: BigDecimal
+          - source: TrackingSource
+          - recordedAt: Instant
 
+          # TrackingPoint()
+          + TrackingPoint(tripId: Long, location: GeoLocation, speedKmh: BigDecimal, source: TrackingSource, recordedAt: Instant)
+      }
       class Trip <<aggregate root>> {
-          - _history: List<TripStatusChange>
-          + Id: ulong
-          + PublicId: Guid
-          + MatchProposalId: ulong
-          + DriverId: ulong?
-          + AgreedRate: decimal
-          + Currency: string
-          + Status: TripStatus
-          + PickedUpAt: DateTime?
-          + DeliveredAt: DateTime?
-          + ConfirmedAt: DateTime?
-          + CancelledAt: DateTime?
-          + CancelledByUserId: ulong?
-          + CancellationReason: string?
-          + TotalDistanceKm: decimal?
-          + CreatedAt: DateTimeOffset?
-          + UpdatedAt: DateTimeOffset?
-          + History: IReadOnlyCollection<TripStatusChange>
-          + IsClosed: bool
-          + IsOnTheRoad: bool
+          - id: Long
+          - publicId: UUID
+          - matchProposalId: Long
+          - driverId: Long
+          - agreedRate: BigDecimal
+          - currency: String
+          - status: TripStatus
+          - pickedUpAt: Instant
+          - deliveredAt: Instant
+          - confirmedAt: Instant
+          - cancelledAt: Instant
+          - cancelledByUserId: Long
+          - cancellationReason: String
+          - totalDistanceKm: BigDecimal
+          - history: List<TripStatusChange>
 
           # Trip()
-          + Trip(matchProposalId: ulong, driverId: ulong?, agreedRate: decimal, currency: string, createdByUserId: ulong, now: DateTime)
-          + AssignDriver(driverId: ulong): Result<Trip, CommandError>
-          + PickUp(userId: ulong, now: DateTime): Result<Trip, CommandError>
-          + RegisterMovement(addedDistanceKm: double, userId: ulong, now: DateTime): void
-          + Deliver(userId: ulong, now: DateTime): Result<Trip, CommandError>
-          + Confirm(userId: ulong, now: DateTime): Result<Trip, CommandError>
-          + Cancel(userId: ulong, reason: string, now: DateTime): Result<Trip, CommandError>
-          - ChangeStatus(status: TripStatus, userId: ulong, now: DateTime): Trip
+          + Trip(matchProposalId: Long, driverId: Long, agreedRate: BigDecimal, currency: String, createdByUserId: Long, now: Instant)
+          + getHistory(): List<TripStatusChange>
+          + isClosed(): boolean
+          + isOnTheRoad(): boolean
+          + assignDriver(newDriverId: Long): Result<Trip>
+          + pickUp(userId: Long, now: Instant): Result<Trip>
+          + registerMovement(addedDistanceKm: double, userId: Long, now: Instant): void
+          + deliver(userId: Long, now: Instant): Result<Trip>
+          + confirm(userId: Long, now: Instant): Result<Trip>
+          + cancel(userId: Long, reason: String, now: Instant): Result<Trip>
       }
+    }
+    package "Entities" as bc1_Domain_Entities {
+      class IncidentEvidence <<entity>> {
+          - id: Long
+          - s3Key: String
+          - uploadedAt: Instant
 
+          # IncidentEvidence()
+          + IncidentEvidence(s3Key: String, uploadedAt: Instant)
+      }
       class TripStatusChange <<entity>> {
-          + Id: ulong
-          + TripId: ulong
-          + FromStatus: string?
-          + ToStatus: string
-          + ChangedByUserId: ulong?
-          + ChangedAt: DateTime
+          - id: Long
+          - fromStatus: String
+          - toStatus: String
+          - changedByUserId: Long
+          - changedAt: Instant
 
           # TripStatusChange()
-          + TripStatusChange(fromStatus: TripStatus?, toStatus: TripStatus, changedByUserId: ulong?, changedAt: DateTime)
+          + TripStatusChange(fromStatus: TripStatus, toStatus: TripStatus, changedByUserId: Long, changedAt: Instant)
       }
-
     }
-    package "Repositories" as bc3_Domain_Repositories {
-      interface IDeviationAlertRepository <<repository>> {
-          + AddAsync(alert: DeviationAlert, cancellationToken: CancellationToken): Task<DeviationAlert>
-          + ListByTripAsync(tripId: ulong, cancellationToken: CancellationToken): Task<List<DeviationAlert>>
-          + FindLastOpenAsync(tripId: ulong, cancellationToken: CancellationToken): Task<DeviationAlert?>
-          + AcknowledgeAsync(alertId: ulong, tripId: ulong, now: DateTime, cancellationToken: CancellationToken): Task<bool>
-      }
-
-      interface IIncidentRepository <<repository>> {
-          + ListByTripAsync(tripId: ulong, cancellationToken: CancellationToken): Task<List<Incident>>
-          + FindWithEvidencesAsync(incidentId: ulong, tripId: ulong, cancellationToken: CancellationToken): Task<Incident?>
-      }
-
-      interface IIotDeviceRepository <<repository>> {
-          + ListAvailableAsync(count: int, cancellationToken: CancellationToken): Task<List<IotDevice>>
-          + ListByVehicleIdsAsync(vehicleIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<IotDevice>>
-      }
-
-      interface ITrackingPointRepository <<repository>> {
-          + AddAsync(point: TrackingPoint, cancellationToken: CancellationToken): Task<TrackingPoint>
-          + ListByTripAsync(tripId: ulong, cancellationToken: CancellationToken): Task<List<TrackingPoint>>
-          + FindLastAsync(tripId: ulong, cancellationToken: CancellationToken): Task<TrackingPoint?>
-      }
-
-      interface ITripRepository <<repository>> {
-          + FindByPublicIdAsync(publicId: Guid, includeHistory: bool, cancellationToken: CancellationToken): Task<Trip?>
-          + FindByProposalIdAsync(matchProposalId: ulong, cancellationToken: CancellationToken): Task<Trip?>
-          + ListByProposalIdsAsync(matchProposalIds: IReadOnlyCollection<ulong>, cancellationToken: CancellationToken): Task<List<Trip>>
-      }
-
-    }
-    package "Services" as bc3_Domain_Services {
-      interface IExecutionQueryService <<query service>> {
-          + ListMyTripsAsync(userId: ulong, ct: CancellationToken): Task<List<TripView>>
-          + GetTripAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<TripView, CommandError>>
-          + ListHistoryAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<List<TripStatusChange>, CommandError>>
-          + ListTrackingPointsAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<List<TrackingPoint>, CommandError>>
-          + ListDeviationAlertsAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<List<DeviationAlert>, CommandError>>
-          + ListIncidentsAsync(userId: ulong, tripId: Guid, ct: CancellationToken): Task<Result<List<Incident>, CommandError>>
-          + ListMyIotDevicesAsync(userId: ulong, ct: CancellationToken): Task<List<IotDeviceView>>
-      }
-
-      interface IIncidentCommandService <<command service>> {
-          + Handle(command: ReportIncidentCommand, ct: CancellationToken): Task<Result<Incident, CommandError>>
-          + Handle(command: AddIncidentEvidenceCommand, ct: CancellationToken): Task<Result<Incident, CommandError>>
-          + Handle(command: ResolveIncidentCommand, ct: CancellationToken): Task<Result<Incident, CommandError>>
-      }
-
-      interface ITrackingCommandService <<command service>> {
-          + Handle(command: RecordTrackingPointCommand, ct: CancellationToken): Task<Result<TrackingResult, CommandError>>
-          + Handle(command: AcknowledgeDeviationAlertCommand, ct: CancellationToken): Task<Result<bool, CommandError>>
-      }
-
-      interface ITripCommandService <<command service>> {
-          + Handle(command: AssignDriverCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
-          + Handle(command: PickUpTripCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
-          + Handle(command: DeliverTripCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
-          + Handle(command: ConfirmTripCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
-          + Handle(command: CancelTripCommand, ct: CancellationToken): Task<Result<TripView, CommandError>>
-      }
-
-    }
-    package "Value Objects" as bc3_Domain_ValueObjects {
+    package "Value Objects" as bc1_Domain_ValueObjects {
       enum IncidentStatus {
-          Open
-          InReview
-          Resolved
+          OPEN
+          IN_REVIEW
+          RESOLVED
       }
-
       enum IncidentType {
-          Damaged
-          Incomplete
-          Delay
-          Other
+          DAMAGED
+          INCOMPLETE
+          DELAY
+          OTHER
       }
-
       enum IotDeviceStatus {
-          Available
-          Loaned
-          Maintenance
-          Retired
+          AVAILABLE
+          LOANED
+          MAINTENANCE
+          RETIRED
       }
-
       enum TrackingSource {
-          Phone
-          Iot
+          PHONE
+          IOT
       }
-
       enum TripStatus {
-          Scheduled
-          PickedUp
-          InTransit
-          Delivered
-          Confirmed
-          Cancelled
+          SCHEDULED
+          PICKED_UP
+          IN_TRANSIT
+          DELIVERED
+          CONFIRMED
+          CANCELLED
       }
-
+    }
+    package "Services" as bc1_Domain_Services {
+      interface ExecutionQueryService <<service>> {
+          + listMyTrips(userId: Long): List<TripView>
+          + getTrip(userId: Long, tripId: UUID): Result<TripView>
+          + listHistory(userId: Long, tripId: UUID): Result<List<TripStatusChange>>
+          + listTrackingPoints(userId: Long, tripId: UUID): Result<List<TrackingPoint>>
+          + listDeviationAlerts(userId: Long, tripId: UUID): Result<List<DeviationAlert>>
+          + listIncidents(userId: Long, tripId: UUID): Result<List<Incident>>
+          + listMyIotDevices(userId: Long): List<IotDeviceView>
+      }
+      interface IncidentCommandService <<service>> {
+          + handle(command: ReportIncidentCommand): Result<Incident>
+          + handle(command: AddIncidentEvidenceCommand): Result<Incident>
+          + handle(command: ResolveIncidentCommand): Result<Incident>
+      }
+      class IotDeviceView <<read model>> {
+          + device: IotDevice
+          + vehiclePublicId: UUID
+          + vehiclePlate: String
+      }
+      interface TrackingCommandService <<service>> {
+          + handle(command: RecordTrackingPointCommand): Result<TrackingResult>
+          + handle(command: AcknowledgeDeviationAlertCommand): Result<Boolean>
+      }
+      class TrackingResult <<read model>> {
+          + point: TrackingPoint
+          + alert: DeviationAlert
+          + tripStatus: String
+      }
+      interface TripCommandService <<service>> {
+          + handle(command: AssignDriverCommand): Result<TripView>
+          + handle(command: PickUpTripCommand): Result<TripView>
+          + handle(command: DeliverTripCommand): Result<TripView>
+          + handle(command: ConfirmTripCommand): Result<TripView>
+          + handle(command: CancelTripCommand): Result<TripView>
+      }
+      class TripView <<read model>> {
+          + trip: Trip
+          + context: TripContextSnapshot
+          + carrierUserId: Long
+          + carrierName: String
+          + carrierPhone: String
+          + merchantUserId: Long
+          + merchantName: String
+          + merchantPhone: String
+          + vehiclePublicId: UUID
+          + vehiclePlate: String
+          + driverName: String
+          + lastPoint: TrackingPoint
+          + openAlerts: int
+          + isCarrier: boolean
+      }
     }
   }
-  package "Interfaces" as bc3_Interfaces {
-    package "Controllers" as bc3_Interfaces_Controllers {
+  package "Infrastructure" as bc1_Infrastructure {
+    package "Repositories" as bc1_Infrastructure_Repositories {
+      interface DeviationAlertRepository <<repository>> {
+          + findByTripIdOrderByDetectedAtDesc(tripId: Long): List<DeviationAlert>
+          + findFirstByTripIdAndAcknowledgedAtIsNullOrderByDetectedAtDesc(tripId: Long): Optional<DeviationAlert>
+          + findByIdAndTripId(id: Long, tripId: Long): Optional<DeviationAlert>
+          + countByTripIdAndAcknowledgedAtIsNull(tripId: Long): long
+      }
+      interface IncidentRepository <<repository>> {
+          + findByTripIdOrderByReportedAtDesc(tripId: Long): List<Incident>
+          + findByIdAndTripId(id: Long, tripId: Long): Optional<Incident>
+      }
+      interface IotDeviceRepository <<repository>> {
+          + findByStatusAndAssignedVehicleIdIsNullOrderById(status: IotDeviceStatus, limit: Limit): List<IotDevice>
+          + findByAssignedVehicleIdIn(vehicleIds: Collection<Long>): List<IotDevice>
+      }
+      interface TrackingPointRepository <<repository>> {
+          + findByTripIdOrderByRecordedAtAscIdAsc(tripId: Long): List<TrackingPoint>
+          + findFirstByTripIdOrderByRecordedAtDescIdDesc(tripId: Long): Optional<TrackingPoint>
+      }
+      interface TripRepository <<repository>> {
+          + findByPublicId(publicId: UUID): Optional<Trip>
+          + findByMatchProposalId(matchProposalId: Long): Optional<Trip>
+          + findByMatchProposalIdIn(matchProposalIds: Collection<Long>): List<Trip>
+      }
+    }
+  }
+  package "Interfaces" as bc1_Interfaces {
+    package "Controllers" as bc1_Interfaces_Controllers {
       class IotDevicesController <<controller>> {
-          - queryService: IExecutionQueryService
-          - localizer: IStringLocalizer<SharedResource>
-
-          + ListMine(ct: CancellationToken): Task<IActionResult>
+          + IotDevicesController(queryService: ExecutionQueryService)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
       }
-
       class TripsController <<controller>> {
-          - tripCommandService: ITripCommandService
-          - trackingCommandService: ITrackingCommandService
-          - incidentCommandService: IIncidentCommandService
-          - queryService: IExecutionQueryService
-          - localizer: IStringLocalizer<SharedResource>
-          - UserId: ulong
-
-          + ListMine(ct: CancellationToken): Task<IActionResult>
-          + Get(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + History(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + AssignDriver(tripId: Guid, resource: AssignDriverResource, ct: CancellationToken): Task<IActionResult>
-          + PickUp(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + Deliver(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + Confirm(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + Cancel(tripId: Guid, resource: CancelTripResource, ct: CancellationToken): Task<IActionResult>
-          + ListTrackingPoints(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + RecordTrackingPoint(tripId: Guid, resource: RecordTrackingPointResource, ct: CancellationToken): Task<IActionResult>
-          + ListDeviationAlerts(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + AcknowledgeDeviationAlert(tripId: Guid, alertId: ulong, ct: CancellationToken): Task<IActionResult>
-          + ListIncidents(tripId: Guid, ct: CancellationToken): Task<IActionResult>
-          + ReportIncident(tripId: Guid, resource: ReportIncidentResource, ct: CancellationToken): Task<IActionResult>
-          + AddIncidentEvidence(tripId: Guid, incidentId: ulong, resource: AddIncidentEvidenceResource, ct: CancellationToken): Task<IActionResult>
-          + ResolveIncident(tripId: Guid, incidentId: ulong, resource: ResolveIncidentResource, ct: CancellationToken): Task<IActionResult>
+          + TripsController(tripCommandService: TripCommandService, trackingCommandService: TrackingCommandService, incidentCommandService: IncidentCommandService, queryService: ExecutionQueryService, results: RestResults)
+          + listMine(user: AuthenticatedUser): ResponseEntity<Object>
+          + get(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + history(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + assignDriver(user: AuthenticatedUser, tripId: UUID, resource: AssignDriverResource): ResponseEntity<Object>
+          + pickUp(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + deliver(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + confirm(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + cancel(user: AuthenticatedUser, tripId: UUID, resource: CancelTripResource): ResponseEntity<Object>
+          + listTrackingPoints(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + recordTrackingPoint(user: AuthenticatedUser, tripId: UUID, resource: RecordTrackingPointResource): ResponseEntity<Object>
+          + listDeviationAlerts(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + acknowledgeDeviationAlert(user: AuthenticatedUser, tripId: UUID, alertId: Long): ResponseEntity<Object>
+          + listIncidents(user: AuthenticatedUser, tripId: UUID): ResponseEntity<Object>
+          + reportIncident(user: AuthenticatedUser, tripId: UUID, resource: ReportIncidentResource): ResponseEntity<Object>
+          + addIncidentEvidence(user: AuthenticatedUser, tripId: UUID, incidentId: Long, resource: AddIncidentEvidenceResource): ResponseEntity<Object>
+          + resolveIncident(user: AuthenticatedUser, tripId: UUID, incidentId: Long, resource: ResolveIncidentResource): ResponseEntity<Object>
       }
-
     }
   }
 }
 
-Incident "1" *-- "0..*" IncidentEvidence : evidences
-Incident "1" --> "1" IncidentType : type
-Incident "1" --> "1" IncidentStatus : status
-IotDevice "1" --> "1" IotDeviceStatus : status
-Trip "1" *-- "0..*" TripStatusChange : history
-Trip "1" --> "1" TripStatus : status
-TrackingPoint "1" --> "1" TrackingSource : source
-TripsController "1" --> "1" ITripCommandService : tripCommandService
-TripsController "1" --> "1" ITrackingCommandService : trackingCommandService
-TripsController "1" --> "1" IIncidentCommandService : incidentCommandService
-TripsController "1" --> "1" IExecutionQueryService : queryService
-IotDevicesController "1" --> "1" IExecutionQueryService : queryService
-ITripRepository ..> Trip : manages
-ITrackingPointRepository ..> TrackingPoint : uses / manages
-IDeviationAlertRepository ..> DeviationAlert : uses / manages
-IIncidentRepository ..> Incident : manages
-IIotDeviceRepository ..> IotDevice : manages
-IIncidentCommandService ..> Incident : returns
-IExecutionQueryService ..> TripStatusChange : returns
-IExecutionQueryService ..> TrackingPoint : returns
-IExecutionQueryService ..> DeviationAlert : returns
-IExecutionQueryService ..> Incident : returns
-TrackingPoint "0..*" --> "1" Trip : tripId
 DeviationAlert "0..*" --> "1" Trip : tripId
 Incident "0..*" --> "1" Trip : tripId
+Incident "1" --> "1" IncidentType : type
+Incident "1" --> "1" IncidentStatus : status
+Incident "1" *-- "0..*" IncidentEvidence : evidences
+IotDevice "1" --> "1" IotDeviceStatus : status
+TrackingPoint "0..*" --> "1" Trip : tripId
+TrackingPoint "1" --> "1" TrackingSource : source
+Trip "1" --> "1" TripStatus : status
+Trip "1" *-- "0..*" TripStatusChange : history
+ExecutionQueryService ..> TripStatusChange : returns
+ExecutionQueryService ..> TrackingPoint : returns
+ExecutionQueryService ..> DeviationAlert : returns
+ExecutionQueryService ..> Incident : returns
+IncidentCommandService ..> Incident : returns
+DeviationAlertRepository ..> DeviationAlert : manages
+IncidentRepository ..> Incident : manages
+IotDeviceRepository ..> IotDevice : manages
+TrackingPointRepository ..> TrackingPoint : manages
+TripRepository ..> Trip : manages
+IotDevicesController "1" --> "1" ExecutionQueryService : queryService
+TripsController "1" --> "1" TripCommandService : tripCommandService
+TripsController "1" --> "1" TrackingCommandService : trackingCommandService
+TripsController "1" --> "1" IncidentCommandService : incidentCommandService
+TripsController "1" --> "1" ExecutionQueryService : queryService
+
 @enduml
