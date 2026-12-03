@@ -89,6 +89,8 @@ A continuación se presenta el **Context Diagram** (Nivel 1), el cual ilustra de
 **Diagram key**
 ![C4 Context Diagram - Key](../assets/images/chapter4/domain-drive-architecture/SystemContext-key.png)
 
+Los actores son el transportista y el emprendedor (MYPE). En la implementación actual, la verificación de identidad con RENIEC, el cobro de las suscripciones y la telemetría de los dispositivos IoT se simulan dentro de la propia plataforma. Además, Trazza no procesa el pago del flete: el emprendedor lo registra y el transportista confirma que lo recibió.
+
 
 ### 4.6.3. Software Architecture Container Diagrams
 
@@ -98,9 +100,17 @@ Haciendo un acercamiento, el **Container diagram** (Nivel 2) detalla las aplicac
 
 **Diagram key**
 ![C4 Container Diagram - Key](../assets/images/chapter4/domain-drive-architecture/Containers-key.png)
+
+Los contenedores del sistema son los siguientes:
+
+- **Landing Page:** sitio estático en HTML5, CSS3 y JavaScript, publicado en AWS Amplify Hosting.
+- **Single-Page Application:** aplicación web en Angular 22 con TypeScript, Angular Material y Leaflet, publicada en AWS Amplify Hosting. Consume la API con JSON sobre HTTPS y JWT.
+- **API Application:** RESTful Web Services en Java 21 con Spring Boot y Spring Data JPA, publicados en Amazon EC2 detrás de Amazon CloudFront y documentados con OpenAPI (Swagger UI).
+- **Database:** MySQL 8 en Amazon RDS.
+
 ### 4.6.4. Software Architecture Components Diagrams
 
-A continuación se detalla la arquitectura interna de los dos contenedores principales de la plataforma Trazza, ilustrando cómo las responsabilidades se distribuyen a nivel de código fuente.
+A continuación se detalla la arquitectura interna de los dos contenedores principales de la plataforma Trazza, ilustrando cómo las responsabilidades se distribuyen a nivel de código fuente. En ambos contenedores hay un componente por bounded context (IAM & Profiles, Matchmaking & Routing, Service Execution & Monitoring, Payment & Billing y Loyalty & Reputation) y un Shared Kernel. En la API, los bounded contexts se comunican entre sí mediante fachadas de capa anticorrupción (ACL).
 
 #### 4.6.4.1. Frontend Web Application Components
 
