@@ -6,4 +6,4 @@ En esta sección se presenta el Video About-the-Product de Trazza, dirigido a lo
 
 **URL del video en YouTube:** [Video About-the-Product de Trazza](https://youtu.be/kD_dcdKhe8E)
 
-**Duración:**
+**Duración:** 1 minuto con 33 segundos (1:33).
