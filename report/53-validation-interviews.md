@@ -89,6 +89,10 @@ En esta sección se define, por cada segmento objetivo, cómo se realizarán las
 
 En esta sección se registran las entrevistas de validación realizadas con usuarios de cada segmento objetivo, siguiendo el guion de la sección 5.3.1. Las sesiones las realizó el mismo equipo sobre el mismo producto Trazza, con los mismos segmentos, user flows y guion de preguntas, y se utilizan aquí como evidencia de validación. Cada entrevistado revisó el Landing Page y la Web Application desplegada al momento de la sesión y luego respondió las preguntas del guion. Las sesiones se encuentran en un único video publicado en Microsoft Stream; las columnas Inicio y Duración indican el tramo de cada entrevista dentro de ese video.
 
+**Video de las entrevistas de validación:** `upc-pre-202620-1asi0729-16692-NexusLibre-validation-sprint-4.mp4`
+
+**URL en Microsoft Stream:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 Esta sección presenta la evaluación de la experiencia de usuario de **Trazza** según heurísticas de usabilidad (Nielsen), principios de Inclusive Design y criterios de Arquitectura de Información (Morville), siguiendo la estructura del Anexo D.
