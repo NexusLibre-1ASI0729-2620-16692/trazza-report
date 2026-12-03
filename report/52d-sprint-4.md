@@ -27,7 +27,7 @@ Los aspectos del Sprint 4 corresponden a las Technical Stories. La asignación s
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | C | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | C | L | C | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | C | C | C | L | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | C | C | C | L | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | C | L | C | C | C | L |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C | L | C | C |
 
@@ -202,7 +202,7 @@ La siguiente tabla cuenta los commits sin merge entre el 2026-11-16 y el 2026-11
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | 0 | 0 | 0 | 0 | 0 |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | 0 | 0 | 0 | 0 | 0 |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | 0 | 0 | 0 | 0 | 0 |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | 0 | 0 | 0 | 0 | 0 |
 | Pezo Castilla, Maria Jose | MariaJosePezo | 5 | 0 | 17 | 0 | 22 |
 | Vite Celis, Rodrigo Matias | rodriznnn | 0 | 0 | 0 | 0 | 0 |
 | **Total** |  | **5** | **0** | **17** | **0** | **22** |
