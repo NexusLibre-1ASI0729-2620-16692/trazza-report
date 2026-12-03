@@ -82,6 +82,39 @@ A continuación se presentan las analíticas de colaboración de GitHub Insights
   <p align="center"><em>Network Graph de trazza-website: ramas `feature/*` por sección de la landing page (configuración, estilos, footer, segmentos, CTA y hero), integradas a `main` y liberadas en `release/v1.0.0`.</em></p>
 </div>
 
+### Entregable Sprint 2
+
+A continuación se presentan las analíticas de colaboración de GitHub Insights del Sprint 2, en el que el equipo trabajó en `trazza-report` y `trazza-webapp`: el gráfico **Contributors** y el **Network Graph** de cada repositorio.
+
+<div align="center">
+  <h4>trazza-report</h4>
+  <img src="../../assets/images/chapter5/sprint2-report-contributors.png" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 2" width="700">
+  <p align="center"><em>Contributors de trazza-report en `develop`: 29 commits sin merge durante el Sprint 2. Fabricio Lozano (12), Gabriel Peñaranda (9), Maria Jose Pezo (6) y Rodrigo Vite (2).</em></p>
+  <br><br>
+  <img src="../../assets/images/chapter5/sprint2-report-network-graph.png" alt="GitHub Insights, grafo de ramas de trazza-report durante el Sprint 2" width="700">
+  <p align="center"><em>Network Graph de trazza-report: las secciones del informe se trabajaron en ramas `feature/*` y se integraron a `develop`.</em></p>
+  <br><br>
+  <h4>trazza-webapp</h4>
+  <img src="../../assets/images/chapter5/sprint2-webapp-contributors.png" alt="GitHub Insights, contribuidores de trazza-webapp durante el Sprint 2" width="700">
+  <p align="center"><em>Contributors de trazza-webapp en `develop`: 175 commits sin merge entre el 3 de octubre y el 9 de noviembre. Gabriel Peñaranda (73), Fabricio Lozano (44), Rodrigo Vite (31), Emanuel Checalla (19) y Maria Jose Pezo (8).</em></p>
+  <br><br>
+  <img src="../../assets/images/chapter5/sprint2-webapp-network-graph.png" alt="GitHub Insights, grafo de ramas de trazza-webapp durante el Sprint 2" width="700">
+  <p align="center"><em>Network Graph de trazza-webapp: ramas `feature/*` por bounded context (IAM, Matchmaking, Execution, Billing y Reputation), integradas a `develop`.</em></p>
+</div>
+
+### Entregable Sprint 3
+
+A continuación se presentan las analíticas de colaboración de GitHub Insights del Sprint 3, centrado en los Web Services en Java: el gráfico **Contributors** y el **Network Graph** de `trazza-webservice`.
+
+<div align="center">
+  <h4>trazza-webservice</h4>
+  <img src="../../assets/images/chapter5/sprint3-webservice-contributors.png" alt="GitHub Insights, contribuidores de trazza-webservice durante el Sprint 3" width="700">
+  <p align="center"><em>Contributors de webservice en `main`, sin contar merges: Gabriel Peñaranda (130), Maria Jose Pezo (64), Fabricio Lozano (53), Rodrigo Vite (26) y Emanuel Checalla (14).</em></p>
+  <br><br>
+  <img src="../../assets/images/chapter5/sprint3-webservice-network-graph.png" alt="GitHub Insights, grafo de ramas de trazza-webservice durante el Sprint 3" width="700">
+  <p align="center"><em>Network Graph de webservice: cada bounded context se trabajó en su rama `feature/*` y luego se integró a `develop`, con `release/1.0.0` y `hotfix/1.0.1`.</em></p>
+</div>
+
 ### Entregable Sprint 4
 
 A continuación se presentan las analíticas de colaboración de GitHub Insights del Sprint 4: el gráfico **Contributors** y el **Network Graph** de cada repositorio.

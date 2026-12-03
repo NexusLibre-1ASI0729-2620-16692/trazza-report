@@ -1,19 +1,19 @@
 ### 5.2.4. Sprint 4
 
-En esta sección se registra el Sprint 4, el Sprint de cierre de la versión (Release Review). Como las 48 User Stories del Product Backlog se implementaron en los Sprints 1 a 3, el Sprint 4 se organiza con ocho Technical Stories (TS01 a TS08) que cubren la calidad, la validación con usuarios, los videos, el despliegue final y el informe. Las evidencias de esta sección corresponden al avance al 2026-11-26.
+En esta sección se registra el Sprint 4, el Sprint de cierre de la versión (Release Review). Como las 48 User Stories del Product Backlog se implementaron en los Sprints 1 a 3, el Sprint 4 se organiza con ocho Technical Stories (TS01 a TS08) que cubren la calidad, la validación con usuarios, los videos, el despliegue final y el informe. Las evidencias de esta sección corresponden al cierre del Sprint, el 2026-12-02.
 
 #### 5.2.4.1. Sprint Planning 4
 
 | Sprint # | Sprint 4 |
 | :--- | :--- |
 | **Sprint Planning Background** | |
-| Date | 2026-11-26 (por confirmar) |
-| Time | Por confirmar por el equipo |
-| Location | Por confirmar por el equipo |
-| Prepared By | Por confirmar por el equipo |
-| Attendees (to planning meeting) | Por confirmar por el equipo |
+| Date | 2026-12-02 |
+| Time | 11:00 PM |
+| Location | Reunión virtual en Zoom |
+| Prepared By | Peñaranda Caldas, Gabriel Augusto |
+| Attendees (to planning meeting) | Checalla Apaza, Emanuel Renato / Lozano Quispe, Fabricio Jofred / Peñaranda Caldas, Gabriel Augusto / Pezo Castilla, Maria Jose / Vite Celis, Rodrigo Matias |
 | Sprint 3 Review Summary | En el Sprint 3 se implementaron los Web Services con 74 operaciones REST documentadas con OpenAPI, se integró la Web Application v1.2.0 con ellos y se etiquetaron el release v1.0.0 y el hotfix v1.0.1 (2026-11-14). Quedan por confirmar las historias US26, US28 y US29 (To-Review), y los productos desplegados no responden en sus URLs. |
-| Sprint 3 Retrospective Summary | Pendiente: el equipo debe registrar las opiniones de la retrospectiva. |
+| Sprint 3 Retrospective Summary | El equipo valoró que cada bounded context se trabajara en su propia rama `feature/*` y que los Web Services quedaran documentados con OpenAPI. Como oportunidades de mejora identificó integrar la Web Application con la API antes del cierre del Sprint, agregar pruebas automatizadas desde el inicio y verificar las URLs desplegadas al terminar cada release. |
 | **Sprint Goal & User Stories** | |
 | Sprint 4 Goal | **Nuestro enfoque está en** entregar la versión final de Trazza: los tres productos desplegados y verificados, con pruebas automatizadas, validados con usuarios de ambos segmentos y documentados. **Creemos que esto entrega** confianza para adoptar la plataforma **a** los transportistas y comerciantes MYPE de Lima Metropolitana, y un producto mantenible al equipo y al docente. **Esto se confirmará cuando** (1) el Landing Page, la Web Application y los Web Services estén desplegados en su versión final, con releases etiquetados en SemVer y sus URLs verificadas; (2) `./mvnw test` de los Web Services y `npm test` de la Web Application pasen al 100 %, con al menos 90 pruebas unitarias en la Web Application (antes de este Sprint había 17); (3) se registren entre 3 y 5 entrevistas de validación por segmento (de 6 a 10 en total) y la evaluación heurística de Nielsen con la severidad de cada hallazgo; (4) los videos About-the-Product y About-the-Team estén publicados; y (5) las **8 historias técnicas (44 SP)** estén cerradas y el informe tenga sus seis capítulos completos. |
 | Sprint 4 Velocity | 44 Story Points |
@@ -21,19 +21,19 @@ En esta sección se registra el Sprint 4, el Sprint de cierre de la versión (Re
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
 
-Los aspectos del Sprint 4 corresponden a las Technical Stories. La asignación se propuso en el Sprint Planning 4 y debe ser confirmada por el equipo.
+Los aspectos del Sprint 4 corresponden a las Technical Stories. La asignación se acordó en el Sprint Planning 4.
 
 | Team Member (Last Name, First Name) | GitHub Username | Pruebas de los Web Services (L/C) | Pruebas de la Web Application (L/C) | Entrevistas y evaluación heurística (L/C) | Videos (L/C) | Despliegue final (L/C) | Informe final (L/C) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Checalla Apaza, Emanuel Renato | Emanuelca135 | C | C | C | C | C | C |
 | Lozano Quispe, Fabricio Jofred | FabricioZz15 | C | C | L | C | C | C |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | L | C | C | C | L | C |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | L | C | C | C | L | C |
 | Pezo Castilla, Maria Jose | MariaJosePezo | C | L | C | C | C | L |
 | Vite Celis, Rodrigo Matias | rodriznnn | C | C | C | L | C | C |
 
 #### 5.2.4.3. Sprint Backlog 4
 
-El Sprint Backlog 4 contiene las ocho Technical Stories, definidas en la sección 3.3, y sus tareas. Al 2026-11-26, 20 tareas: 1 en **Done**, 1 en **In-Process**, 0 en **To-Review** y 18 en **To-do**.
+El Sprint Backlog 4 contiene las ocho Technical Stories, definidas en la sección 3.3, y sus tareas. Al 2026-12-02, 20 tareas: 14 en **Done**, 2 en **In-Process**, 0 en **To-Review** y 4 en **To-do**.
 
 | Id | Technical Story | Story Points |
 | :--- | :--- | :---: |
@@ -58,26 +58,26 @@ El Sprint Backlog 4 contiene las ocho Technical Stories, definidas en la secció
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **User Story** | | **Work-Item / Task** | | | | | |
 | **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status (To-do / In-Process / To-Review / Done)** |
-| TS01 | Pruebas unitarias de los Web Services | T01 | Pruebas unitarias de IAM, shared y Matchmaking | Escribir pruebas del dominio y de los servicios de aplicación de IAM, shared y Matchmaking. | 8 | Peñaranda Caldas, Gabriel Augusto | To-do |
-| TS01 | Pruebas unitarias de los Web Services | T02 | Pruebas unitarias de Execution | Escribir pruebas de los servicios de viaje, seguimiento GPS e incidencias. | 6 | Pezo Castilla, Maria Jose | To-do |
-| TS01 | Pruebas unitarias de los Web Services | T03 | Pruebas unitarias de Billing | Escribir pruebas de planes, suscripciones, liquidaciones y compensaciones. | 6 | Lozano Quispe, Fabricio Jofred | To-do |
+| TS01 | Pruebas unitarias de los Web Services | T01 | Pruebas unitarias de IAM, shared y Matchmaking | Escribir pruebas del dominio y de los servicios de aplicación de IAM, shared y Matchmaking. | 8 | Peñaranda Caldas, Gabriel Augusto | Done |
+| TS01 | Pruebas unitarias de los Web Services | T02 | Pruebas unitarias de Execution | Escribir pruebas de los servicios de viaje, seguimiento GPS e incidencias. | 6 | Pezo Castilla, Maria Jose | Done |
+| TS01 | Pruebas unitarias de los Web Services | T03 | Pruebas unitarias de Billing | Escribir pruebas de planes, suscripciones, liquidaciones y compensaciones. | 6 | Lozano Quispe, Fabricio Jofred | Done |
 | TS01 | Pruebas unitarias de los Web Services | T04 | Pruebas unitarias de Reputation | Escribir pruebas de calificaciones y puntos de lealtad. | 6 | Vite Celis, Rodrigo Matias | To-do |
 | TS02 | Pruebas de integración y aceptación de los Web Services | T05 | Pruebas de integración de los controladores REST | Probar los controladores contra una base de datos de prueba. | 8 | Checalla Apaza, Emanuel Renato | To-do |
 | TS02 | Pruebas de integración y aceptación de los Web Services | T06 | Escenarios de aceptación en Gherkin | Redactar y automatizar los escenarios de aceptación de las historias principales. | 6 | Checalla Apaza, Emanuel Renato | To-do |
 | TS03 | Pruebas unitarias de la Web Application | T07 | Pruebas unitarias de la Web Application: Execution | Agregar pruebas de las entidades, el store, el API, las rutas y las vistas de Execution, y su documentación. | 8 | Pezo Castilla, Maria Jose | Done |
-| TS03 | Pruebas unitarias de la Web Application | T08 | Pruebas unitarias de la Web Application: otros contextos | Agregar pruebas de IAM, Matchmaking, Billing y Reputation. | 8 | Peñaranda Caldas, Gabriel Augusto | To-do |
-| TS04 | Entrevistas de validación | T09 | Guion y agenda de las entrevistas | Preparar las tareas, las preguntas y la agenda con 3 a 5 participantes por segmento. | 4 | Lozano Quispe, Fabricio Jofred | To-do |
-| TS04 | Entrevistas de validación | T10 | Realizar y grabar las entrevistas | Entrevistar a los participantes sobre el Landing Page y la aplicación y grabar cada sesión. | 8 | Lozano Quispe, Fabricio Jofred | To-do |
-| TS04 | Entrevistas de validación | T11 | Registro y resumen de las entrevistas | Completar la sección 5.3.2 con los datos, los videos y el resumen de cada entrevista. | 4 | Checalla Apaza, Emanuel Renato | To-do |
-| TS05 | Evaluación heurística y mejoras | T12 | Evaluación heurística | Aplicar las heurísticas con el formato del Anexo D y registrar los hallazgos con su severidad. | 6 | Lozano Quispe, Fabricio Jofred | To-do |
+| TS03 | Pruebas unitarias de la Web Application | T08 | Pruebas unitarias de la Web Application: otros contextos | Agregar pruebas de IAM, Matchmaking, Billing y Reputation. | 8 | Peñaranda Caldas, Gabriel Augusto | In-Process |
+| TS04 | Entrevistas de validación | T09 | Guion y agenda de las entrevistas | Preparar las tareas, las preguntas y la agenda con 3 a 5 participantes por segmento. | 4 | Lozano Quispe, Fabricio Jofred | Done |
+| TS04 | Entrevistas de validación | T10 | Realizar y grabar las entrevistas | Entrevistar a los participantes sobre el Landing Page y la aplicación y grabar cada sesión. | 8 | Lozano Quispe, Fabricio Jofred | Done |
+| TS04 | Entrevistas de validación | T11 | Registro y resumen de las entrevistas | Completar la sección 5.3.2 con los datos, los videos y el resumen de cada entrevista. | 4 | Checalla Apaza, Emanuel Renato | Done |
+| TS05 | Evaluación heurística y mejoras | T12 | Evaluación heurística | Aplicar las heurísticas con el formato del Anexo D y registrar los hallazgos con su severidad. | 6 | Lozano Quispe, Fabricio Jofred | Done |
 | TS05 | Evaluación heurística y mejoras | T13 | Corrección de los hallazgos | Corregir los hallazgos de severidad 3 y 4 en el Landing Page y la Web Application. | 6 | Peñaranda Caldas, Gabriel Augusto | To-do |
-| TS06 | Videos About-the-Product y About-the-Team | T14 | Video About-the-Product | Producir y publicar el video en Microsoft Stream y YouTube, e incrustarlo en el Landing Page. | 8 | Vite Celis, Rodrigo Matias | To-do |
-| TS06 | Videos About-the-Product y About-the-Team | T15 | Video About-the-Team | Producir y publicar el video del equipo en Microsoft Stream y YouTube. | 8 | Vite Celis, Rodrigo Matias | To-do |
-| TS07 | Despliegue final y release | T16 | Despliegue de los Web Services | Desplegar los Web Services con su base de datos MySQL y registrar la URL de la documentación. | 8 | Peñaranda Caldas, Gabriel Augusto | To-do |
-| TS07 | Despliegue final y release | T17 | Republicación del Landing Page y la Web Application | Volver a publicar el Landing Page y la Web Application y verificar sus URLs. | 4 | Peñaranda Caldas, Gabriel Augusto | To-do |
-| TS07 | Despliegue final y release | T18 | Releases y etiquetas | Crear los releases finales con Semantic Versioning y actualizar los CHANGELOG. | 3 | Peñaranda Caldas, Gabriel Augusto | To-do |
-| TS08 | Informe final | T19 | Reescritura del capítulo 5 | Reestructurar el capítulo 5 con los cuatro Sprints, la validación y el video. | 8 | Pezo Castilla, Maria Jose | In-Process |
-| TS08 | Informe final | T20 | Revisión final del informe | Revisar los seis capítulos, el registro de versiones, los analíticos de colaboración y los anexos. | 6 | Pezo Castilla, Maria Jose | To-do |
+| TS06 | Videos About-the-Product y About-the-Team | T14 | Video About-the-Product | Producir y publicar el video en Microsoft Stream y YouTube, e incrustarlo en el Landing Page. | 8 | Vite Celis, Rodrigo Matias | Done |
+| TS06 | Videos About-the-Product y About-the-Team | T15 | Video About-the-Team | Producir y publicar el video del equipo en Microsoft Stream y YouTube. | 8 | Vite Celis, Rodrigo Matias | Done |
+| TS07 | Despliegue final y release | T16 | Despliegue de los Web Services | Desplegar los Web Services con su base de datos MySQL y registrar la URL de la documentación. | 8 | Peñaranda Caldas, Gabriel Augusto | Done |
+| TS07 | Despliegue final y release | T17 | Republicación del Landing Page y la Web Application | Volver a publicar el Landing Page y la Web Application y verificar sus URLs. | 4 | Peñaranda Caldas, Gabriel Augusto | Done |
+| TS07 | Despliegue final y release | T18 | Releases y etiquetas | Crear los releases finales con Semantic Versioning y actualizar los CHANGELOG. | 3 | Peñaranda Caldas, Gabriel Augusto | Done |
+| TS08 | Informe final | T19 | Reescritura del capítulo 5 | Reestructurar el capítulo 5 con los cuatro Sprints, la validación y el video. | 8 | Pezo Castilla, Maria Jose | Done |
+| TS08 | Informe final | T20 | Revisión final del informe | Revisar los seis capítulos, el registro de versiones, los analíticos de colaboración y los anexos. | 6 | Pezo Castilla, Maria Jose | In-Process |
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
@@ -162,30 +162,60 @@ Al 2026-12-02 se volvieron a ejecutar las pruebas sobre la rama `develop` de cad
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
-En el Sprint 4 el contrato de los Web Services no cambia: sigue documentado con las 74 operaciones descritas en la sección 5.2.3.6. La Technical Story TS02 agregará pruebas de integración de los controladores y escenarios de aceptación, cuyos resultados se registrarán aquí. La URL de la documentación desplegada se registrará cuando se confirme el despliegue (TS07).
+En el Sprint 4 el contrato de los Web Services no cambia: sigue documentado con las 74 operaciones descritas en la sección 5.2.3.6. La Technical Story TS02 agregará pruebas de integración de los controladores y escenarios de aceptación, cuyos resultados se registrarán aquí. La documentación desplegada está disponible en https://d3ffa60zhvxa6z.cloudfront.net/swagger-ui.html.
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
-La Technical Story TS07 reúne el despliegue final de los tres productos. Al 2026-11-26 los dominios de AWS Amplify del Landing Page y de la Web Application no resuelven en DNS, por lo que ambos se deben volver a publicar, y la plataforma y la URL de los Web Services están por confirmar.
+La Technical Story TS07 reúne el despliegue final de los tres productos en la cuenta de AWS del equipo, en la región `us-east-1`. Al 2026-12-02, a las 11:34 p. m. (hora de Lima), los tres productos están publicados en su versión final y responden en sus URLs:
+
+- **Base de datos:** la instancia de Amazon RDS for MySQL `trazza-mysql` (clase `db.t4g.micro`, zona `us-east-1f`) está disponible y solo acepta conexiones desde la API, sin acceso público.
+- **Web Services:** la instancia de Amazon EC2 `trazza-api` (tipo `t3.small`, rol de IAM `trazza-api-ec2-role` e IMDSv2 obligatorio) ejecuta el `.jar` de Spring Boot. La API se publica por HTTPS mediante Amazon CloudFront; el endpoint `/api/v1/health` responde `healthy` con la base de datos conectada, y la documentación OpenAPI está disponible en Swagger UI.
+- **Web Application:** la versión `v1.3.1` se publicó en AWS Amplify Hosting desde la rama `main` (implementación 4, del 2026-12-02 a las 2:55 p. m.).
+- **Landing Page:** la versión `v1.1.0` se publicó en AWS Amplify Hosting desde la rama `main` (implementación 4, del 2026-12-02 a las 2:43 p. m.).
 
 | Software Component | Deployment Platform | Repository / Branch | Version | URL publicada | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Landing Page | AWS Amplify | trazza-website / main | Pendiente | Pendiente | Pendiente (TS07) |
-| Frontend Web Application | AWS Amplify | trazza-webapp / main | Pendiente | Pendiente | Pendiente (TS07) |
-| Web Services (RESTful API) | Por confirmar | trazza-webservice / main | Pendiente | Pendiente | Pendiente (TS07) |
+| Landing Page | AWS Amplify | Trazza-landingPage / main | `v1.1.0` | https://main.d2soatgf2kprn3.amplifyapp.com | Active |
+| Frontend Web Application | AWS Amplify | Trazza-webApp / main | `v1.3.1` | https://main.d3ay7a8hqjpl0e.amplifyapp.com | Active |
+| Web Services (RESTful API) | Amazon EC2 + Amazon CloudFront | webservice / main | `v1.1.1` | https://d3ffa60zhvxa6z.cloudfront.net/api/v1 | Active |
+| Base de datos | Amazon RDS for MySQL | Script SQL del esquema | MySQL Community | Sin acceso público (solo desde la API) | Active |
+
+<div align="center">
+  <img src="../assets/images/chapter5/sprint4-deploy-ec2.png" alt="Instancia de Amazon EC2 trazza-api en ejecución" width="800">
+  <p align="center"><em>Instancia de Amazon EC2 `trazza-api` en ejecución, con el rol `trazza-api-ec2-role` e IMDSv2 obligatorio.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-deploy-rds.png" alt="Instancia de Amazon RDS for MySQL trazza-mysql disponible" width="800">
+  <p align="center"><em>Instancia de Amazon RDS for MySQL `trazza-mysql` disponible, sin puerta de enlace a Internet.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-deploy-amplify-landing.png" alt="Historial de implementaciones del Landing Page en AWS Amplify" width="800">
+  <p align="center"><em>AWS Amplify, Landing Page: implementación 4 realizada desde la rama `main`.</em></p>
+  <br><br>
+  <img src="../assets/images/chapter5/sprint4-deploy-amplify-webapp.png" alt="Historial de implementaciones de la Web Application en AWS Amplify" width="800">
+  <p align="center"><em>AWS Amplify, Web Application: implementación 4 realizada desde la rama `main`.</em></p>
+</div>
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
-La siguiente tabla cuenta los commits sin merge entre el 2026-11-16 y el 2026-11-26. Se actualizará al cierre del Sprint.
+En el Sprint 4 el equipo trabajó en los cuatro repositorios siguiendo GitFlow: cada tarea se desarrolló en su rama `feature/*`, se integró a `develop` y se liberó a `main` con los releases `v1.3.0` y `v1.3.1` de la Web Application, `v1.1.0` y `v1.1.1` de los Web Services y las versiones 4.0 a 4.2 del informe. Cada integrante mantuvo el bounded context que tuvo a su cargo desde el Sprint 3 y lideró uno de los aspectos del Sprint.
+
+La siguiente tabla cuenta los commits sin merge entre el 2026-11-16 y el 2026-12-02 en todas las ramas de cada repositorio. Los commits de Emanuel Checalla se registraron con las cuentas `Emanuelca135` y `Repato`, y los de Rodrigo Vite con la cuenta `xyzvitw`.
 
 | Integrante | GitHub Username | trazza-report | trazza-website | trazza-webapp | trazza-webservice | Total |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Checalla Apaza, Emanuel Renato | Emanuelca135 | 0 | 0 | 0 | 0 | 0 |
-| Lozano Quispe, Fabricio Jofred | FabricioZz15 | 0 | 0 | 0 | 0 | 0 |
-| Peñaranda Caldas, Gabriel Augusto | gapc2124 | 0 | 0 | 0 | 0 | 0 |
-| Pezo Castilla, Maria Jose | MariaJosePezo | 5 | 0 | 17 | 0 | 22 |
-| Vite Celis, Rodrigo Matias | rodriznnn | 0 | 0 | 0 | 0 | 0 |
-| **Total** |  | **5** | **0** | **17** | **0** | **22** |
+| Checalla Apaza, Emanuel Renato | Emanuelca135 | 14 | 0 | 0 | 0 | 14 |
+| Lozano Quispe, Fabricio Jofred | FabricioZz15 | 17 | 0 | 0 | 0 | 17 |
+| Peñaranda Caldas, Gabriel Augusto | gapc2024 | 118 | 4 | 18 | 17 | 157 |
+| Pezo Castilla, Maria Jose | MariaJosePezo | 114 | 12 | 44 | 0 | 170 |
+| Vite Celis, Rodrigo Matias | rodriznnn | 27 | 0 | 0 | 0 | 27 |
+| **Total** |  | **290** | **16** | **62** | **17** | **385** |
+
+| Integrante | Bounded context a cargo | Aspecto que lideró en el Sprint 4 | Principal contribución en el Sprint 4 |
+| :--- | :--- | :--- | :--- |
+| Checalla Apaza, Emanuel Renato | IAM & Profiles (controladores REST de autenticación y gestión de flota) | Colaborador en todos los aspectos | Reescribió el Big Picture Event Storming (2.4) con sus imágenes, agregó el Design-Level Event Storming (4.6.1) y los enlaces a Figma del Needfinding. |
+| Lozano Quispe, Fabricio Jofred | Payment & Billing (planes, suscripciones y liquidaciones) | Entrevistas y evaluación heurística | Actualizó los diagramas de clases (4.7) y de base de datos (4.8) según el código final, como diagramas como código en PlantUML y DBML, los agregó a los anexos y documentó los analíticos de colaboración del Sprint 2. |
+| Peñaranda Caldas, Gabriel Augusto | IAM & Profiles, Matchmaking & Routing y Shared Kernel | Pruebas de los Web Services y despliegue final | En los Web Services agregó el health check, las consultas de rutas, solicitudes y propuestas, los dispositivos IoT simulados, el simulador GPS y las pruebas de Matchmaking y del Shared Kernel (releases `v1.1.0` y `v1.1.1`). En la Web Application integró la búsqueda de direcciones con Nominatim, las rutas por calles con OSRM, el simulador GPS y los locales `en-US` / `es-419` (releases `v1.3.0` y `v1.3.1`). Desplegó los tres productos en AWS y en el informe regeneró los diagramas C4, incorporó Trello, el video About-the-Team y la generación del informe con Pandoc. |
+| Pezo Castilla, Maria Jose | Service Execution & Monitoring (viajes, seguimiento e incidentes) | Pruebas de la Web Application e informe final | Escribió las pruebas unitarias del bounded context Execution en la Web Application, su documentación, el diagrama de secuencia del seguimiento y el ADR-014, y la guía de tema visual. En el Landing Page documentó la arquitectura y la localización, y en el informe reestructuró el capítulo 5 por Sprints y redactó el Sprint 4. |
+| Vite Celis, Rodrigo Matias | Loyalty & Reputation (calificaciones y puntos de lealtad) | Videos | Registró las entrevistas de validación (5.3.2) con sus tablas, capturas, resúmenes y conclusiones, publicó el video About-the-Product (5.4) con su pauta de secuencias y testimonios, y actualizó los analíticos de colaboración de los Sprints 1 y 3. |
 
 <div align="center">
   <img src="../assets/images/chapter5/sprint4-insights-report-contributors.jpg" alt="GitHub Insights, contribuidores de trazza-report durante el Sprint 4" width="800">
