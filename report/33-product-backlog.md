@@ -60,7 +60,7 @@ El Product Backlog reúne 48 User Stories (incluidas 8 del Landing Page y 12 Tec
 
 ### Technical Stories del Sprint 4
 
-Las 31 User Stories anteriores suman 147 Story Points y se implementaron en los Sprints 1 a 3. Para el Sprint 4, de cierre de la versión, el equipo agregó ocho Technical Stories que cubren la calidad, la validación con usuarios, los videos, el despliegue final y el informe, con la misma escala de Fibonacci.
+Las 48 User Stories anteriores suman 198 Story Points y se implementaron en los Sprints 1 a 3. Para el Sprint 4, de cierre de la versión, el equipo agregó ocho Technical Stories que cubren la calidad, la validación con usuarios, los videos, el despliegue final y el informe, con la misma escala de Fibonacci.
 
 | Id | Título | Descripción | Story Points |
 | :--- | :--- | :--- | :---: |
@@ -73,7 +73,7 @@ Las 31 User Stories anteriores suman 147 Story Points y se implementaron en los 
 | TS07 | Despliegue final y release | 5 | Como equipo quiero desplegar la versión final del Landing Page, la Web Application y los Web Services con releases etiquetados para entregar los productos funcionando. |
 | TS08 | Informe final | 3 | Como equipo quiero completar los seis capítulos del informe con sus evidencias para la entrega TB2. |
 
-Las Technical Stories suman **44 Story Points** y el Product Backlog completo, **191 Story Points**.
+Las Technical Stories suman **44 Story Points** y el Product Backlog completo, **242 Story Points**.
 
 ![Product Backlog 1](../assets/images/chapter3/product-backlog-1.jpeg)
 ![Product Backlog 2](../assets/images/chapter3/product-backlog-2.jpeg)
