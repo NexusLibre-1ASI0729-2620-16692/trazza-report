@@ -93,6 +93,13 @@ En esta sección se registran las entrevistas de validación realizadas con usua
 
 **URL en Microsoft Stream:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J
 
+**Segmento 1: Transportistas de carga terrestre (Carrier)**
+
+| # | Nombres y Apellidos | Edad | Distrito | Perfil | Entrevistador | Inicio | Duración | URL del video en Microsoft Stream |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Bruno Villena | 24 | Ate | Transportista independiente; tiene un camión junto con su padre desde hace dos años. | Peñaranda Caldas, Gabriel Augusto | 00:00 | 05:00 | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J |
+| 2 | Luis Jordan López Calle | 21 | Villa El Salvador | Transportista que opera en Lima. | Peñaranda Caldas, Gabriel Augusto | 05:00 | 05:24 | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202414356_upc_edu_pe/IQDd-IRsGh2HQbK5wNd7WHH9AV6u05CYfwcdEtqqN0X4Xrs?e=p93Q3J |
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 Esta sección presenta la evaluación de la experiencia de usuario de **Trazza** según heurísticas de usabilidad (Nielsen), principios de Inclusive Design y criterios de Arquitectura de Información (Morville), siguiendo la estructura del Anexo D.
