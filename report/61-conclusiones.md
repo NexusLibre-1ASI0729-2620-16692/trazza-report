@@ -35,3 +35,31 @@ Para el roadmap de los productos digitales de Trazza se recomienda:
 * **Ayuda y onboarding:** agregar una guía inicial para usuarios con bajo nivel de digitalización, que la evaluación heurística identificó como pendiente.
 * **Aplicación móvil:** dado que ambos segmentos son móviles primero, evaluar una aplicación móvil para el transportista que envíe la ubicación en segundo plano durante el viaje.
 * **Expansión de rutas:** extender el emparejamiento a rutas interprovinciales manteniendo la separación por bounded contexts para escalar sin acoplamiento.
+
+## Video About-the-Team
+
+En esta sección se presenta el Video About-the-Team de Trazza, dirigido al docente y a los evaluadores del curso. El video presenta al equipo NexusLibre: quiénes son los cinco integrantes y qué bounded context lidera cada uno, cómo trabajaron durante los cuatro Sprints (herramientas, reuniones y flujo de ramas con GitFlow), qué aportó cada integrante al producto y qué aprendió, y cómo se comunicó el equipo según el Student Outcome 3 de ABET (comunicarse efectivamente con un rango de audiencias).
+
+**Estado al 2026-12-02.** El video se encuentra en preparación; los datos marcados como pendientes se completan cuando se publique.
+
+**Nombre del archivo:** `upc-pre-202620-1asi0729-16692-NexusLibre-about-the-team-sprint-4.mp4`
+
+**URL del video en Microsoft Stream:** Pendiente
+
+**URL del video en YouTube:** Pendiente
+
+**Duración:** Pendiente
+
+**Pauta de secuencias de contenido**
+
+| Inicio | Sección | Quién presenta | Qué se presenta |
+| :--- | :--- | :--- | :--- |
+| Pendiente | Presentación del equipo | Gabriel Peñaranda | Los cinco integrantes y el bounded context que lidera cada uno. |
+| Pendiente | Cómo trabajamos | Emanuel Checalla | Reuniones remotas, herramientas del equipo y cambios de flujo tras la retrospectiva del Sprint 2. |
+| Pendiente | Recorrido y obstáculos | Rodrigo Vite y Fabricio Lozano | Los cuatro Sprints y los obstáculos que el equipo resolvió. |
+| Pendiente | Aporte por integrante | Los cinco integrantes | Aporte al producto, aprendizaje y siguientes mejoras de cada bounded context. |
+| Pendiente | Experiencia personal | Los cinco integrantes | Lo que cada integrante se lleva del curso y del equipo. |
+| Pendiente | Comunicación efectiva (Student Outcome 3) | Rodrigo Vite y Maria Jose Pezo | Comunicación oral y escrita, y observaciones del equipo. |
+| Pendiente | Cierre | Fabricio Lozano | Agradecimiento y cierre. |
+
+**Cuadro representativo del video:** Pendiente
